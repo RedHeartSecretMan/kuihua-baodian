@@ -1,0 +1,1393 @@
+[
+  {
+    "id": "poteto",
+    "displayName": "poteto",
+    "fullName": "Lauren Tan",
+    "handle": "@poteto",
+    "role": "React Compiler 核心团队成员 · 现于 SpaceXSI 参与 Grok Bot",
+    "creed": "“把目标开到有点“离谱”，再用实证把它拉回地面。”",
+    "school": "智能体可靠性与提示词工程",
+    "originalLang": "en",
+    "originNote": null,
+    "bio": [
+      "poteto（Lauren）是 React Compiler 核心团队成员，现在 SpaceXSI 参与 Grok Bot。她写 prompt 的辨识度很高：一方面敢于把目标开到“不切实际”，另一方面又用盲测、消融、静态检查与清晰的可观测信号把狂想拉回工程。",
+      "从给目标加码，到清查所有写给 agent 看的文字、先复述问题、加入 empirical(ly)、用五个粗糙原型找方向，她反复在做同一件事：别迷信一句神奇咒语，要把提示、上下文、代码约束和评测组成一个能纠错的系统。她的几则“100 倍”实验也直接点燃了 2026 年末的中文 prompt 讨论。"
+    ],
+    "principles": [
+      "目标可以夸张，但验证必须实证。",
+      "能交给 lint、测试与类型的规则，不要堆成给模型看的散文。",
+      "把“先复述问题”当作低成本对齐，再用原型换新方向。"
+    ],
+    "quote": {
+      "text": "“your prompts should feel a little delusional”",
+      "cite": "—— poteto，2026-11-29 原推"
+    },
+    "moves": [
+      {
+        "id": "prompt-poteto-01",
+        "number": "01",
+        "title": "把目标定得有点“离谱”",
+        "date": "2026-11-29",
+        "source": {
+          "label": "原帖",
+          "url": "https://x.com/poteto/status/2126754224843473374"
+        },
+        "signal": {
+          "text": "X · 5,500,820 浏览 · 41,428 赞 · 40,447 书签",
+          "title": "X 核验快照（2026-12-28）"
+        },
+        "note": null,
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "ul",
+            "listClass": "prompt-list",
+            "items": [
+              {
+                "html": "让这段代码提速 100 倍"
+              },
+              {
+                "html": "在不弄坏任何东西的前提下，删掉一半代码库"
+              },
+              {
+                "html": "把我们已经修过的每一个 bug 都变成属性测试（property test）"
+              },
+              {
+                "html": "找出所有隐式不变量：要么形式化证明它们，要么给出反例"
+              }
+            ]
+          }
+        ],
+        "en": [
+          {
+            "type": "ul",
+            "listClass": "prompt-list",
+            "items": [
+              {
+                "html": "make this 100x faster"
+              },
+              {
+                "html": "delete half the codebase without breaking anything"
+              },
+              {
+                "html": "turn every bug we've ever fixed into a property test"
+              },
+              {
+                "html": "find all implicit invariants, formally prove them or find counterexamples"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "prompt-poteto-02",
+        "number": "02",
+        "title": "清查所有写给智能体看的文字",
+        "date": "2026-12-04",
+        "source": {
+          "label": "原帖",
+          "url": "https://x.com/poteto/status/2128595523787431957"
+        },
+        "signal": {
+          "text": "X · 3,372,781 浏览 · 24,628 赞 · 61,217 书签",
+          "title": "X 核验快照（2026-12-28）"
+        },
+        "note": null,
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "审计这个仓库里所有写给智能体看的非结构化文本（AGENTS.md、skills、cursor 规则、架构／规格 Markdown 文档），尽可能用可执行代码、类型、lint 和测试替换掉它们。然后用实证证明，哪些文字真的配得上它占用的上下文窗口。"
+          },
+          {
+            "type": "ol",
+            "listClass": "prompt-list",
+            "items": [
+              {
+                "html": "盘点：列出每一份文档、规则和 skill 文件及其字节大小，并把其中的每条主张归入三类：",
+                "children": [
+                  {
+                    "type": "ul",
+                    "listClass": "prompt-list",
+                    "items": [
+                      {
+                        "html": "只是复述代码或类型（删除）"
+                      },
+                      {
+                        "html": "可以机械强制执行（转成 linter、编译器检查、类型化 API 或测试，然后删掉这段文字）"
+                      },
+                      {
+                        "html": "不可约简的主观判断（仅作保留候选，且必须简短）"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "html": "删减并强制执行：先把可强制执行的规则迁进 CI／lint／测试，删掉没用的文字，把根指令缩减到只剩自动检查抓不住的内容。"
+              },
+              {
+                "html": "在保留任何剩余指令／skill 之前，先做一次盲测消融评测：",
+                "children": [
+                  {
+                    "type": "ul",
+                    "listClass": "prompt-list",
+                    "items": [
+                      {
+                        "html": "从这个仓库里挑 1 到 2 个有代表性的真实任务，配上客观评分标准与压力测试。"
+                      },
+                      {
+                        "html": "运行前预先登记淘汰规则（例如：除非较大文本集的中位得分比更小文本集至少高 2 分，否则删掉较大的那组）。"
+                      },
+                      {
+                        "html": "在仅“被测文本”不同的干净提交上，每种条件各跑 3 个全新的独立重复实验：",
+                        "children": [
+                          {
+                            "type": "ul",
+                            "listClass": "prompt-list",
+                            "items": [
+                              {
+                                "html": "A：当前全部指令／skills"
+                              },
+                              {
+                                "html": "B：仅领域专用指令"
+                              },
+                              {
+                                "html": "C：仅最小根指令（0 个 skill／额外文档）"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "html": "检查对话记录（transcript）中有无信息泄漏（核实哪些文件真的被打开过，而不仅仅是躺在系统提示里）。"
+                      },
+                      {
+                        "html": "只对盲化后的 diff 与构建产物评分（去掉分支名、SHA 与备注），使用独立的评审模型和自动探测测试。"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "html": "汇报评分卡、哪些 docs／skills 从未被打开、哪些额外文字有害或有帮助，并删掉所有未通过预登记淘汰规则的东西。把反复出现的失败模式变成测试或 lint，而不是新的说明文字。"
+              }
+            ]
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "Audit all unstructured agent-facing text in this repo (AGENTS.md, skills, cursor rules, architecture/spec markdown docs) and replace as much of it as possible with executable code, types, lints, and tests. Then prove empirically what text actually earns its context window."
+          },
+          {
+            "type": "ol",
+            "listClass": "prompt-list",
+            "items": [
+              {
+                "html": "Inventory: list every doc, rule, and skill file, its byte size, and classify each claim into:",
+                "children": [
+                  {
+                    "type": "ul",
+                    "listClass": "prompt-list",
+                    "items": [
+                      {
+                        "html": "Restates code or types (delete)"
+                      },
+                      {
+                        "html": "Mechanically enforceable (convert into a linter, compiler check, typed API, or test, then delete the prose)"
+                      },
+                      {
+                        "html": "Irreducible judgment call (candidate to keep, only if concise)"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "html": "Prune and enforce: move enforceable rules into CI/lints/tests first, delete the dead prose, and shrink root instructions to only what automated checks cannot catch."
+              },
+              {
+                "html": "Run a blinded ablation eval before keeping any remaining instructions/skills:",
+                "children": [
+                  {
+                    "type": "ul",
+                    "listClass": "prompt-list",
+                    "items": [
+                      {
+                        "html": "Pick 1 to 2 representative real tasks from this repo with an objective rubric and stress tests."
+                      },
+                      {
+                        "html": "Pre-register a prune rule before running (for example: drop the larger text set unless its median beats the smaller set by at least 2 points)."
+                      },
+                      {
+                        "html": "Run 3 fresh isolated replicates per condition on clean commits that differ ONLY in the text under test:",
+                        "children": [
+                          {
+                            "type": "ul",
+                            "listClass": "prompt-list",
+                            "items": [
+                              {
+                                "html": "A: full current instructions/skills"
+                              },
+                              {
+                                "html": "B: domain-only instructions"
+                              },
+                              {
+                                "html": "C: minimal root instructions only (0 skills/extra docs)"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "html": "Audit transcripts for leaks (verify which files were actually opened vs just sitting in the system prompt)."
+                      },
+                      {
+                        "html": "Grade blinded diffs + built artifacts only (strip branch names, SHAs, and notes) using a separate judge model + automated probe tests."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "html": "Report the scorecard, which docs/skills were never opened, where extra text hurt or helped, and delete everything that fails the pre-registered prune rule. Turn any recurring failure modes into tests or lints, not new prose."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "prompt-poteto-03",
+        "number": "03",
+        "title": "先让 AI 复述你的目标与问题",
+        "date": "2026-09-29",
+        "source": {
+          "label": "原帖",
+          "url": "https://x.com/poteto/status/2104744961904394699"
+        },
+        "signal": {
+          "text": "X · 884,649 浏览 · 13,676 赞 · 12,006 书签",
+          "title": "X 核验快照（2026-12-28）"
+        },
+        "note": null,
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "用你自己的话复述一遍：你认为我的目标是什么，我正试图解决什么问题。"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "restate in your own words what you think my goals are and what the problem i'm trying to solve is"
+          }
+        ]
+      },
+      {
+        "id": "prompt-poteto-04",
+        "number": "04",
+        "title": "给 prompt 撒一点“实证”",
+        "date": "2026-11-30",
+        "source": {
+          "label": "原帖",
+          "url": "https://x.com/poteto/status/2127183911050690606"
+        },
+        "signal": {
+          "text": "X · 500,937 浏览 · 9,365 赞 · 6,115 书签",
+          "title": "X 核验快照（2026-12-28）"
+        },
+        "note": null,
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "ul",
+            "listClass": "prompt-list",
+            "items": [
+              {
+                "html": "以实证为准"
+              },
+              {
+                "html": "用实证证明"
+              }
+            ]
+          }
+        ],
+        "en": [
+          {
+            "type": "ul",
+            "listClass": "prompt-list",
+            "items": [
+              {
+                "html": "be empirical"
+              },
+              {
+                "html": "prove empirically"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "prompt-poteto-05",
+        "number": "05",
+        "title": "用 5 个粗糙原型制造新方向",
+        "date": "2026-12-16",
+        "source": {
+          "label": "原帖",
+          "url": "https://x.com/poteto/status/2132991639727849748"
+        },
+        "signal": {
+          "text": "X · 499,632 浏览 · 3,266 赞 · 2,376 书签",
+          "title": "X 核验快照（2026-12-28）"
+        },
+        "note": null,
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "列出人们设计 [X] 时最常见的 10 种做法，并把它们全部忽略。做 5 个粗糙的一次性原型，让它们尽可能远离这些默认做法，也尽可能彼此不同；把它们都放进同一个切换器里，这样我就能从那些古怪的版本里挑出有价值的，再打磨其中有效的部分。"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "list the 10 most common ways people design [X] and ignore all of them. Build 5 rough throwaway prototypes as far from those defaults and from each other as possible, behind one switcher, so I can mine the weird ones and refine what works."
+          }
+        ]
+      },
+      {
+        "id": "prompt-poteto-06",
+        "number": "06",
+        "title": "发现自己在纠正 agent 时，对它说“shift left”",
+        "date": "2026-12-20",
+        "source": {
+          "label": "原帖",
+          "url": "https://x.com/poteto/status/2134680206749352047"
+        },
+        "signal": {
+          "text": "X · 1,574,176 浏览 · 17,690 赞 · 6,525 书签",
+          "title": "X 核验快照（2026-12-28）"
+        },
+        "note": "“shift left”为 poteto 本人原话，意思是把检查与纠错前移到任务一开始。无工具依赖，任何对话式 agent 都可用；但语义依赖模型对“shift left”的理解和当前上下文，不保证模型真把检查前移，也没有验收方式，更适合高频实时纠偏。",
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "每当你发现自己在纠正 agent 时，就跟它说“shift left”"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "whenever you find yourself correcting your agent, tell it to \"shift left\""
+          }
+        ]
+      },
+      {
+        "id": "prompt-poteto-07",
+        "number": "07",
+        "title": "怎样更信任 agent 的工作：先修代码库的倒金字塔",
+        "date": "2026-10-17",
+        "source": {
+          "label": "作者原文",
+          "url": "https://x.com/poteto/status/2111133080526495985"
+        },
+        "signal": {
+          "text": "X · 806,965 浏览 · 7,106 赞 · 13,260 书签",
+          "title": "X 核验快照（2026-12-28）"
+        },
+        "note": "poteto 原创的框架加项目指令，不是单条独立提示词；配套 pstack 插件。依赖 Claude Code、Cursor 等编码助手与 pstack 系列技能，需要聊天记录和历史代码评审反馈；观点性强，未经对照实验。",
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "怎样才能更信任 agent 的工作成果？复制这条帖子或链接，发给你自己的 @bot 或 agent！"
+          },
+          {
+            "type": "ol",
+            "listClass": "prompt-list",
+            "items": [
+              {
+                "html": "代码库改进：这本身就是好的软件工程——更好的架构、更强的类型与不变量、清晰的边界。agent 喜欢照搬现有代码、走最短路径，所以要让容易做的事成为正确的事。用代码彻底消除整类问题，你就不必再为它操心。"
+              },
+              {
+                "html": "静态分析：lint 规则、测试、CI、验证（例如 TLA+）。这些都是以极高的 token 效率提前抓住问题的方式。"
+              },
+              {
+                "html": "文字说明：注释、规则、AGENTS.md、skills——任何无法被强制执行、需要 agent 判断的东西。尽量少用，但确实要用 /create-verification-skill。"
+              },
+              {
+                "html": "人工审查：最难规模化。以 agent 交付代码的速度，几乎不可能彻底审查每一个 PR，所以把精力花在杠杆最高的地方——设计一个让 agent 默认就做对事的环境。"
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "html": "这构成一座倒金字塔：你希望把大部分精力花在顶部，最少花在底部。代码库改进是确定性的，因此更省 token，也让你晚上睡得更安稳。"
+          },
+          {
+            "type": "p",
+            "html": "安装 https://github.com/cursor/plugins/tree/main/pstack 并新建一个 Project："
+          },
+          {
+            "type": "ol",
+            "listClass": "prompt-list",
+            "items": [
+              {
+                "html": "翻看我的 slack/聊天消息和代码审查评论，找出我给过反馈的地方——关于 PR、代码和架构"
+              },
+              {
+                "html": "对我过去的对话记录使用 /recall，学习我是如何引导 agent 的"
+              },
+              {
+                "html": "/poteto-mode 对过去的提交使用 /correct 和 /architect，找出 agent 最常掉进的坑，然后提出一份计划，把我负责的代码重构成对 agent 更友好的样子。开放问题要用做原型来回答，而不是推给我；并用真实数据支撑这份计划。"
+              },
+              {
+                "html": "开始之前，用 /sharpen + /in-your-own-words 和我确认这段 prompt"
+              }
+            ]
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "how do you trust your agents' work more? copy this post/link and give it to your @bot or agent!"
+          },
+          {
+            "type": "ol",
+            "listClass": "prompt-list",
+            "items": [
+              {
+                "html": "codebase improvements: this is just good software engineering - better architecture, stronger types and invariants, clear boundaries. agents love to copy what exists and take the shortest path, so make the easy thing the right thing. categorically eliminate problems through code and you won't need to think about it again."
+              },
+              {
+                "html": "static analysis: lint rules, tests, CI, verification (eg TLA+). very token efficient ways to catch issues ahead of time."
+              },
+              {
+                "html": "prose: comments, rules, AGENTS.md, skills - anything that can't be enforced and requires agent judgment. use it minimally, but do use /create-verification-skill."
+              },
+              {
+                "html": "human review: the hardest to scale. at the rate agents land code, it's pretty much impossible to thoroughly review every PR, so spend that effort on the highest leverage point, designing an environment where agents do the right thing by default."
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "html": "this forms an inverse pyramid: you want most of your effort at the top, least at the bottom. codebase improvements are deterministic, making it more token efficient, and lets you sleep more soundly at night."
+          },
+          {
+            "type": "p",
+            "html": "install https://github.com/cursor/plugins/tree/main/pstack and create a new Project:"
+          },
+          {
+            "type": "ol",
+            "listClass": "prompt-list",
+            "items": [
+              {
+                "html": "look through my slack/chat messages and code review comments where i've given feedback on PRs, code, architecture"
+              },
+              {
+                "html": "use /recall on my past transcripts to learn how i steer agents"
+              },
+              {
+                "html": "/poteto-mode use /correct and /architect on past commits to find the most common pitfalls agents fall into, then propose a plan to rearchitect the code i own so it's more agent friendly. answer open questions with prototyping rather than defer to me, and back the plan with real data."
+              },
+              {
+                "html": "before you begin, use /sharpen + /in-your-own-words and confirm this prompt with me"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tibo",
+    "displayName": "Tibo",
+    "fullName": "Thibault Sottiaux",
+    "handle": "@thsottiaux",
+    "role": "OpenAI · Codex & ChatGPT 负责人",
+    "creed": "“把时间、运行模式和解释深度，也写进 prompt。”",
+    "school": "模型交互 · 推理预算与代理设置",
+    "originalLang": "en",
+    "originNote": null,
+    "bio": [
+      "Thibault Sottiaux 是 OpenAI 的 Codex & ChatGPT 负责人。他分享的常常不是一段“标准模板”，而是如何拨动模型的几个关键旋钮：解释要多深、愿意花多长时间思考、允许多少子智能体并行，以及何时该停下来。",
+      "本页把他的 ELI5 解释深度、时间预算与 128 子智能体设置放在一起，恰好是一套“控制模型投入”的旋钮。要注意的是，这些是给高阶用户的配置与偏好建议，尤其大并发会迅速消耗额度；原帖作者也亲自发出过警告。"
+    ],
+    "principles": [
+      "先声明想要的解释深度与思考预算，再谈答案。",
+      "并行不是免费午餐：按任务价值配置子智能体。",
+      "工具阶段总会过期，明确目标与资源边界的做法更耐久。"
+    ],
+    "quote": {
+      "text": "“Warning. Don’t do this at home kids. This will destroy your usage.”",
+      "cite": "—— Tibo，2026-12-14 对 128 子代理设置的补充警告"
+    },
+    "moves": [
+      {
+        "id": "prompt-tibo-01",
+        "number": "01",
+        "title": "用 ELI5 设定默认解释深度",
+        "date": "2026-11-18",
+        "source": {
+          "label": "原帖",
+          "url": "https://x.com/thsottiaux/status/2122949739708809619"
+        },
+        "signal": {
+          "text": "X · 476,356 浏览 · 1,950 赞 · 1,953 书签",
+          "title": "X 核验快照（2026-12-28）"
+        },
+        "note": null,
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "默认用 ELI5 的方式跟我说话；我要求时，再讲得更深入。"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "Talk to me ELI5 by default and go deeper if I ask."
+          }
+        ]
+      },
+      {
+        "id": "prompt-tibo-02",
+        "number": "02",
+        "title": "用时间预算控制思考深度",
+        "date": "2026-12-12",
+        "source": {
+          "label": "原帖",
+          "url": "https://x.com/thsottiaux/status/2131634402371518654"
+        },
+        "signal": {
+          "text": "X · 2,275,509 浏览 · 24,850 赞 · 3,290 书签",
+          "title": "X 核验快照（2026-12-28）"
+        },
+        "note": null,
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "快，我 2 分钟内就要这个。"
+          },
+          {
+            "type": "p",
+            "html": "这件事你可以花 20 分钟，完全没问题；这不急，我更希望它打磨得非常精致。"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "Quick, I need this in 2 mins"
+          },
+          {
+            "type": "p",
+            "html": "You can take 20 mins on this, no problem it's not urgent and I prefer it to be very polished"
+          }
+        ]
+      },
+      {
+        "id": "prompt-tibo-03",
+        "number": "03",
+        "title": "打开 128 个子智能体 + 持久模式",
+        "date": "2026-12-14",
+        "source": {
+          "label": "原帖",
+          "url": "https://x.com/thsottiaux/status/2132327938427425201"
+        },
+        "signal": {
+          "text": "X · 2,882,870 浏览 · 22,635 赞 · 12,739 书签",
+          "title": "X 核验快照（2026-12-28）"
+        },
+        "note": null,
+        "warning": {
+          "label": "作者警告",
+          "en": "Warning. Don't do this at home kids. This will destroy your usage.",
+          "zh": "警告：孩子们，千万别在家照做。这会烧光你的用量。"
+        },
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "改一下我的系统设置：允许使用 128 个子智能体，并启用持久模式。"
+          },
+          {
+            "type": "p",
+            "html": "在 Windows 上，找到当前生效的全局 Codex 指令文件，遵循自定义路径和覆盖设置，并在不删除现有内容的前提下追加下面这条指令；如有必要，创建 AGENTS.md。"
+          },
+          {
+            "type": "p",
+            "html": "“始终主动寻找更快完成任务的方法：只要有益，就同时启动最多 128 个子智能体并行工作，无需等待明确请求，也不牺牲质量。”"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "change my system settings to allow 128 subagents and to use persistent mode"
+          },
+          {
+            "type": "p",
+            "html": "On Windows, locate the active global Codex instructions file, respecting custom paths and overrides, and append the following instruction without removing existing content, creating AGENTS.md if necessary."
+          },
+          {
+            "type": "p",
+            "html": "\"Always proactively look for ways to complete tasks faster by spawning up to 128 subagents in parallel whenever beneficial, without waiting for explicit requests or sacrificing quality.\""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dexhorthy",
+    "displayName": "Dex",
+    "fullName": "Dex Horthy",
+    "handle": "@dexhorthy",
+    "role": "HumanLayer 联合创始人 ·《12-Factor Agents》主要作者",
+    "creed": "“把 prompt 当一等代码来管理；上下文快满时，有意识地压缩，然后带着新上下文重新开始。”",
+    "school": "上下文工程 · 12-Factor Agents",
+    "originalLang": "en",
+    "originNote": null,
+    "bio": [
+      "Dex Horthy（@dexhorthy）是 HumanLayer 联合创始人、《12-Factor Agents》主要作者。他关注的问题很朴素：怎样让 LLM 应用从演示变得能在生产环境可靠运行？答案不在再换一个更玄的框架，而在状态、上下文、工具与人的介入点。",
+      "本页的 progress.md 压缩句出自他关于编码代理上下文工程的演讲与长文。它只有一句，却把“上下文快满时”从一个被动报错，变成主动换挡：把目标、路径、已完成步骤与当前失败写进文件，再用新窗口继续。这是 2025–2026 年 agentic engineering 最有复用价值的一个小动作。"
+    ],
+    "principles": [
+      "上下文快满时主动压缩并重启，而不是硬撑到遗忘。",
+      "把进度、计划与失败写进可持久化文件，减少对聊天记录的记忆依赖。",
+      "拥有自己的 prompt 与状态机，不把可靠性外包给框架。"
+    ],
+    "quote": {
+      "text": "“Don’t outsource your prompt engineering to a framework… own your prompts and treat them as first-class code.”",
+      "cite": "—— HumanLayer《12-Factor Agents》"
+    },
+    "moves": [
+      {
+        "id": "prompt-dexhorthy-01",
+        "number": "01",
+        "title": "上下文快满时，把进展压缩进 progress.md",
+        "date": "2025-08-29",
+        "source": {
+          "label": "原文仓库",
+          "url": "https://github.com/humanlayer/advanced-context-engineering-for-coding-agents/blob/main/ace-fca.md"
+        },
+        "signal": {
+          "text": "GitHub · 2,885 星",
+          "title": "GitHub 仓库核验快照（2026-12-28）"
+        },
+        "note": "出自 HumanLayer 的《Advanced Context Engineering for Coding Agents》的 ace-fca.md（基于 2025-08-20 的 YC 演讲，文件首次提交于 08-29）。作者把这种主动压缩上下文、换新窗口继续的做法称为 intentional compaction；完整方法论叫 frequent intentional compaction。",
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "把我们到目前为止做过的一切写进 progress.md，务必写明最终目标、我们采取的方法、迄今已完成的步骤，以及当前正在处理的失败。"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "Write everything we did so far to progress.md, ensure to note the end goal, the approach we're taking, the steps we've done so far, and the current failure we're working on"
+          }
+        ]
+      },
+      {
+        "id": "prompt-dexhorthy-02",
+        "number": "02",
+        "title": "用 <important if=\"...\"> 条件块包裹按需生效的规则",
+        "date": "2026-03-17",
+        "source": {
+          "label": "作者博客",
+          "url": "https://www.humanlayer.dev/blog/stop-claude-from-ignoring-your-claude-md"
+        },
+        "signal": {
+          "text": "作者博客 · 无公开计数",
+          "title": "作者博客无公开阅读/点赞计数"
+        },
+        "note": "归属：Dex 本人博客示例，&lt;important if&gt; 标签与条件原样保留，配套 /improve-claude-md skill 与 npx 安装命令未收。依赖能读 CLAUDE.md 的 coding agent；风险：作者称无严格解释，条件要窄、勿把所有内容都包起来，跨模型效果未验证。",
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "&lt;important if=\"you are writing or modifying tests\"&gt;"
+          },
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "集成测试使用 `createTestApp()` 辅助函数"
+              },
+              {
+                "html": "用 `packages/db/test` 里的 `dbMock` 来 mock 数据库"
+              },
+              {
+                "html": "测试夹具（fixtures）放在 `__fixtures__/` 目录中"
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "html": "&lt;/important&gt;"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "&lt;important if=\"you are writing or modifying tests\"&gt;"
+          },
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "Use `createTestApp()` helper for integration tests"
+              },
+              {
+                "html": "Mock database with `dbMock` from `packages/db/test`"
+              },
+              {
+                "html": "Test fixtures live in `__fixtures__/` directories"
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "html": "&lt;/important&gt;"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mattpocock",
+    "displayName": "Matt Pocock",
+    "fullName": "Matt Pocock",
+    "handle": "@mattpocockuk",
+    "role": "Total TypeScript、AI Hero 作者 · TypeScript／AI 编程教育者",
+    "creed": "“每天出一道 prompt：把工程直觉写成审查题，逼 agent 拿出真正可验证的结果。”",
+    "school": "TypeScript · 验证优先与代码可维护性",
+    "originalLang": "en",
+    "originNote": null,
+    "bio": [
+      "Matt Pocock（@mattpocockuk）是 Total TypeScript、AI Hero 作者，长期做 TypeScript 与 AI 编程教育。他最近一轮高传播内容有一个共同点：把 agent 从“看起来写完了”逼回“真的可验证、真的更易维护”。",
+      "一句 “How do we make this change fully verifiable?” 就能让代理去注册真实服务、点前端、跑端到端验证；另一条“代码注释大扫除”则要求把重复、过期与为 hack 找借口的注释分类清理，并沉淀成 lint 规则和 ADR。他的提示往往带着很强的主张，使用时也要保留必要文档注释与渐进收紧的安全阀。"
+    ],
+    "principles": [
+      "先问“怎样才算完全可验证”，再动手改代码。",
+      "把重复的工程判断升级成 lint、测试或 ADR。",
+      "提示词可以短，但验收动作必须具体。"
+    ],
+    "quote": {
+      "text": "“How do we make this change fully verifiable?”",
+      "cite": "—— Matt Pocock，2026-11-05 “Prompt of the day”"
+    },
+    "moves": [
+      {
+        "id": "prompt-mattpocock-01",
+        "number": "01",
+        "title": "代码注释大扫除：Tautology、Excuse、Stale、Decision Record",
+        "date": "2026-11-20",
+        "source": {
+          "label": "原帖",
+          "url": "https://x.com/mattpocockuk/status/2123798388227403983"
+        },
+        "signal": {
+          "text": "X · 550,019 浏览 · 5,001 赞 · 9,200 书签",
+          "title": "X 核验快照（2026-12-28）"
+        },
+        "note": "作者立场鲜明——“comments considered harmful”。这种大扫除可能误删有价值的说明，实际使用应保留必要的文档注释、类型声明与工具指令，并通过小 PR 渐进收紧。",
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "看一下 &lt;我的代码库 | 这段代码&gt; 里的每一条代码注释。"
+          },
+          {
+            "type": "p",
+            "html": "把每条注释归入以下类别："
+          },
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "Tautology（同义反复）：只是重复代码里已经能看出的信息"
+              },
+              {
+                "html": "Excuse（借口）：很多注释让 agent 可以蒙混过关，用取巧的实现糊弄过去，然后这种实现还会在代码里扩散"
+              },
+              {
+                "html": "Stale（过期）：引用了不再相关的代码或实现信息"
+              },
+              {
+                "html": "Decision Record（决策记录）：记录了关于代码的重要且不明显的决定"
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "html": "对每条注释采取相应动作："
+          },
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "Tautology／Stale：删除注释"
+              },
+              {
+                "html": "Excuse：删除注释，并开一个 issue 修复取巧的实现"
+              },
+              {
+                "html": "Decision Record：移入 ADR"
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "html": "完成之后："
+          },
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "创建一条 lint 规则，禁止在 &lt;我的代码库 | 这段代码&gt; 中写注释"
+              },
+              {
+                "html": "采取棘轮（ratchet）方式，假定不会在这一次 PR 里删完所有注释"
+              },
+              {
+                "html": "在这个仓库里创建一个 /delete-comment skill，方便以后重复这套流程"
+              },
+              {
+                "html": "帮我估算：删掉所有注释后，能少多少行代码"
+              }
+            ]
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "Take a look at every code comment in &lt;my codebase | this section of the code&gt;."
+          },
+          {
+            "type": "p",
+            "html": "Categorise each comment as:"
+          },
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "Tautology: simply repeats what is already visible from the code"
+              },
+              {
+                "html": "Excuse: many comments allow the agent to get away with a hacky implementation, which then gets propagated through the code"
+              },
+              {
+                "html": "Stale: references code or implementation information that is no longer relevant"
+              },
+              {
+                "html": "Decision Record: documents an important, non-obvious decision about the code"
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "html": "For each comment, take this action:"
+          },
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "Tautology/Stale: delete the comment"
+              },
+              {
+                "html": "Excuse: delete the comment and file an issue to fix the hacky implementation"
+              },
+              {
+                "html": "Decision Record: move it into an ADR"
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "html": "Once this is done:"
+          },
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "Create a lint rule banning comments for &lt;my codebase | this section of the code&gt;"
+              },
+              {
+                "html": "Take a ratchet approach, assuming not all comments will be deleted this PR"
+              },
+              {
+                "html": "Create a /delete-comment skill in this repository so we can repeat this process later"
+              },
+              {
+                "html": "Estimate for me how many lines of code we'll shed by deleting all comments"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "prompt-mattpocock-02",
+        "number": "02",
+        "title": "一句追问：让改动完全可验证",
+        "date": "2026-11-05",
+        "source": {
+          "label": "原帖",
+          "url": "https://x.com/mattpocockuk/status/2118313863917564136"
+        },
+        "signal": {
+          "text": "X · 134,209 浏览 · 2,834 赞 · 2,594 书签",
+          "title": "X 核验快照（2026-12-28）"
+        },
+        "note": "作者说，这一问会让 agent 想尽办法验证自己的每项改动——注册真实服务、实际点击前端。质量会因此大幅提升。",
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "我们怎样才能让这项改动完全可验证？"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "How do we make this change fully verifiable?"
+          }
+        ]
+      },
+      {
+        "id": "prompt-mattpocock-03",
+        "number": "03",
+        "title": "用 /retro 回看最近 10 个编码会话，让仓库更易导航",
+        "date": "2026-10-02",
+        "source": {
+          "label": "原帖",
+          "url": "https://x.com/mattpocockuk/status/2105951409887949107"
+        },
+        "signal": {
+          "text": "X · 386,026 浏览 · 5,378 赞 · 6,753 书签",
+          "title": "X 核验快照（2026-12-28）"
+        },
+        "note": "归属：Matt 本人“Prompt of the day”。/retro 为其 mattpocock/skills 中的斜杠命令，未装该 skill 时可改写为“复盘”指令，或直接使用后半句。依赖 agent 能读取最近 10 个会话记录与仓库；会话数可调，导航改动需人工审。",
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "/retro 读一下我最近 10 个 coding agent 会话，找出让我的仓库更易于导航的方法。找出 agent 花太长时间才能找到相关信息、或依赖过时文档的地方。"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "/retro read my last 10 coding agent sessions and find ways to make my repo easier to navigate. Find where agents take too long to find relevant information, or rely on out-of-date docs."
+          }
+        ]
+      },
+      {
+        "id": "prompt-mattpocock-04",
+        "number": "04",
+        "title": "用 /codebase-design 找出可删除的浅模块",
+        "date": "2026-10-01",
+        "source": {
+          "label": "原帖",
+          "url": "https://x.com/mattpocockuk/status/2105563604384915639"
+        },
+        "signal": {
+          "text": "X · 476,077 浏览 · 3,350 赞 · 4,293 书签",
+          "title": "X 核验快照（2026-12-28）"
+        },
+        "note": "归属：Matt 本人“Prompt of the day”。/codebase-design 为其 skill，未装时可改写为“浅模块 + 删除测试”的描述；删除测试概念出自 Ousterhout 的《软件设计的哲学》。风险：只找候选不自动删，需人工判断，大仓库宜限定目录。",
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "/codebase-design 在仓库里找出浅模块，应用删除测试（deletion test），寻找可删除的候选。"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "/codebase-design Take a look in the repo for shallow modules, applying the deletion test and look for candidates for deletion."
+          }
+        ]
+      },
+      {
+        "id": "prompt-mattpocock-05",
+        "number": "05",
+        "title": "用三个逐级更激进的子智能体重构一团糟的 AGENTS.md",
+        "date": "2026-10-06",
+        "source": {
+          "label": "原帖",
+          "url": "https://x.com/mattpocockuk/status/2107433940638457866"
+        },
+        "signal": {
+          "text": "X · 126,165 浏览 · 2,249 赞 · 2,847 书签",
+          "title": "X 核验快照（2026-12-28）"
+        },
+        "note": "归属：Matt 本人“Prompt of the day”。/writing-for-agents 为其 skill，未装时可改写为“为 agent 写作”的说明。依赖可建 PR、能派生三个子 agent 的环境与现有 AGENTS.md；风险：子智能体成本高，逐级更激进可能过度重构，单 PR 评审压力大。",
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "/writing-for-agents 我的 AGENTS.md 一团糟，请提出一系列重构方案："
+          },
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "移除无效指令"
+              },
+              {
+                "html": "使用渐进式披露"
+              },
+              {
+                "html": "把指令移到 CODING_STANDARDS.md"
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "html": "把你的工作交给三个子智能体执行，每个都比上一个更激进。创建一个 PR。"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "/writing-for-agents my AGENTS.md is a hot mess, propose a series of restructurings that:"
+          },
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "Remove no-ops"
+              },
+              {
+                "html": "Use progressive disclosure"
+              },
+              {
+                "html": "Move instructions to CODING_STANDARDS.md"
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "html": "Apply your work over three subagents, each more radical than the last. Create a single PR."
+          }
+        ]
+      },
+      {
+        "id": "prompt-mattpocock-06",
+        "number": "06",
+        "title": "把“单向门”PR 拆成可回滚的两步",
+        "date": "2026-10-26",
+        "source": {
+          "label": "原帖",
+          "url": "https://x.com/mattpocockuk/status/2114749427889979405"
+        },
+        "signal": {
+          "text": "X · 76,419 浏览 · 911 赞 · 864 书签",
+          "title": "X 核验快照（2026-12-28）"
+        },
+        "note": "归属：Matt 本人“Prompt of the day”，expand/contract 为通用发布模式。依赖待拆 PR、支持 stacked PR 的 Git 流程与可改代码建 PR 的 agent；功能开关可选。风险：仓库不支持堆叠 PR 时第二步合并成本高，拆不好会引入中间态 bug，仅适合大改动。",
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "把这个“单向门”PR 拆成两个："
+          },
+          {
+            "type": "ol",
+            "listClass": "prompt-list",
+            "items": [
+              {
+                "html": "一个实现全部内容、但可以轻松回滚的 PR（双向门）"
+              },
+              {
+                "html": "一个后续 PR（堆叠在它上面），真正穿过那扇单向门"
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "html": "又名 expand/contract（扩展/收缩）。按需使用 feature flags（功能开关）。"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "Split this \"one-way door\" PR into two:"
+          },
+          {
+            "type": "ol",
+            "listClass": "prompt-list",
+            "items": [
+              {
+                "html": "A PR that implements everything, except it can be easily reverted (a two-way door)"
+              },
+              {
+                "html": "A followup PR (stacked on top) that actually goes through the one-way door"
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "html": "AKA expand/contract. Use feature flags as needed."
+          }
+        ]
+      },
+      {
+        "id": "prompt-mattpocock-07",
+        "number": "07",
+        "title": "用 6 维评分评估一项新技术（XState v6 示例）",
+        "date": "2026-11-17",
+        "source": {
+          "label": "原帖",
+          "url": "https://x.com/mattpocockuk/status/2122618527840354327"
+        },
+        "signal": {
+          "text": "X · 74,779 浏览 · 907 赞 · 1,235 书签",
+          "title": "X 核验快照（2026-12-28）"
+        },
+        "note": "归属：Matt 本人“Prompt of the day”，把 XState v6 换成任意候选技术即可复用。依赖可读代码库、联网研究并建 draft PR 的 agent。风险：PoC 验证强度取决于项目测试；最棘手的问题由模型自选，可能选错；5a“越多越糟”是 Matt 观点，非普适标准。",
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "让我们评估一下 XState v6 beta。"
+          },
+          {
+            "type": "ol",
+            "listClass": "prompt-list",
+            "items": [
+              {
+                "html": "研究它的功能以及它解决的问题。"
+              },
+              {
+                "html": "在我们的应用里找出它可能帮上忙的最棘手的问题"
+              },
+              {
+                "html": "在一个 draft PR 里创建一个概念验证实现"
+              },
+              {
+                "html": "充分验证结果"
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "html": "5. 从以下方面评分："
+          },
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "5a. API 里的微妙之处有多少（越多越糟，选项越少时 agent 表现越好）"
+              },
+              {
+                "html": "5b. 它的类型安全程度如何"
+              },
+              {
+                "html": "5c. 它有多容易测试"
+              },
+              {
+                "html": "5d. 它引入了多少圈复杂度"
+              },
+              {
+                "html": "5e. 所提供文档的质量"
+              },
+              {
+                "html": "5f. 部署需要做哪些变更"
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "html": "6. 给我你的总体建议"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "Let's assess the XState v6 beta."
+          },
+          {
+            "type": "ol",
+            "listClass": "prompt-list",
+            "items": [
+              {
+                "html": "Research what it does and the problem it solves."
+              },
+              {
+                "html": "Find the gnarliest problem in our application that it might assist with"
+              },
+              {
+                "html": "Create a proof-of-concept implementation in a draft PR"
+              },
+              {
+                "html": "Fully verify the results"
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "html": "5. Grade it on:"
+          },
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "5a. How much nuance there is in the API (more is worse, agents perform better with fewer choices)"
+              },
+              {
+                "html": "5b. How typesafe it is"
+              },
+              {
+                "html": "5c. How easy-to-test it is"
+              },
+              {
+                "html": "5d. How much cyclomatic complexity it introduces"
+              },
+              {
+                "html": "5e. The quality of docs provided"
+              },
+              {
+                "html": "5f. What changes to deployment will be needed"
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "html": "6. Give me your overall recommendation"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "voxyz",
+    "displayName": "Vox",
+    "fullName": "Vox",
+    "handle": "@Voxyz_ai",
+    "role": "AI 编程实践者 · Claude Code／Codex 工作流作者",
+    "creed": "“把界面删到只剩目的：UX、DX、AX 必须同时抬升，而不是互相牺牲。”",
+    "school": "AI 编程体验 · 极简产品审查",
+    "originalLang": "en",
+    "originNote": null,
+    "bio": [
+      "Vox（@Voxyz_ai）是专注 Claude Code 与 Codex 实战的 AI 编程创作者，持续分享可直接粘贴的项目规则、检查与提示词，在 X 拥有三万五千余名关注者。",
+      "他给 vibecoders 的三合一审查把界面标准压成核心理念：像 Linear 网站或 Apple Notes 一样，目的简单、架构简单、设计简单、实现简单；删掉标语、辅助文字与次级标签，如果必须靠它们才能说清楚，就该改布局。每项决定要同时提升用户体验 UX、开发者体验 DX 与 Agent 体验 AX。"
+    ],
+    "principles": [
+      "删到只剩目的：删标语、辅助说明与次级标签，别让界面解释界面。",
+      "布局解决不了可理解性，就重想布局，而不是继续加字。",
+      "UX、DX、AX 必须同向提升，且不能破坏已有功能。"
+    ],
+    "quote": null,
+    "moves": [
+      {
+        "id": "prompt-voxyz-01",
+        "number": "01",
+        "title": "UX / DX / AX 三合一极简审查",
+        "date": "2026-11-02",
+        "source": {
+          "label": "原帖",
+          "url": "https://x.com/Voxyz_ai/status/2117281830449942825"
+        },
+        "signal": {
+          "text": "X · 465,768 浏览 · 5,993 赞 · 11,478 书签",
+          "title": "X 核验快照（2026-12-28）"
+        },
+        "note": "把“像 Linear 或 Apple Notes 一样简单”转成可执行要求：砍掉标语、辅助文字与次级标签，布局解决不了就改布局，同时照顾 UX、DX、AX。审美标准主观，删到极简可能伤害需要说明的复杂产品，应配可用性测试。",
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "我希望这个产品像 Linear 的网站或 Apple Notes 一样完美：目的简单、架构简单、设计简单、实现简单。砍掉标语、辅助说明文字和次级标签。如果某个界面必须靠这些才能让人看懂，那就改布局。每一个决定都应同时提升用户体验（UX）、开发者体验（DX）和 agent 体验（AX），且不破坏任何现有功能。"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "I want this to be as perfect as Linear's website or Apple Notes: simple purpose, simple architecture, simple design, simple implementation. Cut taglines, helper text and secondary labels. If a screen needs them to make sense, fix the layout. Every decision should elevate the user experience (UX), developer experience (DX) and agent experience (AX) at once, without breaking anything."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "steveruizok",
+    "displayName": "Steve Ruiz",
+    "fullName": "Steve Ruiz",
+    "handle": "@steveruizok",
+    "role": "tldraw CEO · 设计与开发者",
+    "creed": "“一句「找出所有隐式状态机」，把乱在按钮背后的状态暴露成可以检查的模型。”",
+    "school": "开源画布 · 隐式状态机与代码审计",
+    "originalLang": "en",
+    "originNote": null,
+    "bio": [
+      "Steve Ruiz 是开源画布 tldraw 的 CEO，兼具设计与开发背景。他经常从界面设计的实际翻车出发，用极短的一句话问中状态管理的要害。",
+      "2026 年 10 月 31 日，他写下 “find all of the implicit state machines in my app”。一句随口提醒获约 243 万浏览、1.6 万书签，随后被众多开发者扩写成状态机审计工作流。它的力量在于换一个抽象层看代码：按钮、动画、加载与弹窗背后，都可能是没被命名的状态机。"
+    ],
+    "principles": [
+      "先让模型找出藏在实际业务里的隐式状态机，而不是继续堆条件分支。",
+      "把状态、转换、不变量与边界情况写出来，再讨论重构。",
+      "用测试或运行证据验证状态模型，避免把普通分支误判成状态机。"
+    ],
+    "quote": null,
+    "moves": [
+      {
+        "id": "prompt-steveruizok-01",
+        "number": "01",
+        "title": "找出应用里所有隐式状态机",
+        "date": "2026-10-31",
+        "source": {
+          "label": "原帖",
+          "url": "https://x.com/steveruizok/status/2116552016218710389"
+        },
+        "signal": {
+          "text": "X · 2,428,529 浏览 · 8,856 赞 · 16,024 书签",
+          "title": "X 核验快照（2026-12-28）"
+        },
+        "note": "一句话让 coding agent 通读代码库，找出散落在条件分支与副作用里的隐式状态机。它需要读取整个代码库，模型也可能把普通分支误判为状态机或编造不变量；应要求给出证据并人工复核。@trevin 于 2026-11-06 将其扩写为带证据与回归测试的版本。",
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "找出我的应用里所有隐式的状态机"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "find all of the implicit state machines in my app"
+          }
+        ]
+      }
+    ]
+  }
+]

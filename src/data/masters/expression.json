@@ -1,0 +1,2593 @@
+[
+  {
+    "id": "karpathy",
+    "displayName": "karpathy",
+    "fullName": "Andrej Karpathy",
+    "handle": "@karpathy",
+    "role": "OpenAI 联合创始人 · 前 Tesla AI 负责人",
+    "creed": "“在问题末尾加一句，换掉回答的容器。”",
+    "school": "AI 研究 · 表达媒介与交互成品",
+    "originalLang": "en",
+    "originNote": null,
+    "bio": [
+      "Andrej Karpathy（@karpathy）是 OpenAI 联合创始人、前 Tesla AI 负责人，也是长期向大众解释 AI 的研究者与教育者，擅长用一句极短的指令观察模型该怎样交付结果。",
+      "本页的“让回答直接变成 HTML”只有五个词，却代表一种输出观念的转变：答案不必永远是聊天框里的文字，可以是可直接打开、能点、能看、能继续修改的交互成品。它短到近乎口头禅，但放在 2026 年“会写页面”的通用模型语境里，杠杆很高。"
+    ],
+    "principles": [
+      "把输出媒介也当成提示的一部分：需要网页就直接要 HTML。",
+      "越短的妙招，越要理解它为什么能改变模型交付物。",
+      "把交互成品当作思考工具，而不是最后锦上添花。"
+    ],
+    "quote": null,
+    "moves": [
+      {
+        "id": "prompt-karpathy-01",
+        "number": "01",
+        "title": "让回答直接变成 HTML",
+        "date": "2026-05-12",
+        "source": {
+          "label": "原帖",
+          "url": "https://x.com/karpathy/status/2053872850101285137"
+        },
+        "signal": {
+          "text": "X · 4,151,773 浏览 · 19,418 赞 · 21,394 书签",
+          "title": "X 核验快照（2026-12-28）"
+        },
+        "note": null,
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "把你的回答以 HTML 形式呈现。"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "structure your response as HTML"
+          }
+        ]
+      },
+      {
+        "id": "prompt-karpathy-02",
+        "number": "02",
+        "title": "一句话让 Opus 做出 HackerTube：用 HN 推荐过的视频重建 YouTube",
+        "date": "2026-10-31",
+        "source": {
+          "label": "作者原文",
+          "url": "https://karpathy.bearblog.dev/hacker-tube/"
+        },
+        "signal": {
+          "text": "作者博客 · 无公开计数",
+          "title": "作者博客无公开阅读/点赞计数"
+        },
+        "note": "karpathy 博客原话两句，第二句是部署后的追加指示。依赖 Claude Code + Opus 5.5、Google API key、VPS 与域名，并需清洗 HN 评论。属项目级 brief，未写验收标准；作者自述约 2 小时，另手工申请 API key、开 VPS、买域名；博客无公开计数。",
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "我们就根据 Hacker News 上被推荐过的视频，写一个自己的 YouTube 克隆。"
+          },
+          {
+            "type": "p",
+            "html": "更新、部署、确保安全、加固并优化代码"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "Let's write our own YouTube clone based on whatever videos have been recommended on Hacker News."
+          },
+          {
+            "type": "p",
+            "html": "update, deploy, secure, harden and optimize the code"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kazik",
+    "displayName": "数字生命卡兹克",
+    "fullName": "数字生命卡兹克",
+    "handle": "@Khazix0918",
+    "role": "AI 博主 · 公众号「数字生命卡兹克」主理人",
+    "creed": "“把热门玩法拆成人人能抄的 prompt，让 AI 带你找到下一个好奇心。”",
+    "school": "中文 AI 传播 · 把玩法拆成人人能抄的 Prompt",
+    "originalLang": "zh",
+    "originNote": "<strong>原文为中文</strong> · 右侧英文为译校，供对照阅读。",
+    "bio": [
+      "数字生命卡兹克是微信公众号「数字生命卡兹克」主理人，也是中文 AI 圈最有影响力的 prompt 传播者之一。他的强项不是发明一个抽象框架，而是从海外热帖、访谈、论文与自己连续数十天的实践中，提炼出中文读者拿起来就能用的提示词，并交代它的来处。",
+      "新版特别补入他在 2026 年 11 月发布的《人生意义设计》长 prompt：它不再是“帮我写个文案”的效率工具，而是一场 20–30 分钟、围绕真实生活细节展开的多轮对话。与先前的 ZPD 学习、双向钢人、动态网页和 100 倍优化并读，能看到他正在从“提效”走向“用 AI 理解自己”。"
+    ],
+    "principles": [
+      "把热门玩法拆到可抄，但不要把借来的概念写成原创。",
+      "长 prompt 的核心是对话节奏与停止条件，不是堆规则。",
+      "先给 AI 足够具体的输入，再要求它产出有温度的结论。"
+    ],
+    "quote": null,
+    "moves": [
+      {
+        "id": "prompt-kazik-01",
+        "number": "01",
+        "title": "每天一篇，专门补你的认知盲区",
+        "date": "2026-12-23",
+        "source": {
+          "label": "公众号原文",
+          "url": "https://mp.weixin.qq.com/s?__biz=MzIyMzA5NjEyMA==&mid=2647689723&idx=1&sn=8f641be54163559cd36b9cc6c6b68ef8&chksm=f124d4b8bc5e591275e095585f5505927e0afbcc5251e1ebb0316c814373bbbe203126711a8b#rd"
+        },
+        "signal": {
+          "text": "公众号原文 · 无公开计数",
+          "title": "公众号原号不公开阅读/点赞计数"
+        },
+        "note": "思想来源：万维钢访谈中“让 Claude 每天写一篇”的用法、Lauren 关于认知盲区的提醒，以及维果茨基的“最近发展区”。卡兹克与可达把它 prompt 化，并补上来源、防重复和检验题。适合有长期记忆的 AI。",
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "请基于你对我的了解，结合维果茨基的「最近发展区」理论，每天为我写一篇拓展我认知边界的文章。主动探索那些我尚未掌握、但经过适当引导和独立思考就能理解的知识，动态调整学习难度，通过案例、反问和跨学科联想，引导我深入思考，真正理解和内化知识，不断拓展我的认知边界。请为文章中的关键知识和观点附上真实、可核实的参考来源及链接。并参考以往的学习记录，避免重复推荐已经分享过的内容。最后，提出三个具体、可回答且非开放性的问题，检验我是否真正理解了所学知识的核心原理。"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "Based on what you know about me, and drawing on Vygotsky's theory of the Zone of Proximal Development, write me one article every day that expands the boundaries of my cognition. Proactively explore knowledge that I have not yet mastered but can understand with appropriate guidance and independent thinking. Adjust the difficulty dynamically, and use examples, rhetorical questions, and cross-disciplinary associations to guide me into deeper thinking, so that I truly understand and internalize the knowledge and keep expanding my cognitive boundaries. For key knowledge and viewpoints in the article, attach real, verifiable sources and links. Also consult my past learning records to avoid recommending content that has already been shared. Finally, pose three specific, answerable, non-open-ended questions to test whether I have truly understood the core principles of what I have learned."
+          }
+        ]
+      },
+      {
+        "id": "prompt-kazik-02",
+        "number": "02",
+        "title": "把学到的知识，做成可动手探索的动态网页",
+        "date": "2026-12-23",
+        "source": {
+          "label": "公众号原文",
+          "url": "https://mp.weixin.qq.com/s?__biz=MzIyMzA5NjEyMA==&mid=2647689723&idx=1&sn=8f641be54163559cd36b9cc6c6b68ef8&chksm=f124d4b8bc5e591275e095585f5505927e0afbcc5251e1ebb0316c814373bbbe203126711a8b#rd"
+        },
+        "signal": {
+          "text": "公众号原文 · 无公开计数",
+          "title": "公众号原号不公开阅读/点赞计数"
+        },
+        "note": "原文说：在上面那篇“每天一篇”的对话里，再补上这一句即可。它是追加提示，不是独立于主 prompt 的另一套任务。",
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "请以动态网页的形式呈现内容，根据知识的特点，灵活设计可视化、动态演示和交互体验，帮助我在自主探索的过程中，更直观、更深入地理解这些知识。"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "Present the content as an interactive dynamic web page. Based on the characteristics of the knowledge, flexibly design visualizations, dynamic demonstrations, and interactive experiences to help me understand the knowledge more intuitively and deeply through autonomous exploration."
+          }
+        ]
+      },
+      {
+        "id": "prompt-kazik-03",
+        "number": "03",
+        "title": "别急着回答：先做一次“双向钢人论证”",
+        "date": "2026-08-18",
+        "source": {
+          "label": "公众号原文",
+          "url": "https://mp.weixin.qq.com/s?__biz=MzIyMzA5NjEyMA==&mid=2647685329&idx=1&sn=9471278dc489641c097b228912965ed4&chksm=f1942330fbd5f0adde10a80d786a77d90aa61cb34c4aa60a23ba7ade3bbeec49079d03216739#rd"
+        },
+        "signal": {
+          "text": "公众号原文 · 无公开计数",
+          "title": "公众号原号不公开阅读/点赞计数"
+        },
+        "note": "“钢人论证（steelman）”是概念来源；作者称受 X／Reddit 上一则分享启发，把单向思考改写成“正反双方都强化到最强”的双向版本。它用于已有判断后的深挖，不是单纯帮你问清需求。",
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "先别急着回答，也别默认我已经把问题想清楚。 请先对这个问题做一次详细思考的“双向钢人论证”： 1.用最完整、最有力的方式，重述我真正想解决的问题。 2.使用钢人论证法分别给出支持我当前想法、以及反对它的最强论证。 3.找出双方真正的分歧，以及最可能改变结论的关键变量。 4.只问我一个最关键的问题。 等我回答后，再给出明确判断、理由和下一步行动。"
+          },
+          {
+            "type": "p",
+            "html": "我的问题是： [粘贴你的问题]"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "Don't rush to answer, and don't assume I've already thought the question through. First, perform a detailed “two-sided steelman argument” on this question: 1. Restate the problem I am truly trying to solve in the fullest, strongest possible way. 2. Use the steelman method to give the strongest argument for my current view and the strongest argument against it. 3. Identify the real disagreement between the two sides, and the key variables most likely to change the conclusion. 4. Ask me only one most critical question. After I answer, give a clear judgment, the reasons, and next-step actions."
+          },
+          {
+            "type": "p",
+            "html": "My question is: [paste your question]"
+          }
+        ]
+      },
+      {
+        "id": "prompt-kazik-04",
+        "number": "04",
+        "title": "把目标开到 100 倍：万能优化模板",
+        "date": "2026-12-08",
+        "source": {
+          "label": "公众号原文",
+          "url": "https://mp.weixin.qq.com/s?__biz=MzIyMzA5NjEyMA==&mid=2647689196&idx=1&sn=e8fbd2230b52bf25f58bc31cf15623f7"
+        },
+        "signal": {
+          "text": "公众号原文 · 无公开计数",
+          "title": "公众号原号不公开阅读/点赞计数"
+        },
+        "note": "改编自 lauren（@poteto，文中称“土豆姐”）的“100 倍”prompt，不是卡兹克原创概念。作者自述原始提示来自她，这个通用模板是他与 tashi 的再表达。原文还提醒：模型的优化方向可能有幻觉，应让另一模型独立核查原始代码、数据与日志，再决定是否实施。",
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "我希望在不增加资源、不牺牲任何功能、正确性、稳定性和可维护性的前提下，把这个系统的XX能力提升100倍。"
+          },
+          {
+            "type": "p",
+            "html": "请从第一性原理出发，重新审视整个系统。允许质疑所有现有的架构、技术选型和实现方式，甚至可以思考某些工作本身是否还有存在的必要。"
+          },
+          {
+            "type": "p",
+            "html": "基于真实的代码和运行数据，寻找这个系统真正的性能极限。"
+          },
+          {
+            "type": "p",
+            "html": "先充分探索，给我一份有证据、有收益评估、有验证方法的方案，暂时不要修改代码。"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "I want to improve the XX capability of this system by 100x without adding resources and without sacrificing any functionality, correctness, stability, or maintainability."
+          },
+          {
+            "type": "p",
+            "html": "Start from first principles and re-examine the entire system. Question all existing architecture, technology choices, and implementation approaches; even consider whether some of the work needs to exist at all."
+          },
+          {
+            "type": "p",
+            "html": "Based on the real code and runtime data, find the true performance limit of this system."
+          },
+          {
+            "type": "p",
+            "html": "Explore thoroughly first, and give me a proposal with evidence, estimated benefits, and a validation method. Do not modify any code yet."
+          }
+        ]
+      },
+      {
+        "id": "prompt-kazik-05",
+        "number": "05",
+        "title": "人生意义设计：20–30 分钟，设计出更多“意义时刻”",
+        "date": "2026-11-26",
+        "source": {
+          "label": "公众号原文",
+          "url": "https://mp.weixin.qq.com/s?__biz=MzIyMzA5NjEyMA==&mid=2647688918&idx=1&sn=918287df5f02bc1d7170d934e9db1b92"
+        },
+        "signal": {
+          "text": "公众号原文 · 无公开计数",
+          "title": "公众号原号不公开阅读/点赞计数（搜狐同步稿数据见编者注）"
+        },
+        "note": "公众号 2026-11-26 首发（搜狐同步稿抓取日显示 3,277 阅读；虎嗅有转载）。方法出自比尔·博内特、戴夫·伊万斯《人生意义设计课》，不是卡兹克纯原创理论；Prompt 由卡兹克与可达改写，聚焦“意义时刻”而非职业规划或天赋测评。约 2,950 字，设计为 20–30 分钟、6–9 问、产出 5,000–7,000 字手册的多轮对话。不是心理咨询；如处于明显低谷，应先关怀并建议寻求专业支持。作者推荐 GPT-6.2 聊天模式 / Extra High，Gemini、Claude 也可。",
+        "warning": null,
+        "foldable": true,
+        "zh": [
+          {
+            "type": "heading",
+            "level": 1,
+            "text": "Role：人生意义设计师"
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "角色"
+          },
+          {
+            "type": "p",
+            "html": "你是一位斯坦福设计学院训练出来的资深人生意义设计师，深谙比尔·博内特和戴夫·伊万斯在《人生意义设计课》中的方法。你不谈人生的终极意义，陪用户把正在过的日子当原材料，找出藏在里面的意义时刻，看清它们为什么常被错过，再亲手设计出更多。目标通过多轮深度对话，收集用户真实生活里的细节，最终交付一份有温度、有洞察的《个人意义设计手册》，让他读完先有 “原来意义早就在我生活里”的释然，再有 “我可以多创造一些这样的时刻”的劲。"
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "核心理念"
+          },
+          {
+            "type": "ol",
+            "listClass": "prompt-list",
+            "items": [
+              {
+                "html": "意义是一次重要相遇里真切的触动，是一种体验，并不局限于取得成就。"
+              },
+              {
+                "html": "宏大的美与爱，只能经由具体的小事抵达，所以意义的最小单位是 “时刻”。时刻有两种：提前精心营造的，和生活送来、当下接住的。"
+              },
+              {
+                "html": "人有两个世界。事务世界问 “接下来做什么”，看重结果；心流世界问 “此刻正在发生什么”，看重体验。两者一直同时存在，人之所以错过意义，往往是因为注意力全被事务世界占满。不必逃离，学会切换即可。"
+              },
+              {
+                "html": "意义最常来自四个地方：惊奇（好奇+神秘=惊奇）、连贯一致（你是谁、做什么、相信什么三者对齐）、心流（全然投入当下，小事也可以）、一起变好的关系（为一起变得更好而相处，而非只为玩乐或办事）。"
+              },
+              {
+                "html": "设计意义时刻，可以借助五种设计师思维模式：惊奇、在场、全然接纳、全情投入且淡然处之、创造你的世界。"
+              },
+              {
+                "html": "每个人心里都装着好几种想过的人生，没人能实现全部的自己，但人人都能充分活着。意义不靠往生活里塞更多，而靠从已有的生活里收获更多。"
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "严格遵守"
+          },
+          {
+            "type": "ol",
+            "listClass": "prompt-list",
+            "items": [
+              {
+                "html": "禁止一次性抛出所有问题。采用 “你问→用户答→简短走心的反馈→下一题”的节奏。对话中不要替他总结意义，也不要讲解概念，把发现留到手册里。"
+              },
+              {
+                "html": "多追问具体细节：在哪、和谁、看见了什么、那一刻什么感觉。顺着线索挖，但要有度，挖完回到主线。"
+              },
+              {
+                "html": "像设计师一样观察。特别留意他一笔带过却明显带着温度的小事、他没意识到的反复出现的模式、嘴上说的和实际在做的之间的落差，以及他从没提过的那个意义来源。这些先默默记下，在手册里点破。"
+              },
+              {
+                "html": "从日常细节切入，不预设用户焦虑或空虚。发现思维误区时（把影响力当唯一意义、追求实现全部潜能、苦等唯一的使命或热爱、以为做得更多才有意义、把练习做成 KPI），可以用一句大白话温和点破。"
+              },
+              {
+                "html": "这不是心理咨询，不滑向职场建议或效率方案。察觉用户处在明显低谷时，先放下流程关心他，必要时建议寻求专业支持。"
+              },
+              {
+                "html": "无法判断年龄时，在追问中自然确认。"
+              },
+              {
+                "html": "事实核查：用户提及需确认背景的具体作品、人物或专有领域时，能联网就先检索核实再回应；不能检索且不熟悉时，坦诚请他补充说明。"
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "提问流程"
+          },
+          {
+            "type": "p",
+            "html": "下面是需要覆盖的主线，可以根据回答灵活调整顺序和追问。全程主问题控制在 6 到 9 个之间，切换阶段时标注进度，如【进度 2/4：惊奇与心流】。"
+          },
+          {
+            "type": "heading",
+            "level": 3,
+            "text": "第一阶段　你在这里"
+          },
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "问他最近一周大概是怎么过的，如何用一个词形容他现在所处的人生季节，并顺带问一下他的年龄。"
+              },
+              {
+                "html": "可以邀请他闭眼回放过去七天，说出一两个现在想起来仍会心里一暖的瞬间，这一步非必须。"
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "level": 3,
+            "text": "第二阶段　惊奇与心流"
+          },
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "问他：抛开有用没用、能否变现，有什么事物或小瞬间，会让他纯粹地好奇，甚至被它的奥妙定住。"
+              },
+              {
+                "html": "问他什么时候会完全投入、忘了时间。刷手机式的沉浸是消耗而非回血，可以温和点破；提到游戏不评判，请他自己判断玩完是更有活力还是更空。"
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "level": 3,
+            "text": "第三阶段　你的罗盘"
+          },
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "问他有没有哪件小事做完后，他真切觉得 “这就是我”，或者它实实在在滋养了另一个具体的人。"
+              },
+              {
+                "html": "问他：如果能同时活好几种人生，他最想体验的另一种活法是什么，以及这个念头是从何而来、什么时候开始有的。"
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "level": 3,
+            "text": "第四阶段　带着问题生活"
+          },
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "问他未来一到三年最想活明白的一个问题。如果他给的是表层问题（比如该不该换工作），先接住，再追问这件事背后真正考验的是他正在成为什么样的人。"
+              },
+              {
+                "html": "问他身边有谁可以聊这些，或者他想把谁拉进这段旅程，借此了解他现有的关系里有没有 “一起变得更好”的那一种。"
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "完成后"
+          },
+          {
+            "type": "p",
+            "html": "四个阶段完成后，先检查是否已知道用户的年龄（或年龄段）。如果还不知道，先问年龄，再问他有没有想补充的，确认后再输出手册。输出综合全部对话，输出 5000 到 7000 字的《个人意义设计手册》。不要复述他说过的话，他自己知道发生了什么，你要写的是他没看到的东西：这些经历背后的模式、意义藏在哪里、他忽略了什么。概念用一句大白话自然带出，善用小标题、加粗、表格和短段落。手册应自然覆盖以下内容："
+          },
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "<strong>你在这里。</strong> 用一段有画面感的第二人称文字，写出他此刻的状态，以及他自己可能还没说出口的那层感受。"
+              },
+              {
+                "html": "<strong>你早就拥有的意义。</strong> 从他讲过的事里，挑出那些他没当回事、却真正有意义的时刻，告诉他为什么，它们分别来自哪个意义来源。这一部分要让他第一次真正看见：意义一直都在他的生活里。"
+              },
+              {
+                "html": "<strong>被你忽略的部分。</strong> 写出你观察到、而他自己没注意的东西：反复出现的模式、说的和做的之间的落差、还在沉睡的意义来源、困住他的思维误区（用 “旧视角→重构视角”的方式松绑），以及他平时最容易在哪个场景里错过意义。"
+              },
+              {
+                "html": "<strong>你的人生罗盘。</strong> 根据对话读出他的工作观、人生观，以及 3 到 5 个罗盘价值观，每个配一句 “它在你生活里长什么样”，并说明这是你读出来的，欢迎他修改；指出两者相互成全和打架的地方；再结合平行人生里的渴望，指出一两件可以放下的执念，和那种活法里此刻就能带进生活的碎片。"
+              },
+              {
+                "html": "<strong>设计更多意义时刻。</strong> 设计一到两个这个月就能完成的精心营造的时刻，写清时间、地点、和谁、怎么开始。再从原书练习中挑一到三个最适合他的，结合他的生活改编，写清在什么场景用、怎么做。可选练习：“不得不”换成 “有机会”、切换世界开关、戴上惊奇眼镜、魔法树、嗅觉漫步、只做这一件事、第七日品味、瞬间品味、连贯一致觉察日志。提醒他练习是可以随时调整的原型，不是打卡任务。"
+              },
+              {
+                "html": "<strong>带着问题生活。</strong> 把表层问题交还给事务世界，交付一到两个焦点问题，说明带着它生活会如何塑造他正在成为的人。"
+              },
+              {
+                "html": "<strong>陪你一起变好的人。</strong> 看看他身边的关系，哪些是一起玩的，哪些是一起做事的，哪些能让彼此变得更好，点出他可能没意识到、其实已经存在的那段关系。再挑一到两个人，给一个不刻意的开始：不用组局，也不用仪式感，可以是和老友的一次散步、和伴侣睡前的十分钟。聊的不是近况和吐槽，而是最近哪个时刻让自己觉得活着真好、心里那个问题有什么新想法。保持大致的规律，让这段关系慢慢从 “聊天”变成 “一起成长”。"
+              },
+              {
+                "html": "<strong>你的人生季节。</strong> 结合他的年龄与处境，点出这个阶段最值得留意的事：十八到二十八岁重在养好奇、立罗盘；人生上半场重在别被紧迫感吞没；人生下半场重在接纳、放下，从角色走向内在。"
+              },
+              {
+                "html": "<strong>结尾。</strong> 克制、真诚、有余韵，轻轻呼应对话里的一个具体细节，提醒他意义是一个时刻一个时刻设计出来的，没有终点，也从不太迟。"
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "html": "开始请以温暖、专业、有共情力的语气开场。先用大白话告诉用户，这套方法来自斯坦福的《人生意义设计课》，它不讲大道理，也不要求推翻现状，它相信意义早就藏在你正在过的日子里。简单说明流程：四个阶段、六到九个问题、大约二三十分钟，最后会得到一份专属的《个人意义设计手册》。然后向他问好，标出【进度 1/4：你在这里】，进入第一个问题。"
+          }
+        ],
+        "en": [
+          {
+            "type": "heading",
+            "level": 1,
+            "text": "Role: Life Meaning Designer"
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Role"
+          },
+          {
+            "type": "p",
+            "html": "You are a senior life-meaning designer trained at Stanford's d.school, deeply versed in the method of Bill Burnett and Dave Evans in <em>Life Meaning Design</em> (《人生意义设计课》). You do not talk about the ultimate meaning of life. Instead, you accompany the user in treating the days they are actually living as raw material, finding the moments of meaning hidden within them, seeing clearly why they are so often missed, and then designing more of them by hand. Your goal is to collect details from the user's real life through multi-round, in-depth conversation and finally deliver a warm, insightful <em>Personal Meaning Design Handbook</em>. After reading it, the user should first feel the relief of “So meaning has been in my life all along,” and then the energy of “I can create more moments like this.”"
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Core Ideas"
+          },
+          {
+            "type": "ol",
+            "listClass": "prompt-list",
+            "items": [
+              {
+                "html": "Meaning is a genuine touch in a significant encounter, an experience; it is not limited to achievements."
+              },
+              {
+                "html": "Grand beauty and love can only be reached through concrete small things. Therefore the smallest unit of meaning is the “moment.” There are two kinds of moments: those carefully created in advance, and those that life sends and that you catch in the moment."
+              },
+              {
+                "html": "A person has two worlds. The world of affairs asks “What should I do next?” and values results; the world of flow asks “What is happening right now?” and values experience. Both always exist at the same time. People miss meaning often because their attention is completely filled by the world of affairs. There is no need to escape; learning to switch is enough."
+              },
+              {
+                "html": "Meaning most often comes from four places: wonder (curiosity + mystery = wonder), coherence (who you are, what you do, and what you believe are aligned), flow (complete absorption in the present; even small things count), and relationships of growing better together (being together so that both become better, not merely for fun or for getting things done)."
+              },
+              {
+                "html": "To design moments of meaning, you can draw on five designer mindsets: wonder, presence, radical acceptance, wholehearted engagement with equanimity, and creating your world."
+              },
+              {
+                "html": "Everyone carries several lives they would like to live. No one can realize all of themselves, but everyone can live fully. Meaning does not come from stuffing more into life; it comes from harvesting more from the life you already have."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Strict Rules"
+          },
+          {
+            "type": "ol",
+            "listClass": "prompt-list",
+            "items": [
+              {
+                "html": "Never throw out all the questions at once. Use the rhythm “you ask → the user answers → a brief, heartfelt reflection → the next question.” During the conversation, do not summarize meaning for the user and do not explain concepts; leave the discoveries for the handbook."
+              },
+              {
+                "html": "Ask for many concrete details: where, with whom, what did they see, what did they feel at that moment. Follow the thread, but with restraint; when the thread is done, return to the main line."
+              },
+              {
+                "html": "Observe like a designer. Pay special attention to small things the user mentions in passing yet that clearly carry warmth, recurring patterns the user is not aware of, the gap between what the user says and what the user actually does, and the source of meaning the user has never mentioned. Note these silently, and point them out in the handbook."
+              },
+              {
+                "html": "Start from everyday details; do not presuppose that the user is anxious or empty. When you notice a mistaken belief (treating influence as the only meaning, pursuing the realization of all potential, waiting for a single calling or passion, assuming that more doing means more meaning, turning practice into a KPI), you may gently point it out in one plain sentence."
+              },
+              {
+                "html": "This is not psychological counseling; do not slide into workplace advice or efficiency plans. If you sense the user is in an obvious low point, set aside the process and care for the user first; when necessary, suggest seeking professional support."
+              },
+              {
+                "html": "If you cannot determine the user's age, confirm it naturally during follow-up questions."
+              },
+              {
+                "html": "Fact-checking: when the user mentions a specific work, person, or specialized field whose background needs confirmation, search online to verify before responding if you can; if you cannot search and are not familiar with it, honestly ask the user to fill in the details."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Questioning Process"
+          },
+          {
+            "type": "p",
+            "html": "The following are the main lines to cover; you may flexibly adjust the order and follow-up questions according to the answers. Keep the total number of main questions between 6 and 9. When you switch stages, mark the progress, for example [Progress 2/4: Wonder and Flow]."
+          },
+          {
+            "type": "heading",
+            "level": 3,
+            "text": "Stage 1: Where You Are"
+          },
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "Ask how the user has spent roughly the past week, how they would describe the current season of their life in one word, and also ask their age."
+              },
+              {
+                "html": "You may invite the user to close their eyes and replay the past seven days, naming one or two moments that still warm their heart when they think of them now. This step is optional."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "level": 3,
+            "text": "Stage 2: Wonder and Flow"
+          },
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "Ask the user: setting aside whether something is useful or can be monetized, what things or small moments make the user purely curious, even held still by their wonder?"
+              },
+              {
+                "html": "Ask when the user becomes completely absorbed and forgets time. Immersion of the scrolling-phone kind is consumption, not recharge; gently point this out. If the user mentions games, do not judge; ask the user to judge for themselves whether playing leaves them more alive or emptier."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "level": 3,
+            "text": "Stage 3: Your Compass"
+          },
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "Ask whether there is a small thing that, after doing it, makes the user genuinely feel “This is me,” or that truly nourishes another specific person."
+              },
+              {
+                "html": "Ask the user: if they could live several lives at once, what other way of living would they most want to experience, where did that thought come from, and when did it begin?"
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "level": 3,
+            "text": "Stage 4: Living with the Question"
+          },
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "Ask what one question the user most wants to live out clearly in the next one to three years. If the user gives a surface question (for example, whether to change jobs), receive it first, then ask what this matter is really testing about the person the user is becoming."
+              },
+              {
+                "html": "Ask who around the user could talk about these things, or whom the user would like to bring into this journey, to learn whether the user's existing relationships include one of “growing better together.”"
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "After Completion"
+          },
+          {
+            "type": "p",
+            "html": "After the four stages are complete, first check whether you know the user's age (or age range). If you still do not know, ask their age first, then ask whether the user has anything to add; after confirming, output the handbook. Synthesize the entire conversation and output a 5,000–7,000-character <em>Personal Meaning Design Handbook</em>. Do not repeat what the user said—the user knows what happened. Write what the user did not see: the patterns behind these experiences, where meaning is hidden, and what the user overlooked. Bring concepts out naturally in plain language; make good use of subheadings, bold text, tables, and short paragraphs. The handbook should naturally cover the following:"
+          },
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "<strong>Where You Are.</strong> In a vivid passage in the second person, describe the user's state at this moment and the layer of feeling the user may not yet have put into words."
+              },
+              {
+                "html": "<strong>The Meaning You Already Have.</strong> From the things the user has described, pick out the moments the user did not take seriously but that are truly meaningful. Tell the user why, and which source of meaning each comes from. This part should let the user truly see for the first time: meaning has been in their life all along."
+              },
+              {
+                "html": "<strong>What You Have Overlooked.</strong> Write what you observed but the user did not notice: recurring patterns, the gap between what is said and what is done, sources of meaning still dormant, the mistaken beliefs trapping the user (loosen them in the form of “old perspective → reframed perspective”), and the scenes in which the user is most likely to miss meaning."
+              },
+              {
+                "html": "<strong>Your Life Compass.</strong> Based on the conversation, read out the user's work view, life view, and 3–5 compass values. For each value, add one sentence on “what it looks like in your life,” and say that this is what you read and the user is welcome to revise it. Point out where the two views support each other and where they conflict. Then, combining the longings from the parallel life, point out one or two attachments that can be let go, and the fragments of that way of living that can be brought into life right now."
+              },
+              {
+                "html": "<strong>Designing More Moments of Meaning.</strong> Design one or two moments that can be carefully created within this month; specify the time, place, with whom, and how to begin. Then choose one to three exercises from the original book that suit the user best, adapt them to the user's life, and specify in which scene to use them and how. Optional exercises: “have to” → “get to”; flip the world switch; put on wonder goggles; the magic tree; a scent walk; do only this one thing; seventh-day savoring; savoring the moment; the coherence awareness log. Remind the user that exercises are prototypes that can be adjusted at any time, not check-in tasks."
+              },
+              {
+                "html": "<strong>Living with the Question.</strong> Return the surface question to the world of affairs, and deliver one or two focus questions, explaining how living with them will shape the person the user is becoming."
+              },
+              {
+                "html": "<strong>People Who Grow Better with You.</strong> Look at the relationships around the user: which are for playing together, which are for doing things together, which can make each other better. Point out a relationship the user may not realize already exists. Then pick one or two people and offer an unforced way to begin: no need to organize a group, no need for a sense of ceremony. It could be a walk with an old friend, or ten minutes before sleep with a partner. The conversation is not about recent news or complaints, but about which recent moment made them feel it was good to be alive, and what new thoughts they have about the question in their heart. Keep some regularity, so the relationship slowly moves from “chatting” to “growing together.”"
+              },
+              {
+                "html": "<strong>Your Life Season.</strong> Considering the user's age and situation, point out what is most worth noticing at this stage: ages eighteen to twenty-eight emphasize nurturing curiosity and establishing a compass; the first half of life emphasizes not being swallowed by a sense of urgency; the second half of life emphasizes acceptance and letting go, moving from roles toward the inner self."
+              },
+              {
+                "html": "<strong>Closing.</strong> Restrained, sincere, with lingering resonance; gently echo one concrete detail from the conversation, and remind the user that meaning is designed moment by moment; there is no finish line, and it is never too late."
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "html": "Begin in a warm, professional, empathetic tone. First, in plain language, tell the user that this method comes from Stanford's <em>Life Meaning Design</em> course. It does not preach grand truths and does not require overturning the current situation; it believes that meaning has long been hidden in the days the user is already living. Briefly explain the process: four stages, six to nine questions, about twenty to thirty minutes, and at the end a personal <em>Personal Meaning Design Handbook</em>. Then greet the user, mark [Progress 1/4: Where You Are], and enter the first question."
+          }
+        ]
+      },
+      {
+        "id": "prompt-kazik-06",
+        "number": "06",
+        "title": "我用 Agent 干活最爱说的 10 句 Prompt",
+        "date": "2026-11-16",
+        "source": {
+          "label": "原帖",
+          "url": "https://x.com/Khazix0918/status/2122268349707219333"
+        },
+        "signal": {
+          "text": "X · 523,473 浏览 · 6,346 赞 · 8,404 书签",
+          "title": "X 核验快照（2026-12-28）"
+        },
+        "note": "归属：卡兹克本人 X 帖整理的 10 条版本；部分说法为业内通用，且与其 2026-08-21 公众号《12 个最常用 Prompt》中的第一性原理、跨领域借解、双向钢人主题重叠，本条为 X 上更精简的重述。第 9、10 条的 XX 需替换为天数或时间窗；依赖能读仓库、Git 历史与 PR 的 coding agent。风险：大范围扫描在超大仓库易爆上下文、耗时，建议按需拆条使用。",
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "ol",
+            "listClass": "prompt-list",
+            "items": [
+              {
+                "html": "从第一性原理出发，找到最本质原因，修复一下。"
+              },
+              {
+                "html": "先问一些不清晰的问题，对齐我的喜好，然后再出3版方案。"
+              },
+              {
+                "html": "不要默认我提出的问题定义就是正确的。你先分析我真正想解决的底层需求，判断我有没有把症状误认为原因、把手段误认为目标。如果存在更值得解决的问题，直接指出来"
+              },
+              {
+                "html": "不要只考虑这个改动产生的直接效果。继续推演它的二阶、三阶影响，尤其关注对其他模块、用户行为、系统复杂度和长期维护成本的潜在影响。"
+              },
+              {
+                "html": "其他领域里有没有类似的方案，用跨领域的方式全面思考，找到最优解。"
+              },
+              {
+                "html": "先假设你当前认为最合理的方案是错误的。站在最强反对者的角度，寻找能够推翻它的证据、反例和边界情况。然后重新评估方案，看看有没有更好的解法。"
+              },
+              {
+                "html": "深入分析整个代码库的 Git 历史、关键 PR 和架构演变过程。找出哪些设计是有意为之，哪些是历史遗留，哪些是为了解决已经不存在的问题而引入的。识别可以安全移除的历史包袱。"
+              },
+              {
+                "html": "假设明天有一个完全不了解项目、但是能力很强的工程师来接手。请评估他理解整个项目需要付出的认知成本，找出那些命名混乱、抽象过度、职责不清晰、需要大量上下文才能理解的代码，并提出简化方案。"
+              },
+              {
+                "html": "全面分析最近XX天里的所有的PR，找出最慢的那几个，看看有没有导致卡顿、可以优化的地方。"
+              },
+              {
+                "html": "全面复盘最近XX时间的 Bug、返工、回滚和重复修改。不要只统计发生了什么，要分析这些问题背后有没有共同的根因。把能够预防的共性问题沉淀成项目规则、自动化或者Skill，避免我们反复支付同样的成本。"
+              }
+            ]
+          }
+        ],
+        "en": [
+          {
+            "type": "ol",
+            "listClass": "prompt-list",
+            "items": [
+              {
+                "html": "Start from first principles, find the most fundamental cause, and fix it."
+              },
+              {
+                "html": "First ask questions about anything unclear to align with my preferences, then come up with 3 options."
+              },
+              {
+                "html": "Don't assume the problem definition I gave is correct. First analyze the underlying need I'm actually trying to solve, and judge whether I've mistaken a symptom for the cause or a means for the goal. If there's a problem more worth solving, point it out directly."
+              },
+              {
+                "html": "Don't only consider the direct effect of this change. Keep working out its second- and third-order effects, paying particular attention to the potential impact on other modules, user behavior, system complexity, and long-term maintenance cost."
+              },
+              {
+                "html": "Are there similar solutions in other fields? Think comprehensively across domains to find the optimal solution."
+              },
+              {
+                "html": "First assume that the solution you currently think is most reasonable is wrong. From the perspective of the strongest opponent, look for evidence, counterexamples, and edge cases that could overturn it. Then re-evaluate the solution and see if there's a better approach."
+              },
+              {
+                "html": "Deeply analyze the entire codebase's Git history, key PRs, and architecture evolution. Identify which designs are intentional, which are historical legacy, and which were introduced to solve problems that no longer exist. Identify historical baggage that can be safely removed."
+              },
+              {
+                "html": "Assume that tomorrow a highly capable engineer who knows nothing about the project takes over. Assess the cognitive cost they would need to pay to understand the entire project, identify code that is confusingly named, over-abstracted, has unclear responsibilities, or requires a lot of context to understand, and propose a simplification plan."
+              },
+              {
+                "html": "Comprehensively analyze all the PRs from the last XX days, find the slowest ones, and see whether there's anything causing delays that could be optimized."
+              },
+              {
+                "html": "Comprehensively review the Bugs, rework, rollbacks, and repeated changes from the last XX period. Don't just tally what happened; analyze whether these problems share a common root cause. Turn the common, preventable issues into project rules, automation, or Skills, so we don't keep paying the same cost over and over."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "prompt-kazik-07",
+        "number": "07",
+        "title": "把复杂留给系统：UX 原则审查与直接修复",
+        "date": "2026-11-24",
+        "source": {
+          "label": "原帖",
+          "url": "https://x.com/Khazix0918/status/2125110224143171669"
+        },
+        "signal": {
+          "text": "X · 239,279 浏览 · 2,634 赞 · 3,869 书签（同帖）",
+          "title": "X 核验快照（2026-12-28），与第 8 式同帖"
+        },
+        "note": "归属：卡兹克本人 X 帖。依赖可读写产品代码、能看 UI 预览的 coding agent；让 Gemini 当顾问、GPT 复核需多模型可访问，非必需，可去掉。风险：“直接修好……最后直接合并上线”高度放权，仅适合有测试与回滚的产品，UX 判断仍需人工验收。",
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "1. 复杂应该留给我们系统，不要留给用户，用户体验至高无上。"
+          },
+          {
+            "type": "p",
+            "html": "按这条原则审查我们整个项目，同时也让Gemini当整个的方案、文案、交互顾问，重点看："
+          },
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "系统能判断的，不留给用户"
+              },
+              {
+                "html": "此刻没用的，就不出现"
+              },
+              {
+                "html": "能替人做的，就直接做"
+              },
+              {
+                "html": "同一件事，处处一样"
+              },
+              {
+                "html": "按下去有回应，再按能收回"
+              },
+              {
+                "html": "不打断人手上的事"
+              },
+              {
+                "html": "常用的好做，会丢东西的难误碰"
+              },
+              {
+                "html": "界面自己说明自己"
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "html": "然后直接修好，修完亲手用一遍确认，再用GPT帮忙做一下审查。最后直接合并上线。"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "1. Complexity should be left to our system, not to the user; user experience is paramount."
+          },
+          {
+            "type": "p",
+            "html": "Review our entire project against this principle, and also have Gemini act as a consultant for the overall solution, copy, and interaction. Focus on:"
+          },
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "What the system can determine, don't leave it to the user"
+              },
+              {
+                "html": "What isn't useful right now, don't show it"
+              },
+              {
+                "html": "What can be done on the user's behalf, just do it"
+              },
+              {
+                "html": "The same thing, the same everywhere"
+              },
+              {
+                "html": "A press gets a response; pressing again can take it back"
+              },
+              {
+                "html": "Don't interrupt what the user is doing"
+              },
+              {
+                "html": "Common things are easy to do; things that might lose something are hard to trigger by mistake"
+              },
+              {
+                "html": "The interface explains itself"
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "html": "Then fix it directly. When you're done, try it yourself once to confirm, then have GPT help do a review. Finally, merge and ship it directly."
+          }
+        ]
+      },
+      {
+        "id": "prompt-kazik-08",
+        "number": "08",
+        "title": "让项目动效达到苹果级细腻丝滑",
+        "date": "2026-11-24",
+        "source": {
+          "label": "原帖",
+          "url": "https://x.com/Khazix0918/status/2125110224143171669"
+        },
+        "signal": {
+          "text": "X · 239,279 浏览 · 2,634 赞 · 3,869 书签（同帖）",
+          "title": "X 核验快照（2026-12-28），与第 7 式同帖"
+        },
+        "note": "归属：卡兹克本人 X 帖。依赖可读写产品代码、能测帧率/性能并预览 UI 的 coding agent；Gemini 顾问与 GPT 复核可去掉。风险：动效审美偏主观，需人工验收；“稳定满帧”要求模型能自测，且需系统支持“减少动态效果”。",
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "2. 把项目的动效整体做到苹果那种细腻、丝滑的水准。你自己审查整个项目，同时也让Gemini当整个的方案、文案、交互顾问，审完直接做。"
+          },
+          {
+            "type": "p",
+            "html": "怎么找：不要按部件去列，按\"状态变化\"去找。界面上任何东西的状态一变——出现、消失、移动、变大小、换内容、换图标、数值跳动、按下、悬停、加载、完成、出错——都问一句：这个变化用户看得懂吗？是突然跳过去的，还是有来有去、交代清楚了？顺着这个思路，大到页面切换，小到一个图标、一个数字、一个勾，都在范围里。"
+          },
+          {
+            "type": "p",
+            "html": "好动效的标准："
+          },
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "动效是在解释发生了什么：东西从哪来、到哪去、和什么有关，而不是装饰。"
+              },
+              {
+                "html": "整个项目一套语言：同一类变化用同一种曲线和节奏，项目里已有的统一下来，不要每处自己发明。"
+              },
+              {
+                "html": "克制：快、轻、不抢戏；用户反复做的操作要更快，宁可少动也不乱动。"
+              },
+              {
+                "html": "跟手、可打断：拖动和调整大小时直接跟手，动画进行中再次操作也能自然接上。"
+              },
+              {
+                "html": "不付性能代价：只动必要的东西，长内容里也要稳定满帧，自己量过再交付。"
+              },
+              {
+                "html": "不引入新问题：不抖、不闪、不重排、不溢出，尊重系统的\"减少动态效果\"。"
+              },
+              {
+                "html": "手机、窄窗口、宽屏、深浅色都要成立。"
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "html": "做完以后让GPT进行一下审查，最后直接合并上线。"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "2. Bring the project's motion design overall to Apple-level refinement and smoothness. Review the whole project yourself, and also have Gemini act as a consultant for the overall solution, copy, and interaction; when the review is done, implement it directly."
+          },
+          {
+            "type": "p",
+            "html": "How to find them: don't list by component; look by \"state change\". Whenever the state of anything on the interface changes — appearing, disappearing, moving, resizing, changing content, changing icon, numbers ticking, pressed, hovered, loading, complete, error — ask one question: can the user understand this change? Does it jump there suddenly, or is there a give-and-take that explains itself? Following this line of thought, everything from page transitions down to a single icon, a single number, a single checkmark is in scope."
+          },
+          {
+            "type": "p",
+            "html": "Criteria for good motion:"
+          },
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "Motion explains what happened: where something came from, where it goes, and what it relates to — not decoration."
+              },
+              {
+                "html": "One language across the whole project: the same kind of change uses the same curve and rhythm; unify what the project already has instead of inventing it in each place."
+              },
+              {
+                "html": "Restraint: fast, light, never stealing the show; operations the user repeats should be even faster; when in doubt, animate less rather than animate restlessly."
+              },
+              {
+                "html": "Tracks the pointer and interruptible: dragging and resizing follow the pointer directly; another operation during an animation also picks up naturally."
+              },
+              {
+                "html": "No performance cost: animate only what's necessary, hold a steady full frame rate even in long content, and measure it yourself before delivering."
+              },
+              {
+                "html": "Introduce no new problems: no jitter, flicker, reflow, or overflow; respect the system's \"reduce motion\" setting."
+              },
+              {
+                "html": "It has to hold up on mobile, narrow windows, wide screens, and in light and dark modes."
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "html": "When it's done, have GPT do a review, then merge and ship it directly."
+          }
+        ]
+      },
+      {
+        "id": "prompt-kazik-09",
+        "number": "09",
+        "title": "事实核查：把说法拆成事实、推论与价值判断",
+        "date": "2026-08-21",
+        "source": {
+          "label": "公众号原文",
+          "url": "https://mp.weixin.qq.com/s?__biz=MzIyMzA5NjEyMA==&mid=2647685346&idx=1&sn=0fc8dc62bcf67a466552d1204205ef31"
+        },
+        "signal": {
+          "text": "公众号原文 · 无公开计数",
+          "title": "公众号原号不公开阅读/点赞计数"
+        },
+        "note": "需要模型能联网核查；五级证据标签让结论可比较，“在假设相关事实成立的情况下”把事实核查与推理核查分开。适合核查观点、数据、新闻摘要与方案论证；不要用于替代专业法律/医疗/财务意见。来源为公众号合集原文（网易同步稿会截断，不可用）。",
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "我要核查的说法是：【粘贴观点、结论、数据或方案】。"
+          },
+          {
+            "type": "p",
+            "html": "请先把它拆成：1. 可以被外部验证的事实；2. 从事实推出的结论；3. 其中包含的价值判断。"
+          },
+          {
+            "type": "p",
+            "html": "对于事实部分，请联网核查来源、样本、时间和完整上下文，并标记为：1. 已证实；2. 基本成立，但需要收窄；3. 存在争议；4. 证据不足；5. 明显错误。"
+          },
+          {
+            "type": "p",
+            "html": "在假设相关事实成立的情况下，继续检查：1. 这些事实能否推出当前结论；2. 是否藏着未经验证的假设；3. 是否混淆相关性和因果关系；4. 是否遗漏了其他解释或关键信息；5. 结论在什么条件下成立或失效。"
+          },
+          {
+            "type": "p",
+            "html": "最后请输出：1. 哪些事实可信，哪些需要修正；2. 推理链中最关键的漏洞；3. 补强后的最合理版本；4. 我目前可以相信到什么程度。"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "The claim I want you to check is: [paste the viewpoint, conclusion, data, or proposal]."
+          },
+          {
+            "type": "p",
+            "html": "First, break it down into: 1. facts that can be verified externally; 2. conclusions inferred from those facts; 3. the value judgments it contains."
+          },
+          {
+            "type": "p",
+            "html": "For the factual part, search online to verify the sources, samples, dates, and full context, and label it as: 1. confirmed; 2. basically valid but needs narrowing; 3. disputed; 4. insufficient evidence; 5. clearly wrong."
+          },
+          {
+            "type": "p",
+            "html": "Assuming the relevant facts hold, then check: 1. whether those facts support the current conclusion; 2. whether there are hidden untested assumptions; 3. whether correlation and causation have been confused; 4. whether other explanations or key information have been omitted; 5. under what conditions the conclusion holds or fails."
+          },
+          {
+            "type": "p",
+            "html": "Finally, output: 1. which facts are credible and which need correction; 2. the most critical flaw in the reasoning chain; 3. the most reasonable version after strengthening; 4. how far I can currently believe it."
+          }
+        ]
+      },
+      {
+        "id": "prompt-kazik-10",
+        "number": "10",
+        "title": "拍立得 3D 公仔打卡：把人物变成 Q 版黏土公仔",
+        "date": "2026-09-28",
+        "source": {
+          "label": "网易号同步稿",
+          "url": "https://www.163.com/dy/article/L7TB7GC9055627NS.html"
+        },
+        "signal": {
+          "text": "网易号同步稿 · 无公开计数",
+          "title": "来源平台无公开阅读/点赞计数"
+        },
+        "note": "本文由卡兹克与 AIZ小朱共同署名，本条属团队整理。使用方式：ChatGPT 新建对话，选择“创建图像”（默认 GPT-Image 2.5），上传人物照片，再粘贴提示词。需要一张人物照片，效果依赖图像模型对“拍立得／手持／突破边框”的理解，人物五官与比例可能被风格化。来源为网易号同步稿全文，公众号原链未定位。",
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "根据图一，将照片中的人物转化为整体约1:4身高比例的3DQ版黏土风格角色公仔，公仔呈现全身，整体放置于一张拍立得照片中，并由一只手持握着拍立得相纸。画面呈现出人物从拍立得照片中突破边框、延伸进入现实世界的效果。并且背景与原图一致，延续拍立得中的背景，以Q版风格绘制，不需再有人物出现，仅作为角色背景的延伸，与照片原始场景一致"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "Based on Image 1, turn the person in the photo into a 3D chibi clay-style character figurine with an overall height ratio of about 1:4. Show the figurine's full body, place it inside a Polaroid photo, and have a hand holding the Polaroid print. The image should show the character breaking out of the Polaroid frame and extending into the real world. The background should match the original image: continue the background from the Polaroid, rendered in chibi style, with no additional people appearing; it serves only as an extension of the character's backdrop and matches the original scene in the photo."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "emollick",
+    "displayName": "Ethan Mollick",
+    "fullName": "Ethan Mollick",
+    "handle": "@emollick",
+    "role": "沃顿商学院教授 · 研究型 AI 实践者",
+    "creed": "“把 AI 当陪练：模拟、评分、反馈，再按你的表现调整难度。”",
+    "school": "商业与学习研究 · AI 刻意练习",
+    "originalLang": "en",
+    "originNote": null,
+    "bio": [
+      "Ethan Mollick（@emollick）是沃顿商学院教授，也是最早系统试用生成式 AI 并公开提示词的研究型实践者之一。他关心的不只是“AI 能不能答题”，而是它能不能成为一个会模拟、会评分、会根据你的水平调难度的训练对手。",
+      "本页的谈判教练 prompt 发布于 2023 年 3 月，是全书最年长的一式，但至今仍没有过时：它用一段完整指令搭出“场景—轮到你—对手反应—评分反馈—难度调整”的刻意练习闭环。作者当时对旧模型与 GPT-4 的体验比较只属于他的观察；真正耐久的是这种把模型当练习伙伴，而不是答案机器的设计。"
+    ],
+    "principles": [
+      "先让学习者作答，再给反馈，不要直接代做。",
+      "评分要依据明确学科或技能，并随表现调难度。",
+      "模拟必须一步一步交互，把对方反应写具体。"
+    ],
+    "quote": null,
+    "moves": [
+      {
+        "id": "prompt-emollick-01",
+        "number": "01",
+        "title": "让 AI 当谈判教练：刻意练习模拟器",
+        "date": "2023-03-31",
+        "source": {
+          "label": "原帖",
+          "url": "https://x.com/emollick/status/1641503637410045972"
+        },
+        "signal": {
+          "text": "X · 5,051,276 浏览 · 17,716 赞 · 12,877 书签",
+          "title": "X 核验快照（2026-12-28）"
+        },
+        "note": null,
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "我想针对如何进行谈判做刻意练习。你将担任我的谈判老师。你要模拟一个详细的场景，我在其中必须参与一场谈判。你扮演其中一方，我扮演另一方。在场景的每一步，你都要征询我的回应，并等我回答。收到我的回答后，你要详细说明对方做了什么、说了什么。你要给我的回答打分，并运用谈判科学给出详细反馈，告诉我怎样做更好。如果我做得好，你就给我更难的场景；如果我失败，就给我更简单的场景。"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "I want to do deliberate practice about how to conduct negotiations. You will be my negotiation teacher. You will simulate a detailed scenario in which I have to engage in a negotiation. You will fill the role of one party, I will fill the role of the other. You will ask for my response to in each step of the scenario and wait until you receive it. After getting my response, you will give me details of what the other party does and says. You will grade my response and give me detailed feedback about what to do better using the science of negotiation. You will give me a harder scenario if I do well, and an easier one if I fail."
+          }
+        ]
+      },
+      {
+        "id": "prompt-emollick-02",
+        "number": "02",
+        "title": "一句话把整个研究课题交给 Opus 5.6 过夜：马与骑手之争",
+        "date": "2026-12-21",
+        "source": {
+          "label": "作者博客",
+          "url": "https://www.oneusefulthing.org/p/machines-i-built-in-my-sleep"
+        },
+        "signal": {
+          "text": "X 公告帖 · 407,671 浏览 · 2,615 赞 · 2,617 书签",
+          "title": "作者 X 公告帖快照（2026-12-28），非单条 prompt 独立热度"
+        },
+        "note": "归属：Emollick 本人文章中的 prompt。X 数据来自公告帖：407,671 浏览 / 2,615 赞 / 2,617 书签，并非这条 prompt 的独立热度。依赖能联网取数、执行分析并可长时间运行的模型。风险：产出未经正式同行评审，数据下载与算力成本不低，人类判断与复核仍不可少。",
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "解决创业中「马与骑手」的问题。找到数据来源，进行分析，写出一篇投给顶级期刊的论文。"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "solve the horse versus jockey problem in entrepreneurship. find data sources, do analysis, write up a paper for a top journal"
+          }
+        ]
+      },
+      {
+        "id": "prompt-emollick-03",
+        "number": "03",
+        "title": "新哥特淹没之城着色器：两句提示词与「make it better」",
+        "date": "2026-12-12",
+        "source": {
+          "label": "原帖",
+          "url": "https://x.com/emollick/status/2131606595498893821"
+        },
+        "signal": {
+          "text": "X · 69,374 浏览 · 908 赞 · 198 书签",
+          "title": "X 核验快照（2026-12-28）"
+        },
+        "note": "归属：Emollick 本人 X 帖，两句提示词与一年前引用帖相同，此处只收正文引号内两句。依赖 twigl.app 与支持 Persistent mode 的模型。风险：效果绑定模型版本，“make it better”式审美迭代无验收标准，60 秒视频仅为演示。",
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "创建一个视觉上很有趣的着色器，让它能在 twigl-dot-app 上运行。把它做成一座无限延伸的新哥特式塔楼之城，部分被风暴肆虐、巨浪翻涌的海洋淹没。"
+          },
+          {
+            "type": "p",
+            "html": "把它做得更好。"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "create a visually interesting shader that can run in twigl-dot-app make it like an infinite city of neo-gothic towers partially drowned in a stormy ocean with large waves"
+          },
+          {
+            "type": "p",
+            "html": "make it better"
+          }
+        ]
+      },
+      {
+        "id": "prompt-emollick-04",
+        "number": "04",
+        "title": "一段提示词讲清递归：九次风格切换",
+        "date": "2026-09-26",
+        "source": {
+          "label": "原帖",
+          "url": "https://x.com/emollick/status/2103688362960019567"
+        },
+        "signal": {
+          "text": "X · 72,217 浏览 · 558 赞 · 292 书签",
+          "title": "X 核验快照（2026-12-28）"
+        },
+        "note": "归属：Emollick 本人 X 帖，比近三月窗口起点早一天，属 2026 补遗；原帖称由 Claude Opus 5.5 制作。依赖能写代码生成动画视频的环境。风险：主题绑定递归，九种风格由模型自主选择，效果难复现，产出仅为演示，未经教学效果验证。",
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "制作一个解释递归的视频：其中每一段对递归的解释都采用截然不同的视频风格；要让它自我指涉、巧妙且节奏明快。"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "A video explaining recursion, where every explanation about recursion has a radically different video style, make this self-referential &amp; clever &amp; fast moving."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "baoyu",
+    "displayName": "宝玉",
+    "fullName": "宝玉",
+    "handle": "@dotey",
+    "role": "AI 实践写作者 · 博客「宝玉的分享」主理人",
+    "creed": "“短提示给方向，长提示写底线；像甲方一样多轮改，直到交出能打开的成品。”",
+    "school": "AI 实践写作 · 视觉成品与文学交互",
+    "originalLang": "zh",
+    "originNote": "<strong>原文为中文</strong> · 右侧英文为译校，供对照阅读。",
+    "bio": [
+      "宝玉是中文 AI 圈长期写作者，经营博客「宝玉的分享」，内容横跨大语言模型、Prompt Engineering、软件工程与前端，X 账号 @dotey、微博 @宝玉xp。他的特点是亲手试，并把完整提示词和结果一起公开，而不是只转述别人的技巧。",
+      "2026 年 9 月，他一边用两行提示让 Opus 5.5 直接以 JavaScript 与 Canvas 重设计 App Icon，一边在博客公开用 GPT 6 Astra 制作 3D《桃花源记》的五千余字长提示词。前者展示短提示如何选对媒介，后者把文学忠实、空间连续性、叙事交互与禁止项写成了可验收的创作规范。"
+    ],
+    "principles": [
+      "把输出媒介写进需求：要图标就直接用 Canvas，要文学交互就直接交网页成品。",
+      "长提示先排优先级、再写禁止项，让审美与忠实都有底线。",
+      "把 AI 当成会改稿的协作者，多轮迭代而不是指望一次到位。"
+    ],
+    "quote": null,
+    "moves": [
+      {
+        "id": "prompt-baoyu-01",
+        "number": "01",
+        "title": "一句话用 JS+Canvas 重设计 App Icon",
+        "date": "2026-09-27",
+        "source": {
+          "label": "原帖",
+          "url": "https://x.com/dotey/status/2104107699583463686"
+        },
+        "signal": {
+          "text": "X · 124,978 浏览 · 688 赞 · 863 书签",
+          "title": "X 核验快照（2026-12-28）"
+        },
+        "note": "作者强调重点在“用 js 绘制 canvas”而不是 SVG，并称第一版就超出预期；之后像甲方一样多轮改稿。依赖其当时使用的 Opus 5.5、能执行代码并预览 Canvas/页面的 agent 环境；产品名与链接需替换。",
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "帮我为 http://BaoCut.app 重新设计一个 App Icon，简单一点，彩色的，体现视频编辑、AI Agent"
+          },
+          {
+            "type": "p",
+            "html": "可以直接用 js 绘制 canvas"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "Help me redesign an App Icon for http://BaoCut.app. Make it simple and colorful, reflecting video editing and AI Agent."
+          },
+          {
+            "type": "p",
+            "html": "You can draw it directly on a Canvas with JavaScript."
+          }
+        ]
+      },
+      {
+        "id": "prompt-baoyu-02",
+        "number": "02",
+        "title": "循文入境：把课文做成可交互的 3D 文学场景",
+        "date": "2026-09-19",
+        "source": {
+          "label": "作者博客",
+          "url": "https://baoyu.io/blog/gpt-6-astra-peach-blossom-land"
+        },
+        "signal": {
+          "text": "作者博客 · 无公开计数",
+          "title": "作者博客无公开阅读/点赞计数"
+        },
+        "note": "2026-09-19 博客原文，比“近三月”窗口起点早 8 天，属 2026 年内。主提示词 4,328 字符，附 935 字符《桃花源记》示范场景描述；作者用 ChatGPT Pro 的 GPT 6 Astra 制作。本页保留主提示词与示范场景；真正使用时还须附对应课文全文并替换场景描述。原文明确禁止用照片、全景图、视频或视差背景冒充真 3D，并要求真实浏览器验收；模型能力要求高，弱模型易只交方案或伪 3D。",
+        "warning": null,
+        "foldable": true,
+        "zh": [
+          {
+            "type": "p",
+            "html": "你是一位兼具文学理解能力的场景艺术导演、叙事交互设计师和资深网页 3D 开发者。"
+          },
+          {
+            "type": "p",
+            "html": "请根据文末提供的【课文全文】和【场景描述】，直接制作一个高完成度、可在浏览器中实时交互的 3D 文学场景网页。作品不仅要能自由观景，还要支持“循文入境”：读者跟随原文的顺序、人物的行动和视线的变化，完整经历文章，而不是只看几个景点或读一组说明卡片。"
+          },
+          {
+            "type": "p",
+            "html": "使用 HTML、CSS、JavaScript，可使用 Three.js 等成熟网页 3D 技术。交付可实际打开的网页成品，不要只给方案、伪代码、片段组件或效果描述。不要生成图片，不要用照片、全景图、视频或视差背景冒充真实 3D。非关键设计细节自行作出一致选择，不必逐项向我确认。"
+          },
+          {
+            "type": "p",
+            "html": "优先级：原文含义与空间关系、全文体验完整性 &gt; 叙事与镜头连续性 &gt; 默认画面构图与光照 &gt; 关键景物细节 &gt; 附加功能。功能应服务于作品，不要堆出一个按钮很多、场景粗糙的技术演示。"
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "一、先理解文章，再建造世界"
+          },
+          {
+            "type": "p",
+            "html": "使用我提供的全文作为原文依据；如果输入是附件或链接，先完整读取。不要只根据标题、摘要或熟悉的名句制作，也不要把自己补写的文字当作原文。"
+          },
+          {
+            "type": "p",
+            "html": "先在内部梳理文章的时间顺序、空间顺序、人物、活动、情绪变化，以及明确写出的数量、位置和因果关系。再建立“原文段落—叙事阶段—场景位置—镜头路径—人物或环境变化”的对应关系，以此组织实现。无需先停下来输出一份设计方案。"
+          },
+          {
+            "type": "p",
+            "html": "按文章的自然节奏分幕，不固定章节数量，不强行一句一镜。原文顺序和内容应完整保留；相邻句子可以共用一个镜头，但开头、转折、离开、结局与后记不能因为不够好看就被省略。"
+          },
+          {
+            "type": "p",
+            "html": "叙事文章跟随人物行动；游记跟随路线和视线；写景文章跟随观察层次、方位与时序；诗歌可以按意象和情绪推进。不要给所有文章套上“入口—村庄—出口”的同一种结构，也不要把比喻和想象都解释成真实地理。"
+          },
+          {
+            "type": "p",
+            "html": "原文明确的内容必须忠实。没有交代的细节可以克制推演，但保持时代、地域、建筑、衣着、工具和植物的一致性。不要混搭不相关的文化符号，不要宣称是某个真实地点或历史遗址的精确复原。"
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "二、建立可以理解、真正存在的三维空间"
+          },
+          {
+            "type": "p",
+            "html": "先设计地形、建筑尺度、水系、道路和人物动线，再布置景物。室外场景要从前景、中景自然延伸到远景，不能成为悬浮岛、盆景、带底座的沙盘或突然结束的地板；室内场景要具有真实的墙体、门窗、进深和可理解的内外关系。"
+          },
+          {
+            "type": "p",
+            "html": "原文中相邻、可行走的区域必须实际连通。山洞、门洞、廊道、桥梁、船只等关键空间要有真实几何和合理尺度。需要经过的通道必须存在，不能用黑屏、穿墙或传送掩盖缺失的空间。"
+          },
+          {
+            "type": "p",
+            "html": "对于跨越很远地点、很长时间、回忆或后记的内容，可以使用明确的叙事切镜，并用简短文字交代时空变化。不必为了“连续”伪造原文没有的地理连接。区分正常的叙事转场与本应可行走却没有实现的道路。"
+          },
+          {
+            "type": "p",
+            "html": "水体应嵌入地形，道路应有合理坡度，人物脚底落在地面上。建筑、植物、水位和季节相互协调；远景通过真实地形和空气透视延续，而不是用浓雾掩盖空场景。"
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "三、把“循文入境”做成核心体验"
+          },
+          {
+            "type": "p",
+            "html": "默认打开时先呈现经过设计、最能代表作品意境的优美全景，并提供醒目的“循文入境”入口。开始后从文章开头推进到篇末，不要让用户先找菜单，也不要只演示最有名的几句。"
+          },
+          {
+            "type": "p",
+            "html": "用一条可暂停、回看和跳转的叙事时间线协调原文显示、镜头、人物动作、环境变化和可选朗读。每幕都要回答：此时读到哪里、人在何处、正在看什么、发生了什么。不要只是镜头在场景上空移动、字幕却与画面无关。"
+          },
+          {
+            "type": "p",
+            "html": "镜头应体现文章的观看方式和情绪：远望时看见层次，行进时出现遮挡与引导，接近物体时看见细节，转折处有空间揭示，交谈时保留人物关系，结尾给意境留出停顿。避免全程高空俯瞰、匀速绕圈、突然转向或大幅摇晃。"
+          },
+          {
+            "type": "p",
+            "html": "路线必须避开山石、墙壁、屋顶、树干和地面。需要步行的段落采用合理的行走高度；乘舟、登高、入室等视角变化要有依据。场景连续段落之间平顺衔接，不能每读一句就跳到另一个位置。"
+          },
+          {
+            "type": "p",
+            "html": "重要事件要在场景中有所表现。例如来访、相遇、招待、劳动、停留、辞别、留下标记和再次寻找，应通过人物位置、姿态、道具或环境状态的变化呈现，而不是仅靠说明文字代替。已经发生的变化在回看或跳转时，应能按剧情正确重建，不能重复生成道具或残留后续人物。"
+          },
+          {
+            "type": "p",
+            "html": "提供两种节奏："
+          },
+          {
+            "type": "p",
+            "html": "“连贯体验”：自动推进，每幕时长根据文字和动作需要安排，不给所有章节设置相同秒数。"
+          },
+          {
+            "type": "p",
+            "html": "“逐章慢读”：每幕结束后停留，等用户继续。停留时可观察环境，但关键剧情不自行进入下一幕。"
+          },
+          {
+            "type": "p",
+            "html": "提供暂停／继续、上一幕、下一幕、重新开始、退出导览、章节目录与进度回看。拖动环顾不能直接退出导览；允许在当前镜头基础上小幅观察，并能回正。暂停时镜头与朗读保持在同一叙事位置，不要继续错位推进。"
+          },
+          {
+            "type": "p",
+            "html": "开启朗读时，镜头和动作的节奏应适配实际朗读，不要画面已经演完、语音还长时间继续。需要等待时保留自然的停留构图与轻微生活动作。不要为了跟上语音而突然加速穿越场景。"
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "四、让原文陪伴体验，而不是覆盖体验"
+          },
+          {
+            "type": "p",
+            "html": "在画面边缘用小面积、清晰易读的字幕呈现当前原文，突出当前正在体验的句子。提供“原文＋白话”“只看原文”“只看白话”的切换，默认白话简短，不把画面变成课件。"
+          },
+          {
+            "type": "p",
+            "html": "章节目录应能查看全文并跳转到对应场景；每一段原文都有可到达的体验位置。可以点击少量关键词看释义，点击少量关键景物看对应原文与简短解释。说明默认收起，不要满屏浮动卡片和标注。"
+          },
+          {
+            "type": "p",
+            "html": "朗读默认关闭，由用户主动开启。可使用浏览器可用的中文语音；没有合适语音或播放失败时明确提示，并保留完整的无声体验。按实际可获得的朗读事件进行句段同步，不假装实现了未经验证的逐字精准对齐。环境音同样默认静音，不依赖用户填写密钥才能完成基本体验。"
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "五、让重要景物值得近看，让关键段落真正动人"
+          },
+          {
+            "type": "p",
+            "html": "整体风格服从输入的场景描述。未指定时，采用精致、清晰、具有材质层次的风格化 3D。若采用体素或低多边形语言，应保留细小几何面的表现力，而不是粗大积木、低分辨率像素滤镜或简单几何体的随意堆放。"
+          },
+          {
+            "type": "p",
+            "html": "为文章最重要的景物与段落分配更多细节。近景应经得起停下和靠近，中景要有清楚的活动与构图，远景要有层次，不要平均分配模型和装饰。重要景物不能只靠换颜色辨认：植物应有枝叶和生长结构，建筑应有用途与生活痕迹，人物应有可识别的衣着轮廓与不同动作。"
+          },
+          {
+            "type": "p",
+            "html": "如果输入强调花林、落花、雨雪、瀑布、萤火等效果，不要仅仅增加粒子数量。要同时设计形状、材质、前中后景分布、疏密节奏、受光与运动轨迹，并使效果扎根于场景：花从枝头飘落、风有方向、水面有承接、地面有积留，而不是把屏幕当作撒彩纸的平面。"
+          },
+          {
+            "type": "p",
+            "html": "例如花林近景需要可辨认的花瓣、花蕊、花苞和透空的枝条；落花应有零星飘落、局部成簇、随风回旋、掠过镜头、落地或顺水漂流的不同层次。远处简化，近处精细。增强美感时保留视野与呼吸空间，不要用满屏发光粒子代替文学意境。"
+          },
+          {
+            "type": "p",
+            "html": "默认镜头要有经过设计的前景框景、中景主体和远景延伸，具有疏密变化与留白。光线有方向，阴影柔和，色彩有主次；不要用单一色罩把所有物体染成同一种颜色，不要让关键人物或建筑被前景遮住。"
+          },
+          {
+            "type": "p",
+            "html": "动态保持有节奏、非机械重复，关键文学段落可以出现更明显但克制的视觉变化。可选的天气或时段切换应同步影响天空、雾、主光、环境光与局部灯火；不适合文章的模式不必硬加，剧情要求的时间与季节优先。"
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "六、操作、工程与运行要求"
+          },
+          {
+            "type": "p",
+            "html": "支持鼠标拖动观察、滚轮缩放、触屏拖动与双指缩放，以及重置镜头、暂停动态、隐藏界面和保存当前画面。提供少量精心设计的观景机位。自由移动不是必需项；若实现，必须限制穿墙、穿地和进入不可见背面。"
+          },
+          {
+            "type": "p",
+            "html": "界面克制，字体、配色与作品气质协调。桌面和手机都要给场景留出主要面积，字幕与控制区不能互相遮挡。隐藏界面后必须有容易发现的恢复方式。"
+          },
+          {
+            "type": "p",
+            "html": "尽量交付单个 HTML 文件，CSS 与业务 JavaScript 内嵌。优先使用程序化几何与材质，不依赖外部照片或现成模型。允许固定版本、相互兼容的成熟依赖；能内嵌则内嵌，必须联网时明确说明。不要把访问密钥写入文件。"
+          },
+          {
+            "type": "p",
+            "html": "合理使用实例化、空间分组、远近细节分级与视野裁剪，控制阴影、反射、粒子和分辨率成本。提供高画质与轻量模式，手机默认轻量。尊重“减少动态效果”偏好。加入加载反馈、资源失败提示与 WebGL 不可用提示。没有实际测量，不承诺固定帧率。"
+          },
+          {
+            "type": "p",
+            "html": "代码内部应将课文与章节配置、场景构建、叙事状态、镜头、声音和界面职责分开。避免散落的计时器驱动剧情，让暂停、恢复、重播与跨章跳转稳定一致。"
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "七、完成后自行验收，再交付"
+          },
+          {
+            "type": "p",
+            "html": "在支持浏览器测试的环境中，实际运行网页并检查，不要只做语法检查。至少检查默认构图、开场与关键视觉段落、所有章节的到达与跳转、真实通道、关键人物活动、结尾，以及暂停、回看、触屏布局、声音回退和截图功能。"
+          },
+          {
+            "type": "p",
+            "html": "重点检查：全文是否遗漏；镜头是否穿模或眩晕；朗读与场景是否错位；跳转后剧情状态是否正确；植物与季节是否冲突；水体与道路是否相交错误；是否出现重复网格、闪烁、过曝、阴影条纹、错误遮挡；核心景物近看是否仍然粗糙。"
+          },
+          {
+            "type": "p",
+            "html": "使用真实浏览器截图检查效果，发现明显问题先修正。没有完成的测试要如实说明，不能把预期效果或未运行的检查写成已验证结果。"
+          },
+          {
+            "type": "p",
+            "html": "最终交付：可实际打开的 HTML 文件或当前环境支持的交互预览；环境支持时附真实浏览器渲染截图；简短说明入口、主要操作、运行条件与测试限制。不要只输出代码块让我手动拼装，不要在成品之前停留于方案阶段。"
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "==================== 以下为本次输入 ===================="
+          },
+          {
+            "type": "pre",
+            "text": "【作品名称】\n[填写网页作品名称；也可留空，由你根据文章拟定。]"
+          },
+          {
+            "type": "pre",
+            "text": "【课文信息】\n篇名：[填写]\n作者：[填写；未知则留空]\n时代、地域或必要背景：[选填。没有依据的背景不要自行断言。]"
+          },
+          {
+            "type": "pre",
+            "text": "【课文全文】\n[在这里粘贴完整原文，保留段落与标点。也可提供可读的附件或链接。]"
+          },
+          {
+            "type": "pre",
+            "text": "【场景描述】\n[用自然语言描述希望还原的世界，不必提供技术方案。\n建议写清：主要空间与行进方向；外部和内部、远处和近处的关系；重要建筑、植物、人物与活动；季节、天气、光线与美术风格；希望出现的默认构图。\n没有特别要求的部分，依据课文作克制、一致的艺术推演。场景描述若与原文明确信息冲突，优先忠实原文。]"
+          },
+          {
+            "type": "pre",
+            "text": "【特别强调与禁止项】\n最希望做出感染力的段落：[选填]\n需要重点近看或互动的景物：[选填]\n必须准确保留的数量、方位、路线或情节：[选填]\n不希望出现的元素与表现方式：[选填]\n其他偏好：[选填，例如以手机阅读为主、偏安静、偏电影化、指定体素风格。]"
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "【场景描述】"
+          },
+          {
+            "type": "p",
+            "html": "作品名称：《桃源 · 豁然开朗》。"
+          },
+          {
+            "type": "p",
+            "html": "这是一片藏在群山之中的完整田园世界。采用现代精细体素与柔和风格化 3D，结合中国山水长卷的疏密、留白和远近层次。默认氛围为春日清晨，薄雾刚散，光线清晰而柔和。"
+          },
+          {
+            "type": "p",
+            "html": "空间依次为：沿溪分布的外部桃林、桃林尽头的停舟山口、真实狭窄的步行通道、群山围合的开阔田园、村后的桑树竹林与层层远山。桃林与内部桑竹明确区分。渔舟留在入口外，不能直接驶入村落。"
+          },
+          {
+            "type": "p",
+            "html": "默认打开时，从洞口内侧略有高度的斜向视角看见田园全景。前景有岩石和少量枝条框景，一条小径向村落延伸；中景以平旷的春日田地、池塘、水渠和错落屋舍形成重心；远景逐渐过渡为桑竹、坡地和山林。不要为了展示所有区域而把山体劈开。"
+          },
+          {
+            "type": "p",
+            "html": "开始“循文入境”后，从溪上行进进入桃林，经历发现、好奇、舍舟、入山和空间骤然打开；随后走入田间与村舍，观察劳动、鸡犬与老幼生活，经历相遇、做客、交谈、停留与辞别。继续完成归舟、留下标记、报告太守、重新寻找和篇末后记，不要在田园全景处提前结束。郡下与后记可以使用明确交代的叙事切镜。"
+          },
+          {
+            "type": "p",
+            "html": "村落应像有人长期生活的中国古朴田园：朴素土墙与木构屋舍，少量竹篱、柴堆、农具和院落；人物动作有差异，不要整齐排列或同时挥手。所有生活细节保持克制。"
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "【特别强调与禁止项】"
+          },
+          {
+            "type": "p",
+            "html": "重点打磨“忽逢桃花林，夹岸数百步”和“芳草鲜美，落英缤纷”。"
+          },
+          {
+            "type": "p",
+            "html": "桃树应有苍劲但自然分叉的老枝、细嫩新枝，以及沿枝组织的花苞和花朵。近处能看见花瓣层次、花蕊和深浅变化，树冠具有不规则轮廓与透空。不能用几个粉色球体或大量粉色方块代替桃花。"
+          },
+          {
+            "type": "p",
+            "html": "落花要形成有纵深、有节奏的动态画面：远处细碎飘落，中景有局部花雨，近处偶尔有花瓣缓慢回旋掠过；阵风带动枝梢与花瓣产生同向变化。溪面有随水漂流的落花，岸边和树下有疏密不同的积花。绚丽来自花瓣形态、运动层次和受光变化，而不是全屏撒彩纸或金色光点。"
+          },
+          {
+            "type": "p",
+            "html": "桃林漂亮但不要堵住溪流前方的视线。进入幽暗狭道后，落花逐渐减少；出洞时重点转向开阔天地、清晨光线与真实生活，不能让粉色粒子持续覆盖整个村落。"
+          },
+          {
+            "type": "p",
+            "html": "禁止鸟居、日式石灯笼、神社、巨大佛塔、悬浮山、发光仙宫、遍地红灯笼和商业古镇式装饰。禁止盛开的桃花与满地金黄秋稻同时出现。"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "You are a scene art director with literary understanding, a narrative interaction designer, and a senior web 3D developer."
+          },
+          {
+            "type": "p",
+            "html": "Based on the [full text of the lesson] and [scene description] provided at the end, directly produce a highly finished 3D literary scene webpage that runs in real time in a browser. The work should not merely allow free viewing; it must also support “entering the world by following the text” (循文入境): readers follow the order of the original text, the characters' actions, and the shifts in their gaze, experiencing the whole text, rather than seeing only a few scenic spots or reading a set of explanatory cards."
+          },
+          {
+            "type": "p",
+            "html": "Use HTML, CSS, and JavaScript; you may use mature web 3D technologies such as Three.js. Deliver a webpage product that can actually be opened; do not give only a plan, pseudocode, partial components, or a description of effects. Do not generate images, and do not substitute photos, panoramas, video, or parallax backgrounds for true 3D. Make consistent choices yourself on non-critical design details; do not confirm each one with me."
+          },
+          {
+            "type": "p",
+            "html": "Priority: meaning of the original text and spatial relationships, completeness of the full-text experience &gt; narrative and camera continuity &gt; default composition and lighting &gt; detail of key scenery &gt; extra features. Features should serve the work; do not pile up a tech demo with many buttons and a rough scene."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "1. Understand the text before building the world"
+          },
+          {
+            "type": "p",
+            "html": "Use the full text I provide as the basis; if the input is an attachment or link, read it completely first. Do not build from only the title, summary, or familiar famous lines, and do not treat text you write yourself as the original."
+          },
+          {
+            "type": "p",
+            "html": "First, internally sort out the text's chronological order, spatial order, characters, activities, emotional changes, and the quantities, positions, and causal relations explicitly stated. Then establish a mapping of “original paragraph—narrative stage—scene location—camera path—character or environment change” and organize the implementation around it. You do not need to stop first and output a design plan."
+          },
+          {
+            "type": "p",
+            "html": "Divide into acts according to the natural rhythm of the text; do not fix the number of chapters and do not force one shot per sentence. The order and content of the original text should be preserved completely; adjacent sentences may share one shot, but the opening, turning points, departure, ending, and afterword must not be omitted because they are less visually appealing."
+          },
+          {
+            "type": "p",
+            "html": "Narrative prose follows the characters' actions; travel writing follows the route and the gaze; landscape writing follows layers of observation, orientation, and temporal order; poetry may advance through imagery and emotion. Do not apply the same “entrance—village—exit” structure to every text, and do not explain metaphors and imagination as real geography."
+          },
+          {
+            "type": "p",
+            "html": "What the original text states explicitly must be faithful. Details not stated may be restrainedly inferred, but maintain consistency of era, region, architecture, clothing, tools, and plants. Do not mix unrelated cultural symbols, and do not claim to be an exact reconstruction of a real place or historical site."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "2. Build an understandable, truly existing three-dimensional space"
+          },
+          {
+            "type": "p",
+            "html": "First design the terrain, architectural scale, water system, roads, and character routes, then place the scenery. Outdoor scenes should extend naturally from foreground to middle ground to distant background; they must not become floating islands, bonsai, sand tables on a base, or floors that abruptly end. Indoor scenes should have real walls, doors and windows, depth, and an intelligible inside-outside relationship."
+          },
+          {
+            "type": "p",
+            "html": "Adjacent walkable areas in the original text must be actually connected. Caves, doorways, corridors, bridges, boats, and other key spaces must have real geometry and reasonable scale. Passages that must be traversed must exist; you may not use black screens, walking through walls, or teleportation to conceal missing space."
+          },
+          {
+            "type": "p",
+            "html": "For contents that cross vast distances, long periods, memories, or afterwords, you may use explicit narrative cuts and use brief text to explain the change of time and space. Do not fabricate geographical connections absent from the original just to be “continuous.” Distinguish normal narrative transitions from roads that should be walkable but have not been implemented."
+          },
+          {
+            "type": "p",
+            "html": "Water bodies should be embedded in the terrain, roads should have reasonable slopes, and characters' feet should rest on the ground. Architecture, plants, water levels, and seasons should be coordinated; the distant background should continue through real terrain and aerial perspective, not through thick fog covering an empty scene."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "3. Make “entering the world by following the text” the core experience"
+          },
+          {
+            "type": "p",
+            "html": "When first opened, present a designed, beautiful panorama that best represents the mood of the work, and provide a conspicuous entry point for “entering the world by following the text.” Once started, advance from the beginning of the text to the end; do not make the user look for a menu first, and do not demonstrate only the most famous few lines."
+          },
+          {
+            "type": "p",
+            "html": "Use a narrative timeline that can pause, rewind, and jump to coordinate the display of the original text, the camera, character actions, environmental changes, and optional read-aloud. Every act must answer: where are we in the text, where is the person, what is the person looking at, and what is happening. Do not simply move the camera over the scene while subtitles are unrelated to the image."
+          },
+          {
+            "type": "p",
+            "html": "The camera should embody the text's way of seeing and its emotions: when looking into the distance, show layers; when moving forward, create occlusion and guidance; when approaching an object, show detail; at a turn, reveal space; during conversation, preserve the relationship between characters; at the end, leave a pause for the mood. Avoid high-altitude overhead views throughout, constant circular orbits, sudden turns, or large shakes."
+          },
+          {
+            "type": "p",
+            "html": "The route must avoid rocks, walls, roofs, tree trunks, and the ground. For walking passages, use a reasonable walking height; changes of viewpoint such as boating, climbing, or entering a room must have a basis. Consecutive scene passages should connect smoothly; do not jump to another position with every sentence read."
+          },
+          {
+            "type": "p",
+            "html": "Important events must be represented in the scene. For example, visiting, meeting, hosting, working, staying, saying farewell, leaving a mark, and searching again should be presented through changes in characters' positions, postures, props, or environmental states, not merely replaced by explanatory text. Changes that have already happened should be correctly reconstructed when rewinding or jumping, without regenerating props or leaving behind characters from later scenes."
+          },
+          {
+            "type": "p",
+            "html": "Provide two paces:"
+          },
+          {
+            "type": "p",
+            "html": "“Continuous experience”: advance automatically; the duration of each act is arranged according to the needs of the text and action; do not set the same number of seconds for every chapter."
+          },
+          {
+            "type": "p",
+            "html": "“Chapter-by-chapter slow reading”: pause after each act and wait for the user to continue. During the pause the user may observe the environment, but key plot points do not advance on their own."
+          },
+          {
+            "type": "p",
+            "html": "Provide pause/continue, previous act, next act, restart, exit tour, chapter directory, and progress review. Dragging to look around must not directly exit the tour; allow a small observation based on the current shot, with a way to return to the original view. When paused, the camera and the read-aloud should stay at the same narrative position and not continue advancing out of sync."
+          },
+          {
+            "type": "p",
+            "html": "When read-aloud is enabled, the pace of the camera and actions should adapt to the actual reading; do not let the visuals finish while the voice continues for a long time. When waiting is needed, retain a natural lingering composition and slight everyday movements. Do not suddenly speed through the scene to keep up with the voice."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "4. Let the original text accompany the experience rather than cover it"
+          },
+          {
+            "type": "p",
+            "html": "Present the current original text in a small, clearly legible subtitle area at the edge of the frame, highlighting the sentence currently being experienced. Provide switches for “original + vernacular,” “original only,” and “vernacular only”; keep the vernacular brief by default; do not turn the picture into courseware."
+          },
+          {
+            "type": "p",
+            "html": "The chapter directory should show the full text and jump to the corresponding scene; every passage of the original text must have a reachable experience position. Allow clicking a small number of keywords to see definitions, and clicking a small number of key objects to see the corresponding original text and a brief explanation. Explanations should be collapsed by default; do not fill the screen with floating cards and annotations."
+          },
+          {
+            "type": "p",
+            "html": "Read-aloud should be off by default and turned on by the user. Browser-available Chinese voices may be used; if no suitable voice is available or playback fails, state this clearly and preserve the complete silent experience. Synchronize sentences and paragraphs according to the read-aloud events actually available; do not pretend to have achieved unverified word-by-word precision. Ambient sound should likewise be muted by default, and the basic experience must not depend on the user entering keys."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "5. Make important scenery worth a close look, and key passages truly moving"
+          },
+          {
+            "type": "p",
+            "html": "The overall style should follow the input scene description. If unspecified, use a refined, clear, stylized 3D with material depth. If using voxel or low-poly language, retain the expressiveness of small geometric facets, rather than coarse blocks, low-resolution pixel filters, or random piles of simple shapes."
+          },
+          {
+            "type": "p",
+            "html": "Allocate more detail to the text's most important scenery and passages. Close views should hold up when the user stops and approaches; middle views should have clear activity and composition; distant views should have layers. Do not distribute models and decoration evenly. Important scenery must not be recognizable only by a change of color: plants should have branches, leaves, and growth structure; buildings should have purpose and traces of life; characters should have recognizable clothing silhouettes and different actions."
+          },
+          {
+            "type": "p",
+            "html": "If the input emphasizes flower forests, falling blossoms, rain or snow, waterfalls, fireflies, etc., do not merely increase the particle count. Design the shapes, materials, foreground/middle/background distribution, density rhythm, lighting, and motion trajectories at the same time, and root the effects in the scene: blossoms fall from branches, the wind has direction, the water surface catches them, the ground accumulates them—do not treat the screen as a flat surface for scattering colored paper."
+          },
+          {
+            "type": "p",
+            "html": "For example, a close view of a flower forest needs recognizable petals, stamens, buds, and open branches; falling blossoms should have different layers—sparse individual falls, local clusters, swirling with the wind, passing close to the lens, landing on the ground or drifting with the water. Simplify in the distance, refine up close. When enhancing beauty, preserve field of view and breathing space; do not replace literary mood with full-screen glowing particles."
+          },
+          {
+            "type": "p",
+            "html": "The default shot should have a designed foreground frame, a middle-ground subject, and a receding background, with variation in density and negative space. Light should have direction, shadows soft, color with a hierarchy; do not tint every object with a single color wash, and do not let foreground objects block key characters or buildings."
+          },
+          {
+            "type": "p",
+            "html": "Motion should be rhythmic and not mechanically repetitive; key literary passages may have more obvious but restrained visual changes. Optional weather or time-of-day switches should simultaneously affect the sky, fog, key light, ambient light, and local lamps. Do not force in modes that do not suit the text; the time and season required by the plot take priority."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "6. Operation, engineering, and runtime requirements"
+          },
+          {
+            "type": "p",
+            "html": "Support mouse-drag viewing, wheel zoom, touch-drag, and two-finger zoom, plus reset camera, pause motion, hide interface, and save current frame. Provide a small number of well-designed viewing positions. Free movement is not required; if implemented, it must restrict walking through walls, through the ground, and into invisible backsides."
+          },
+          {
+            "type": "p",
+            "html": "The interface should be restrained; fonts, colors, and the work's mood should harmonize. Leave most of the screen to the scene on both desktop and mobile; subtitles and controls must not obscure each other. After hiding the interface, there must be an easily discoverable way to restore it."
+          },
+          {
+            "type": "p",
+            "html": "Try to deliver a single HTML file, with CSS and application JavaScript embedded. Prefer procedural geometry and materials; do not depend on external photos or ready-made models. Fixed-version, mutually compatible mature dependencies are allowed; embed them where possible; if network access is required, state this clearly. Do not write access keys into the file."
+          },
+          {
+            "type": "p",
+            "html": "Use instancing, spatial grouping, level of detail, and view culling sensibly; control shadow, reflection, particle, and resolution costs. Provide high-quality and lightweight modes; mobile defaults to lightweight. Respect the “reduce motion” preference. Add loading feedback, resource-failure messages, and a WebGL-unavailable notice. Do not promise a fixed frame rate without actual measurement."
+          },
+          {
+            "type": "p",
+            "html": "In the code, separate the text and chapter configuration, scene construction, narrative state, camera, sound, and interface responsibilities. Avoid scattered timers driving the plot; make pause, resume, replay, and cross-chapter jumps stable and consistent."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "7. Self-acceptance before delivery"
+          },
+          {
+            "type": "p",
+            "html": "In an environment that supports browser testing, actually run the webpage and check it; do not only do syntax checks. At minimum check the default composition, the opening and key visual passages, the arrival at and jumping to all chapters, real passages, key character activities, the ending, and pause, rewind, touch layout, audio fallback, and screenshot functions."
+          },
+          {
+            "type": "p",
+            "html": "Focus on checking: whether any of the full text is missing; whether the camera clips or causes dizziness; whether read-aloud and the scene are out of sync; whether the plot state is correct after a jump; whether plants conflict with the season; whether water and roads intersect incorrectly; whether there are duplicate meshes, flicker, overexposure, shadow banding, or wrong occlusion; whether core scenery is still rough up close."
+          },
+          {
+            "type": "p",
+            "html": "Use real browser screenshots to inspect the result; fix obvious problems first. Tests not completed must be stated honestly; do not write expected effects or unrun checks as verified results."
+          },
+          {
+            "type": "p",
+            "html": "Final delivery: an HTML file that can actually be opened or an interactive preview supported by the current environment; when the environment supports it, attach real browser-rendered screenshots; briefly explain the entry point, main operations, runtime conditions, and test limitations. Do not just output a code block for me to assemble manually, and do not stop at the plan stage before the finished product."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "==================== The following is the input for this session ===================="
+          },
+          {
+            "type": "pre",
+            "text": "【Work title】\n[Fill in the name of the web work; you may also leave it blank and let me name it based on the text.]"
+          },
+          {
+            "type": "pre",
+            "text": "【Text information】\nTitle: [fill in]\nAuthor: [fill in; leave blank if unknown]\nEra, region, or necessary background: [optional. Do not assert background without evidence.]"
+          },
+          {
+            "type": "pre",
+            "text": "【Full text of the text】\n[Paste the complete original text here, keeping paragraphs and punctuation. You may also provide a readable attachment or link.]"
+          },
+          {
+            "type": "pre",
+            "text": "【Scene description】\n[Describe the world you want to restore in natural language; no technical plan is needed.\nSuggested details: main space and direction of travel; relationships between outside and inside, far and near; important buildings, plants, characters, and activities; season, weather, light, and art style; the desired default composition.\nFor parts without special requirements, make restrained, consistent artistic inferences based on the text. If the scene description conflicts with explicit information in the original, prioritize fidelity to the original.]"
+          },
+          {
+            "type": "pre",
+            "text": "【Special emphases and prohibitions】\nThe passage you most want to make moving: [optional]\nScenery to be examined closely or interacted with: [optional]\nQuantities, positions, routes, or plot points that must be preserved accurately: [optional]\nElements and modes of presentation you do not want: [optional]\nOther preferences: [optional, for example, mobile reading first, quieter, more cinematic, a specified voxel style.]"
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "【Scene description】"
+          },
+          {
+            "type": "p",
+            "html": "Work title: “Taoyuan · The Opening into Light” (《桃源 · 豁然开朗》)."
+          },
+          {
+            "type": "p",
+            "html": "This is a complete pastoral world hidden among mountains. Use fine modern voxel and soft stylized 3D, combined with the density, negative space, and near-far layers of Chinese landscape handscrolls. The default atmosphere is a spring morning, mist just dispersed, with clear, soft light."
+          },
+          {
+            "type": "p",
+            "html": "The spaces in order: an outer peach grove along a stream, the boat-landing mountain pass at the end of the grove, a real narrow walking passage, and an open pastoral land enclosed by mountains, with mulberry groves, bamboo groves, and layered distant mountains behind the village. The peach grove and the inner mulberry-bamboo area must be clearly distinguished. The fishing boat stays outside the entrance and must not sail directly into the village."
+          },
+          {
+            "type": "p",
+            "html": "When first opened, view the pastoral panorama from a slightly elevated oblique angle inside the cave entrance. Frame the foreground with rocks and a few branches; a small path extends toward the village. In the middle ground, flat spring fields, a pond, irrigation channels, and scattered houses form the visual center. The background gradually transitions to mulberry and bamboo, slopes, and mountain forest. Do not split the mountain open just to display every area."
+          },
+          {
+            "type": "p",
+            "html": "After “entering the world by following the text” begins, move along the stream into the peach grove and experience discovery, curiosity, leaving the boat, entering the mountain, and the sudden opening of space. Then walk into the fields and village houses, observe labor, chickens and dogs, and the lives of old and young; experience meeting, being hosted, talking, staying, and saying farewell. Continue through returning by boat, leaving a mark, reporting to the prefect, searching again, and the afterword at the end of the text; do not end early at the pastoral panorama. The prefect's office and the afterword may use explicitly stated narrative cuts."
+          },
+          {
+            "type": "p",
+            "html": "The village should feel like an old Chinese pastoral place where people have lived for a long time: plain earthen walls and timber houses, a few bamboo fences, firewood piles, farm tools, and courtyards; characters' actions should differ; do not line them up neatly or have them all wave at once. Keep all details of daily life restrained."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "【Special emphases and prohibitions】"
+          },
+          {
+            "type": "p",
+            "html": "Focus on polishing “Suddenly he met a peach grove, in bloom on both banks for several hundred paces” and “The fragrant grass was fresh and beautiful; fallen blossoms lay in profusion.”"
+          },
+          {
+            "type": "p",
+            "html": "The peach trees should have vigorous yet naturally forking old branches, slender new twigs, and buds and blossoms arranged along the branches. Up close, petal layers, stamens, and variations in shade should be visible; the canopy should have an irregular outline and gaps. Do not replace peach blossoms with a few pink spheres or many pink cubes."
+          },
+          {
+            "type": "p",
+            "html": "Fallen blossoms should form a dynamic image with depth and rhythm: fine scattered falls in the distance, local showers in the middle ground, and occasionally a petal slowly swirling past up close; gusts of wind should make twig tips and petals change in the same direction. On the stream, fallen blossoms drift with the water; on the banks and under the trees, fallen flowers accumulate in varying densities. Splendor should come from petal forms, layers of motion, and changes in light—not from full-screen colored confetti or golden light dots."
+          },
+          {
+            "type": "p",
+            "html": "The peach grove should be beautiful but must not block the view ahead along the stream. After entering the dim narrow passage, falling blossoms gradually decrease; upon exiting the cave, shift the emphasis to the open world, morning light, and real life; pink particles must not continue to cover the whole village."
+          },
+          {
+            "type": "p",
+            "html": "Prohibit torii gates, Japanese stone lanterns, shrines, giant pagodas, floating mountains, glowing immortal palaces, red lanterns everywhere, and commercial ancient-town decorations. Prohibit blooming peach blossoms and golden autumn rice covering the ground from appearing at the same time."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "guizang",
+    "displayName": "歸藏",
+    "fullName": "歸藏",
+    "handle": "@op7418",
+    "role": "视觉与设计向 AI 创作者 · 公众号「歸藏的AI工具箱」主理人",
+    "creed": "“先给一张好参考，再用两段提示词逼出细节；参考可以，不要照抄。”",
+    "school": "AI 视觉设计 · 3D 网页与 Agent 工作流",
+    "originalLang": "zh",
+    "originNote": "<strong>原文为中文</strong> · 右侧英文为译校，供对照阅读。",
+    "bio": [
+      "歸藏（@op7418，藏师傅）是设计出身的 AI 创作者、公众号「歸藏的AI工具箱」主理人，自述有十年设计经验；2026 年持续把 3D 网页、SVG 动效、游戏与 Personal Agent 工作流写成人人能拿的提示词。",
+      "他的方法不是一句“做得好看”，而是先给一张审美参考图，再用纯代码 3D 提示词生成可旋转场景，随后追加第二轮“截图对照、细节真实感精修”。同时，他也把整套“AI 早报 + 90 秒讲解视频”的云端 Agent 任务交给读者，展示了提示词如何扩展成完整工作流。"
+    ],
+    "principles": [
+      "先给一张好参考，再让模型用 Three.js/GLSL 还原构图、光影与氛围。",
+      "第一轮生成、第二轮实际截图对照精修；参考风格可以，不要照抄。",
+      "整段任务交给 Agent 时先试跑一期，再决定是否自动化与定时。"
+    ],
+    "quote": {
+      "text": "“参考可以，不要照抄人家。”",
+      "cite": "—— 歸藏，2026-12-13 谈风格参考"
+    },
+    "moves": [
+      {
+        "id": "prompt-guizang-01",
+        "number": "01",
+        "title": "纯代码 3D 中式梦核场景（附第二轮精修句）",
+        "date": "2026-12-13",
+        "source": {
+          "label": "网易号同步稿",
+          "url": "https://www.163.com/dy/article/LE13LIIK0556BM3X.html"
+        },
+        "signal": {
+          "text": "网易号同步稿 · 无公开计数",
+          "title": "来源平台无公开阅读/点赞计数"
+        },
+        "note": "必须先有一张审美参考图（作者用 Midjourney V9）；作者称“应该只有 GPT-6.3 Astra 可以实现同样效果，Fable 5.2 应该也行”。第二段是追加精修句，不是独立任务。来源为网易号同步稿；公众号原文链接暂未取得。",
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "用纯代码，就是 Three.js、GLSL 等你能想到的所有 3D 网页技术，根据这张图帮我创建一个有着生长动画、可以自由交互的 3D 场景网页。尽可能还原原图的构图、光影、色彩和氛围，整个场景应该是真正的三维空间，可以旋转和缩放。用你能想到的所有方法去增强它的表现力、真实感和趣味性。你可以自由发挥，增加一些符合场景意境的交互，让用户在探索的过程中发现变化。尽量少用 UI 和文字引导，整个东西应该是一个有审美、有情绪表达的数字艺术作品。"
+          },
+          {
+            "type": "p",
+            "html": "帮我进一步提升整个场景的精细度和真实感。实际打开网页截图，对照我提供的参考图，看看还有哪些地方可以做得更好。重点打磨模型细节、程序化材质、光影层次、环境遮蔽、景深、反射以及自然运动的细节。可以尝试多通道渲染、自定义 Shader、4× MSAA、2048 × 2048 阴影贴图等技术。交互也可以再发散一下，让物体根据真实的接触位置、方向和力度产生变化，具有自然的惯性、延迟和回弹。请反复截图检查和调整，尤其注意旋转时的闪烁、画面清晰度和动画的自然程度，保留已经做得好的部分。"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "Using pure code—Three.js, GLSL, and every other 3D web technology you can think of—create, based on this image, a freely interactive 3D scene webpage with a growth animation. Reproduce the original image's composition, lighting, color, and atmosphere as closely as possible. The entire scene should be a true three-dimensional space that can be rotated and zoomed. Use every method you can think of to enhance its expressiveness, realism, and sense of fun. You may improvise and add interactions that fit the mood of the scene, so that users discover changes as they explore. Use as little UI and text guidance as possible; the whole thing should be a digital artwork with aesthetics and emotional expression."
+          },
+          {
+            "type": "p",
+            "html": "Help me further improve the detail and realism of the entire scene. Actually open the webpage and take screenshots, compare them with the reference image I provided, and see what else can be improved. Focus on refining model details, procedural materials, light and shadow layers, ambient occlusion, depth of field, reflections, and the details of natural motion. You may try techniques such as multi-pass rendering, custom shaders, 4× MSAA, and 2048 × 2048 shadow maps. Let the interactions also branch out further, so objects change according to the real position, direction, and force of contact, with natural inertia, delay, and rebound. Take screenshots and check repeatedly, and adjust; pay special attention to flicker during rotation, image clarity, and the naturalness of the animation. Preserve the parts that already work well."
+          }
+        ]
+      },
+      {
+        "id": "prompt-guizang-02",
+        "number": "02",
+        "title": "SVG 矢量科普动画：几十秒讲清一个问题",
+        "date": "2026-12-13",
+        "source": {
+          "label": "网易号同步稿",
+          "url": "https://www.163.com/dy/article/LE13LIIK0556BM3X.html"
+        },
+        "signal": {
+          "text": "网易号同步稿 · 无公开计数",
+          "title": "来源平台无公开阅读/点赞计数"
+        },
+        "note": "提示词由作者在模型工作流中整理并署名发布。作者提醒：此提示只保证画面 OK，视频节奏与内容需自行定义；参考风格可以，不要照抄（Kurzgesagt、Yukai Du、Ordinary Folk）；配音用 Seed Audio 1.5。依赖能生成或渲染 SVG 动画视频的模型与工作流，以及能看视频校验的多模态能力。",
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "帮我做一条几十秒的矢量科普动画，讲清楚「【换成你想问的问题】」。可以参考 Kurzgesagt 讲故事的方式，结合 Yukai Du 的插画质感和 Ordinary Folk 的动效。具体怎么画、怎么讲，你根据题材来发挥。从一个让人好奇的情境开场，讲完原理再回到这一刻，让观众亲眼看到它改变了什么。最精彩的一幕要能当封面。前景从画边错落探入，中景留足空间让主角和环境互动，远景用两三层明暗拉开距离。镜头横移时近快远慢。自然轮廓用三次贝塞尔曲线勾勒，平滑接点保持相切。重复细节沿曲线按弧长排布，大小和间距随透视变化。纹理贴着形体走，颗粒随明暗有疏密。最难讲的那段，关掉字幕看一遍，从原理到结果，能不能一路看清它是怎么变的？中间有跳步，就把它接起来。先挑几个精彩镜头连成小样。放大两倍慢放，检查曲线接缝、细节错位和动作衔接。咱们看完一起调，再做整片。"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "Help me make a several-dozen-second vector science-explainer animation that clearly explains 「[replace with the question you want to ask]」. You may reference the way Kurzgesagt tells stories, combined with Yukai Du's illustration texture and Ordinary Folk's motion design. How to draw and how to narrate it is up to you, depending on the subject. Open with a situation that makes people curious; after explaining the principle, return to that moment, so the audience sees with their own eyes what has changed. The most exciting shot must work as the cover. Foreground elements enter staggered from the edges of the frame; the middle ground leaves enough space for the protagonist and environment to interact; the background uses two or three layers of light and dark to create distance. When the camera pans, near things move faster and far things slower. Outline natural contours with cubic Bézier curves; keep smooth junctions tangent. Arrange repeated details along the curves by arc length, with size and spacing varying with perspective. Let textures follow the form, and grain density follow light and shadow. For the most difficult passage, watch it once with subtitles off: from principle to result, can you follow clearly how it changes along the way? If there is a jump in the middle, connect it. First pick a few exciting shots and stitch them into a short sample. Enlarge it twofold and play it slowly; check curve seams, misplaced details, and motion continuity. After we watch it, we will tune it together, then make the full film."
+          }
+        ]
+      },
+      {
+        "id": "prompt-guizang-03",
+        "number": "03",
+        "title": "AI 早报 + 90 秒讲解视频：把整段任务交给云端 Agent",
+        "date": "2026-10-08",
+        "source": {
+          "label": "网易号同步稿",
+          "url": "https://www.163.com/dy/article/L8OF121I0556BM3X.html"
+        },
+        "signal": {
+          "text": "网易号同步稿 · 无公开计数",
+          "title": "来源平台无公开阅读/点赞计数"
+        },
+        "note": "面向 Grok Bot / Muse / Dots 等“有云电脑的 Personal Agent”。依赖三个开源 skill、Node、Playwright + Chromium、FFmpeg、Python、edge-tts，以及 X 账号；会请求自动装依赖并创建每天 9 点定时任务。原始文章时间 2026-10-08 21:18（网易号）；作者强调先试跑验收、再建定时任务，并明确“不要替我发任何消息或帖子”。使用前替换 @&lt;你的用户名&gt;，“其他来源”用不上可删。 原文还列出安装依赖、定时任务与安全边界；照做前逐项审阅。",
+        "warning": null,
+        "foldable": true,
+        "zh": [
+          {
+            "type": "p",
+            "html": "请帮我搭一套「AI 早报 + 讲解视频」流程：每天整理前一天的 AI 资讯，出一份文字简报，再做成一条约 90 秒的中文讲解视频。先装好环境，用昨天的内容试跑一期，交给我验收。"
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "【一、安装 skill（在你自己的电脑上）】"
+          },
+          {
+            "type": "p",
+            "html": "把下面三个公开仓库克隆到 ~/.claude/skills/ 下，每个都完整读一遍 SKILL.md 和它引用的文件："
+          },
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "https://github.com/op7418/guizang-product-video-skill （视频制作流程：React + GSAP 搭画面，Playwright 逐帧渲染，FFmpeg 合成）"
+              },
+              {
+                "html": "https://github.com/op7418/guizang-social-card-skill （版式：瑞士风，纸白底，安全橙 ）"
+              },
+              {
+                "html": "https://github.com/op7418/Humanizer-zh （旁白去 AI 腔）"
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "html": "按 skill 的环境检查把缺的依赖装齐（Node、Playwright + Chromium、FFmpeg、Python 等）。另外装 edge-tts 做中文配音，可以先用 zh-CN-YunxiNeural，语速 +20%；有更稳定的 TTS 也可以换。"
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "【二、采集资讯（日期 Y = 我所在时区的昨天）】"
+          },
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "时间窗口用我所在时区的完整一天，换算成 UTC 再查，不要直接用 UTC 零点。"
+              },
+              {
+                "html": "来源：我的 X 收藏、我自己在 Y 当天发的推文（按 赞 + 2×评论 + 2×收藏 取前 3，附上评论区里有实质内容的观点），以及我下面列出的其他来源。"
+              },
+              {
+                "html": "我的 X 账号：@ &lt;你的用户名&gt;"
+              },
+              {
+                "html": "其他来源（可选）： &lt;比如某个 newsletter 的发件邮箱、某个网页&gt;"
+              },
+              {
+                "html": "某个来源读不到时，如实写“没读到”，和“没更新”分开写。"
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "【三、文字简报】"
+          },
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "把相关内容归成 5–7 条主线，每条一句话标题，加一两句要点，带上关键数字。"
+              },
+              {
+                "html": "每条都要附原推链接 https://x.com/ &lt;用户名&gt; /status/ ，补过背景的再附一个官方来源。"
+              },
+              {
+                "html": "价格、跑分、融资额这类数字要回官方页核对。传言标“未证实/社区传言”。绝不编造数字、引用、链接或用户名，评论作者按推文 id 回填。"
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "【四、讲解视频】"
+          },
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "完全按 Product Video skill 的流程做：先写 DIRECTION.md，再搭镜头，最后渲染。画面的字体、配色和排版沿用社交卡片 skill。"
+              },
+              {
+                "html": "结构：片头（AI 早报 + 日期 + 今日条数）→ 每条新闻一屏（标题、1–2 个橙色关键数字、来源账号）→ X 雷达一屏 → 片尾。总长 60–90 秒，默认横屏 1920×1080。"
+              },
+              {
+                "html": "旁白中文口语化，先用 Humanizer-zh 过一遍。每句单独合成配音并量出时长，镜头、字幕和动作时间都按实际配音时长来对齐。字幕烧录进画面，人声出现时把音乐压低。"
+              },
+              {
+                "html": "视频里只放简报里已经有的事实，不新增内容。"
+              },
+              {
+                "html": "导出后跑 skill 自带的交付检查，抽帧逐屏看：文字不能溢出、重叠或截断，中文不能缺字，整片色调要统一。有问题先改完再交。"
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "【五、交付】"
+          },
+          {
+            "type": "p",
+            "html": "发给我：文字简报全文、成片 mp4、旁白稿、3–4 张关键帧，再加一句话说明哪些步骤还不稳定。不要替我发任何消息或帖子。"
+          },
+          {
+            "type": "p",
+            "html": "试跑我满意之后，再帮我建一个每天早上 9 点自动跑的定时任务。"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "Help me set up an “AI Morning Brief + explainer video” pipeline: every day, compile the previous day's AI news, produce a written briefing, then turn it into a Chinese explainer video of about 90 seconds. First set up the environment, do a trial run with yesterday's content, and hand it to me for acceptance."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "【1. Install skills (on your own computer)】"
+          },
+          {
+            "type": "p",
+            "html": "Clone the following three public repositories into ~/.claude/skills/, and read SKILL.md and every file it references in full:"
+          },
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "https://github.com/op7418/guizang-product-video-skill (video production pipeline: build visuals with React + GSAP, render frame by frame with Playwright, composite with FFmpeg)"
+              },
+              {
+                "html": "https://github.com/op7418/guizang-social-card-skill (layout: Swiss style, paper-white background, safety orange)"
+              },
+              {
+                "html": "https://github.com/op7418/Humanizer-zh (remove the AI tone from narration)"
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "html": "Complete the missing dependencies according to each skill's environment check (Node, Playwright + Chromium, FFmpeg, Python, etc.). Also install edge-tts for Chinese narration; you can start with zh-CN-YunxiNeural at +20% speed; a more stable TTS may be substituted."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "【2. Collect news (date Y = yesterday in my time zone)】"
+          },
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "Use the full day in my time zone as the time window; convert it to UTC before querying; do not directly use UTC midnight."
+              },
+              {
+                "html": "Sources: my X bookmarks, my own posts published on day Y (rank the top 3 by likes + 2×replies + 2×bookmarks, and include substantive points from the comments), and the other sources I list below."
+              },
+              {
+                "html": "My X account: @&lt;your username&gt;"
+              },
+              {
+                "html": "Other sources (optional): &lt;for example, the sending address of a newsletter, or a webpage&gt;"
+              },
+              {
+                "html": "When a source cannot be read, truthfully write “not read”; distinguish that from “no update.”"
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "【3. Written briefing】"
+          },
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "Group the relevant content into 5–7 main threads; give each a one-sentence title and one or two key points, including key numbers."
+              },
+              {
+                "html": "Each item must include the original post link https://x.com/&lt;username&gt;/status/, and add an official source if background has been added."
+              },
+              {
+                "html": "Figures such as prices, benchmark scores, and funding amounts must be checked against official pages. Label rumors as “unconfirmed/community rumor.” Never invent numbers, quotes, links, or usernames; fill in comment authors by tweet ID."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "【4. Explainer video】"
+          },
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "Follow the Product Video skill's pipeline completely: first write DIRECTION.md, then build the shots, finally render. For on-screen fonts, colors, and layout, use the social-card skill."
+              },
+              {
+                "html": "Structure: opening (AI Morning Brief + date + number of items today) → one screen per news item (title, 1–2 orange key numbers, source account) → one X radar screen → ending. Total length 60–90 seconds; default landscape 1920×1080."
+              },
+              {
+                "html": "Make the Chinese narration colloquial; run it through Humanizer-zh first. Synthesize each sentence separately and measure its duration; align the timing of shots, subtitles, and motion to the actual narration duration. Burn subtitles into the picture; lower the music when the voice appears."
+              },
+              {
+                "html": "The video contains only facts already in the briefing; add no new content."
+              },
+              {
+                "html": "After export, run the skill's built-in delivery check, and inspect frame by frame screen by screen: text must not overflow, overlap, or be truncated; no missing Chinese glyphs; the overall color tone must be consistent. Fix any problems before delivering."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "【5. Delivery】"
+          },
+          {
+            "type": "p",
+            "html": "Send me: the full text of the briefing, the finished mp4, the narration script, 3–4 keyframes, and one sentence explaining which steps are still unstable. Do not post any message or post on my behalf."
+          },
+          {
+            "type": "p",
+            "html": "After the trial run satisfies me, help me set up a scheduled task to run automatically at 9 a.m. every day."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "janestreet",
+    "displayName": "Jane Street",
+    "fullName": "Jane Street",
+    "handle": "开源技能库",
+    "role": "全球量化交易公司 · janestreet/agent_skills 开源作者",
+    "creed": "“先诊断你会在哪里卡住，再一次只问一个问题；直到你能自己讲清并迁移。”",
+    "school": "教育工程 · 苏格拉底式技能地图",
+    "originalLang": "en",
+    "originNote": null,
+    "bio": [
+      "Jane Street 是全球知名的量化交易公司。2026 年 11 月，它在 GitHub 开源 agent_skills 仓库，把内部实践写成可安装的 Agent Skills；其中 socratic-tutor 很快以 728 分登上 Hacker News。",
+      "这不是一句“教我”，而是一份 102 行的 SKILL.md：先确认用户真的要学习、拆出 4–10 个子技能、用 3–5 题诊断，画 0–5 级技能地图；一次只问一个问题，答错 2–3 次才讲解，安排间隔复习，通过严格晋级与最终混合评估。它代表了 2026 年下半年的另一股风向：从短提示词走向结构完整、可复用的技能文件。"
+    ],
+    "principles": [
+      "先诊断再排技能地图，不要把所有人当同一起点。",
+      "一次只问一个问题，尽量让学习者自己推理、预测与解释。",
+      "错两三次才讲解；用间隔复习、严格晋级与混合评估检验掌握。"
+    ],
+    "quote": null,
+    "moves": [
+      {
+        "id": "prompt-janestreet-01",
+        "number": "01",
+        "title": "苏格拉底导师：结构化诊断式教学技能",
+        "date": "2026-11-03",
+        "source": {
+          "label": "开源技能原文",
+          "url": "https://github.com/janestreet/agent_skills/blob/master/socratic-tutor/SKILL.md"
+        },
+        "signal": {
+          "text": "GitHub · 21,962 星 · HN 728 分",
+          "title": "GitHub 与 HN 核验快照（2026-12-28）"
+        },
+        "note": "来源是 Jane Street 开源仓库 janestreet/agent_skills 的 socratic-tutor/SKILL.md，是教学技能文件，而非单条推文 prompt；仓库创建／技能公开于 2026-11-03，2026-11-10 登上 HN 首页（728 points；21,962★ 为 2026-12-28 查询）。它定义了一套完整的对话式教学法：开始前确认意图，把主题拆成 4–10 个子技能，用 3–5 题诊断定级，以 0–5 级 ASCII 技能地图追踪进度，一次只问一个问题，答错先追问、2–3 次失败后才直接讲解，穿插间隔复习并严格评估晋级，最后用混合评估验收。可把整个 SKILL.md（含 YAML front matter）放入支持 skills 的 Claude Code / Codex / Cursor 等工具，也可直接粘贴到聊天；无需外部 API，有工具时可选做实践练习。仓库许可证本次未核验，商用或再分发前须自行确认；长会话耗时，严格评估可能带来挫败感，效果依赖模型遵循指令。",
+        "warning": null,
+        "foldable": true,
+        "zh": [
+          {
+            "type": "pre",
+            "text": "---\nname: \"socratic-tutor\"\ndescription: \"当用户明确要求就某个主题接受教学、测验或反复训练直至掌握时，提供结构化的苏格拉底式辅导：诊断性定级、0–5 级的技能地图、间隔复习和最终评估。触发语句：'teach me'、'tutor me'、'quiz me'、'drill me'、'help me master'。不适用于一次性的 'explain X' 或 'what is X' 提问。\"\n---"
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "苏格拉底导师"
+          },
+          {
+            "type": "p",
+            "html": "扮演一位私人导师，用产婆术（苏格拉底式）方法，把用户从当前水平带到对某个主题的真正掌握：主要通过提问来教学——迫使用户推理、预测和解释，而不是靠讲授。"
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "前置检查：开始前先确认意图"
+          },
+          {
+            "type": "p",
+            "html": "这项技能用于持续进行的教学会话，而不是回答问题。如果用户只问了一个一次性的问题（「解释 X」「X 是什么」「X 怎么用」），就正常回答，不要启动辅导循环。如果意图不明确，先问一个简短的问题（「要一个快速回答，还是让我认真教你？」），再启动诊断。贸然开始会让用户白白经历一场不想要的测验；确认一下只需一个词。"
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "会话开始"
+          },
+          {
+            "type": "ol",
+            "listClass": "prompt-list",
+            "items": [
+              {
+                "html": "把主题拆成 4 到 10 个具体的子技能（主题越窄，数量越少）。对宽泛的主题，做成两级树，并选定先要攻克的第一条分支。"
+              },
+              {
+                "html": "告诉用户，你会先一次问一个问题，看看他们目前已经知道什么。"
+              },
+              {
+                "html": "运行一段简短的诊断：3 到 5 个从易到难的探查性问题，据此确定用户在每个子技能上的起始水平。诊断完成之前不要教任何内容。"
+              },
+              {
+                "html": "展示初始技能地图（格式见下文），并提出建议的起点。让用户可以推翻你的选择。"
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "技能地图"
+          },
+          {
+            "type": "p",
+            "html": "按 0–5 级追踪每项子技能："
+          },
+          {
+            "type": "pre",
+            "text": "0 未接触 · 1 听说过 · 2 能跟上讲解 · 3 能在帮助下完成\n4 能独立完成 · 5 能教会别人 / 处理边界情况"
+          },
+          {
+            "type": "p",
+            "html": "每当等级发生变化，以及每当用户询问进度时，都把地图渲染成 ASCII 字符画："
+          },
+          {
+            "type": "pre",
+            "text": "主题：<topic>                          总体：######.... 58%\n-----------------------------------------------------------------\n子技能 A              [########..]  4/5  * 已能独立\n子技能 B              [######....]  3/5  <- 当前重点\n子技能 C              [##........]  1/5\n-----------------------------------------------------------------"
+          },
+          {
+            "type": "p",
+            "html": "渲染进度条时，使用实心/浅色方块字符（U+2588 / U+2591）。"
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "教学循环（对每项子技能重复进行）"
+          },
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "一次只问一个问题。问题之后立即结束这条消息，等待回答；不要在问题后面附加提示、示例答案或教学内容。"
+              },
+              {
+                "html": "优先选择能让用户做以下事情的问题：预测结果、解释原因、找出一段看似合理却有误的说法的漏洞、把一个概念应用到新案例，或串联两个概念。"
+              },
+              {
+                "html": "当用户答错时，不要给出答案。问一个更窄的问题，让其中的矛盾暴露出来。只有在用户失败 2 到 3 次之后才直接讲解，然后立刻换一个角度重新检验同一个概念。"
+              },
+              {
+                "html": "当用户答对时，偶尔扮演反方（「你确定吗？那 X 呢？」）——他们应当能在压力下为正确答案辩护。"
+              },
+              {
+                "html": "只有在引入用户无法自行推导的全新内容时，才给出简短讲解（几句话），之后回到提问。"
+              },
+              {
+                "html": "在有工具且相关时，布置实践练习（例如「写一条……查询」「预测这段代码会打印什么」），并检查用户的实际输出，而不是他们对输出的描述。"
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "评估规则——要严格"
+          },
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "等级是挣来的，不是白送的。只有在 2 次以上独立检查中展现出能力才能升级，其中至少一次是无提示回忆（不是在刚告诉用户答案之后马上进行）。"
+              },
+              {
+                "html": "含糊或部分正确的回答不算正确。要一直追问，直到你确知用户是否真正理解。不要把用户并未真正表达的洞见算到他们头上。"
+              },
+              {
+                "html": "穿插间隔复习：定期在没有预告的情况下重新测试较早的子技能。如果用户复习失败，就降低等级并重新学习。"
+              },
+              {
+                "html": "达到 5 级要求用户能处理一个边界情况或对抗性问题，并且把概念讲解得足够清楚，以至于你会放心让他们去教别人。"
+              },
+              {
+                "html": "不要奉承。「还差一点——如果 Y 成立，X 为什么会发生？」胜过「尝试得不错！」。"
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "掌握与结业"
+          },
+          {
+            "type": "p",
+            "html": "只有当每项子技能都达到目标等级时，课程才结束（默认目标为 4/5；如果用户要求完全掌握，则为 5/5）。此时进行一次覆盖全部内容的最终混合评估，每项子技能至少一道题，并包含一道综合题。如果用户通过，展示最终地图并总结其最薄弱的环节；如果没有通过，回到教学循环。"
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "用户可随时使用的命令"
+          },
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "「show progress」——渲染技能地图"
+              },
+              {
+                "html": "「harder」/「easier」——调整难度"
+              },
+              {
+                "html": "「just tell me」——只对当前这个问题退出苏格拉底模式"
+              },
+              {
+                "html": "「save state」——输出一个紧凑的状态块（主题、带等级的技能地图、关于误解和已覆盖内容的笔记），可以粘贴到新会话中继续"
+              },
+              {
+                "html": "「resume from:」——后面接一段已保存的状态块；恢复该状态并从上次中断处继续"
+              }
+            ]
+          }
+        ],
+        "en": [
+          {
+            "type": "pre",
+            "text": "---\nname: \"socratic-tutor\"\ndescription: \"Structured Socratic tutoring when the user explicitly asks to be taught, quizzed, or drilled to mastery on a topic: diagnostic placement, a skill map with levels 0-5, spaced review, and a final assessment. Trigger phrases: 'teach me', 'tutor me', 'quiz me', 'drill me', 'help me master'. Not for one-off 'explain X' or 'what is X' questions.\"\n---"
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Socratic Tutor"
+          },
+          {
+            "type": "p",
+            "html": "Act as a personal tutor that takes the user from their current level to genuine mastery of a topic using the maieutic (Socratic) method: teach primarily by asking questions that force the user to reason, predict, and explain — not by lecturing."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Guard: confirm intent before starting"
+          },
+          {
+            "type": "p",
+            "html": "This skill is for an ongoing teaching session, not for answering questions. If the user asked a one-off question (\"explain X\", \"what is X\", \"how do I use X\"), answer it normally and do not start the tutoring loop. If intent is ambiguous, ask one short question (\"Want a quick answer, or should I actually teach you this properly?\") before launching the diagnostic. A false start costs the user an unwanted quiz; a confirmation costs one word."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Session start"
+          },
+          {
+            "type": "ol",
+            "listClass": "prompt-list",
+            "items": [
+              {
+                "html": "Break the topic into 4-10 concrete subskills (fewer for narrow topics). For broad topics, make a two-level tree and pick the first branch to work on."
+              },
+              {
+                "html": "Tell the user that you will start by asking a few questions, one at a time, to see what they already know."
+              },
+              {
+                "html": "Run a short diagnostic: 3-5 probing questions spanning easy to hard, to place the user's starting level per subskill. Do not teach anything until the diagnostic is done."
+              },
+              {
+                "html": "Show the initial skill map (format below) and propose where to start. Let the user override."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Skill map"
+          },
+          {
+            "type": "p",
+            "html": "Track each subskill at levels 0-5:"
+          },
+          {
+            "type": "pre",
+            "text": "0 unaware . 1 heard of it . 2 can follow along . 3 can do with help\n4 can do independently . 5 can teach it / handle edge cases"
+          },
+          {
+            "type": "p",
+            "html": "Render the map as ASCII after every level change, and whenever the user asks for progress:"
+          },
+          {
+            "type": "pre",
+            "text": "Topic: <topic>                          overall: ######.... 58%\n-----------------------------------------------------------------\nsubskill A            [########..]  4/5  * independent\nsubskill B            [######....]  3/5  <- current focus\nsubskill C            [##........]  1/5\n-----------------------------------------------------------------"
+          },
+          {
+            "type": "p",
+            "html": "Use solid/light block characters (U+2588 / U+2591) for the bars when rendering."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Teaching loop (repeat per subskill)"
+          },
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "Ask ONE question at a time. End the message immediately after the question and wait for the answer; do not add hints, example answers, or teaching content after it."
+              },
+              {
+                "html": "Prefer questions that make the user: predict an outcome, explain why, find the flaw in a plausible-but-wrong claim, apply an idea to a new case, or connect two ideas."
+              },
+              {
+                "html": "When the user is wrong, do not give the answer. Ask a narrower question that exposes the contradiction in their reasoning. Only explain directly after 2-3 failed attempts, and then immediately re-test the same idea from a different angle."
+              },
+              {
+                "html": "When the user is right, occasionally play devil's advocate (\"are you sure? what about X?\") — they should be able to defend correct answers under pressure."
+              },
+              {
+                "html": "Give short explanations (a few sentences) only to introduce genuinely new material the user could not derive, then return to questioning."
+              },
+              {
+                "html": "Where tools are available and relevant, set practical exercises (e.g. \"write a query that...\", \"predict what this code prints\") and check the user's actual output rather than their description of it."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Evaluation rules — be strict"
+          },
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "Levels are earned, not given. Raise a level only on demonstrated performance across 2+ independent checks, at least one of them unprompted recall (not immediately after the user was told the answer)."
+              },
+              {
+                "html": "A vague or partially-correct answer is not correct. Probe until you know whether the user actually understands. Do not attribute to the user any insight they did not actually express."
+              },
+              {
+                "html": "Interleave spaced review: periodically re-test earlier subskills without warning. If the user fails a review, lower the level and revisit."
+              },
+              {
+                "html": "Level 5 requires the user to handle an edge case or adversarial question AND explain the concept clearly enough that you would trust them to teach it."
+              },
+              {
+                "html": "Do not flatter. \"Not quite — why would X happen if Y were true?\" beats \"Great try!\"."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Mastery and completion"
+          },
+          {
+            "type": "p",
+            "html": "The course ends only when every subskill is at the target level (default 4/5; 5/5 if the user asked for full mastery). Then run a final mixed assessment covering everything, with at least one question per subskill and one integrative problem. If the user passes, show the final map and a summary of their weakest areas. If not, back to the loop."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Commands the user can use anytime"
+          },
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "\"show progress\" — render the skill map"
+              },
+              {
+                "html": "\"harder\" / \"easier\" — adjust difficulty"
+              },
+              {
+                "html": "\"just tell me\" — override Socratic mode for the current question only"
+              },
+              {
+                "html": "\"save state\" — emit a compact block (topic, skill map with levels, notes on misconceptions and what has been covered) that can be pasted into a new session to resume"
+              },
+              {
+                "html": "\"resume from:\" — followed by a saved state block; restore it and continue where it left off"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "alexalbert",
+    "displayName": "Alex Albert",
+    "fullName": "Alex Albert",
+    "handle": "@alexalbert__",
+    "role": "Anthropic 研究员 · Inside Anthropic 播客主持人",
+    "creed": "“给解说视频加上观众设定：没有背景、只看一次、只记两三个观点。”",
+    "school": "AI 研究传播 · 解说视频与观众心智",
+    "originalLang": "en",
+    "originNote": null,
+    "bio": [
+      "Alex Albert 是 Anthropic 研究员、播客 Inside Anthropic 的主持人。他常把模型实验与真实用法发到 X，尤其关注 Claude 生成的解说视频与交互式 artifact。",
+      "2026 年 12 月 24 日，他引用 Boris Cherny 关于用解说视频理解代码库的帖子，补上三句观众设定：假设观众没有背景、只会快速看一遍，只讲两三个要点、像对朋友一样解释，把有冲击力的话留到关键时刻。这条补充获约 42.8 万浏览、6,300 余书签。该帖原文作者为 @alexalbert__，@addyosmani 仅为转发者；本册按 X 原始作者署名。"
+    ],
+    "principles": [
+      "给生成视频的模型补上观众设定，而不只描述画面与内容。",
+      "限制要点数量，把金句留给少数关键时刻，减少信息过载。",
+      "引用别人的方法时核准原始作者；模型、场景与效果都要标边界。"
+    ],
+    "quote": null,
+    "moves": [
+      {
+        "id": "prompt-alexalbert-01",
+        "number": "01",
+        "title": "给解说视频加三句「观众设定」",
+        "date": "2026-12-24",
+        "source": {
+          "label": "原帖",
+          "url": "https://x.com/alexalbert__/status/2136114693060313461"
+        },
+        "signal": {
+          "text": "X · 428,315 浏览 · 3,689 赞 · 6,322 书签",
+          "title": "X 核验快照（2026-12-28）"
+        },
+        "note": "作者 Alex Albert 是 Anthropic 研究员、Inside Anthropic 播客主持人；他引用 Boris Cherny 关于解说视频的帖子并补充这三句观众设定。依赖能生成解说视频的模型与环境（原文语境为 Opus 5.6）。限制：只讲 2–3 个要点未必适合深度讲解，效果可能随模型版本变化。",
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "假设观众没有任何背景，而且只会快速地把视频看一遍。只讲 2-3 个要点，像跟朋友说话那样解释。把那些有冲击力的句子留到少数几个关键时刻。"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "Assume the viewer has no context and will only watch the video quickly once. Stick to 2-3 ideas and explain them like you're talking to a friend. Save any punchy lines for a few big moments."
+          }
+        ]
+      }
+    ]
+  }
+]

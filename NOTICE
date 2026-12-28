@@ -1,0 +1,43 @@
+# NOTICE
+
+The source code in this repository (HTML structure, CSS, JavaScript, templates,
+build scripts, tests and deployment configuration — including `src/styles/`,
+`src/scripts/`, `src/template.mjs` and `scripts/`) is licensed under the MIT
+License; see `LICENSE`.
+
+## Third-party prompt texts
+
+The prompts, author names, handles, dates, quoted words and linked source
+material remain the work of their respective authors. They are reproduced here
+for study, commentary and reference, with links to their public originals.
+They are not relicensed by this repository. Copyright in each prompt belongs
+to its author. If you plan to republish, redistribute commercially, or use
+these texts beyond personal study, check the author's terms and the source
+platform's rules first.
+
+This project is independent and is not affiliated with, sponsored by or
+endorsed by any included author, employer or platform.
+
+## Original editorial work
+
+The following are Wang Hao's original editorial work, (c) 2026 Wang Hao, all
+rights reserved, and are not licensed under MIT:
+
+- Chinese dossiers, editorial notes, translations and reference English
+  translations in `index.html` and `src/data/`
+- The selection, ordering and compilation of the 25 masters and 81 prompts
+- `docs/sources.md` and `docs/architecture.md`
+- Preview images in `docs/preview.jpg`, `docs/preview-zh-CN.jpg` and
+  `docs/preview-master.jpg`
+- The sunflower brand mark and `favicon.svg`
+
+The two README files may be read, quoted and linked freely; no permission is
+granted to republish the complete book or its original editorial content under
+the MIT licence.
+
+## Runtime assets
+
+The page uses no third-party fonts, scripts, styles, images or models at
+runtime. Chinese and Latin typography uses the operating system's installed
+serif fonts. The favicon, cover sigil, layout and interactions were authored
+for this project.

@@ -1,0 +1,106 @@
+{
+  "title": "葵花宝典",
+  "subtitle": "群侠 · 心法录",
+  "coverTitle": "葵花宝典 · 群侠心法录",
+  "description": "葵花宝典：贰拾伍 位 AI 宗师的 捌拾壹 式亲传 prompt，一页一人，含人物深描、来源与中英对照。",
+  "ogDescription": "25 位 AI 宗师，81 式亲传 prompt：一页一人，人物深描、全量数据快照、近三月风向与权威按语，中英对照，逐式可复制。",
+  "canonicalUrl": "https://redheartsecretman.github.io/kuihua-baodian/",
+  "verifiedDate": "2026-12-28",
+  "recentCutoff": "2026-09-27",
+  "recentWindowLabel": "2026-09-27 至 2026-12-27",
+  "volumes": [
+    {
+      "id": "delivery",
+      "numeral": "卷壹",
+      "title": "工程交付",
+      "blurb": "把代码真正交付：性能、QA、质量门禁、跨模型审查、网络排障与浏览器验收。",
+      "file": "delivery.json"
+    },
+    {
+      "id": "context",
+      "numeral": "卷贰",
+      "title": "上下文与验证",
+      "blurb": "把目标说清，把上下文管好，把改动验证到能用：从编码目标到可导航的仓库与隐式状态机。",
+      "file": "context.json"
+    },
+    {
+      "id": "product",
+      "numeral": "卷叁",
+      "title": "产品与协作",
+      "blurb": "从需求访谈、原型与用户反馈，到多模型路由、产品增长和个人 Agent 的协作边界。",
+      "file": "product.json"
+    },
+    {
+      "id": "expression",
+      "numeral": "卷肆",
+      "title": "知识与表达",
+      "blurb": "学习、研究、呈现与判断：让 AI 帮你理解世界，也帮你做出更好的决定。",
+      "file": "expression.json"
+    }
+  ],
+  "trends": [
+    {
+      "no": "01",
+      "title": "从单条咒语，到可验收的闭环",
+      "text": "近三月高书签 prompt 很少再承诺“一句逆天”。Matt 要每处修复配前后证据，Addy 把错误前移成会失败的检查，Theo 让 agent 扫历史与 CI、交 PR 和数字，poteto 把代码库、静态分析、评测与人工审查排成逆金字塔。核心变化是：提示词开始要求过程产物与可验证结果。"
+    },
+    {
+      "no": "02",
+      "title": "模型越强，越不必把每步写死",
+      "text": "OpenAI 的 GPT-6 指南直言，过去有帮助的过度具体指导如今可能妨碍结果；Anthropic 也提醒，为早期模型设计的指令可能加成本、添副作用或失效。Boris Cherny 用“像对同事一样给目标”修 flaky tests，Addy 用 shift left 把一次纠错变成流程，Steve Ruiz 只用一句问出隐式状态机。"
+    },
+    {
+      "no": "03",
+      "title": "上下文工程：压缩、技能与干净上下文",
+      "text": "poteto 清查写给 agent 的文字并以盲法消融；Jane Street 把教学法写成完整 SKILL.md；Andrej Karpathy 在 10-31 让一句委托长成 HackerTube；Riley Brown 把 Claude Projects 变成有 Organizer 的个人 Agent OS——共同点是把长任务拆给可持久化的文件、技能或子代理，而不是硬塞进一个越来越长的对话。"
+    },
+    {
+      "no": "04",
+      "title": "从文字答案，到可交互的视觉作品",
+      "text": "卡兹克把学到的知识追加成动态网页、又用图片提示词把人变成拍立得公仔；宝玉用五千字提示词让文学“循文入境”；歸藏先给参考图再以纯代码做 3D、SVG 动画与 AI 早报视频；Ethan Mollick 用两句着色器提示掀起新哥特水城；Emil Kowalski 用多宽度、触控与 3G 验收成品：输出媒介正在成为 prompt 设计的一等公民。"
+    },
+    {
+      "no": "05",
+      "title": "不只提效：AI 当教练、镜子与共思者",
+      "text": "卡兹克把“人生意义”做成 20–30 分钟的多轮设计；Jane Street 的苏格拉底导师先诊断技能地图再教学；Alex Albert 给解说视频补上观众心智；David Attias 的 Aha moment 提示让模型当产品增长军师。书中也保留少量窗口外但仍通用的教练式样本，如 Ethan Mollick 的谈判教练，作为对照。"
+    }
+  ],
+  "voices": [
+    {
+      "quote": "“一些为早期模型设计的指令和干预，增加了成本、造成副作用，或者已不再有效。”",
+      "attribution": "Anthropic 官方文档《Prompting Claude Fable 5.2》· 2026-11（经 Simon Willison 11-10 转引；中译）",
+      "sourceUrl": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2",
+      "sourceLabel": "来源"
+    },
+    {
+      "quote": "“模型现在对细微差别和模糊性的理解好多了，所以过去有帮助的过度具体指导，如今反而可能妨碍结果。”",
+      "attribution": "Eric Provencher，OpenAI 开发者体验 · GPT-6 指南，2026-10-02（中译）",
+      "sourceUrl": "https://openai.com/index/practical-guide-building-gpt-6",
+      "sourceLabel": "来源"
+    },
+    {
+      "quote": "“2026 年初，OpenAI 与 Anthropic 都在建议人们在 skills 里把细节写清楚；到 9 月，两家都在建议把指令削减。”",
+      "attribution": "Ethan Mollick，沃顿商学院教授 · 2026-11-30（中译）",
+      "sourceUrl": "https://www.oneusefulthing.org/p/the-organizational-ai-gap",
+      "sourceLabel": "来源"
+    },
+    {
+      "quote": "“在没有互联网访问、也没有 skills 时，三个模型的准确率都低于 4%。加入 Mass Spec Skills 后，约 97% 的尝试识别并验证了确切的分子。”",
+      "attribution": "Google DeepMind 官方博客 · 2026-11-25（厂商自测；中译）",
+      "sourceUrl": "https://deepmind.google/blog/interpreting-mass-spectra-with-google-antigravity/",
+      "sourceLabel": "来源"
+    },
+    {
+      "quote": "“在 277 个真实修 bug 任务上，TokenEconomizer 让多种 AI 编码 agent 的成本降低 18.4%–30.9%，任务成功率大体稳定。”",
+      "attribution": "Microsoft Research · 2026-11-16（作者报告，未独立复现；中译）",
+      "sourceUrl": "https://www.microsoft.com/en-us/research/blog/tokeneconomizer-learning-from-experience-to-make-ai-coding-agents-more-efficient/",
+      "sourceLabel": "来源"
+    },
+    {
+      "quote": "“ChatGPT 的记忆功能把关于“骑自行车的鹈鹕”（以及一长串令人警觉的其他个人上下文）悄无声息地注入了对话，而我并没有要求它这样做。我仍然不喜欢这个功能。”",
+      "attribution": "Simon Willison · 2026-12-13 实验札记（中译）",
+      "sourceUrl": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
+      "sourceLabel": "来源"
+    }
+  ]
+}

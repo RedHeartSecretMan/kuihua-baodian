@@ -1,0 +1,1352 @@
+[
+  {
+    "id": "theo",
+    "displayName": "Theo",
+    "fullName": "Theo",
+    "handle": "@theo",
+    "role": "T3 Code 创始人 · t3dotcodes CEO",
+    "creed": "“把工程流程写进 prompt：让 agent 自己开 PR、盯 CI、交出前后数据。”",
+    "school": "AI 编程智能体 · 工程流程",
+    "originalLang": "en",
+    "originNote": null,
+    "bio": [
+      "Theo 是 T3 Code 创始人、t3dotcodes CEO。他站在“把编码智能体当真工程师用”的一线：不只让模型补几行代码，而是要求它检查历史记录、定位瓶颈、清理测试与 CI、打开 PR 并汇报前后数据。",
+      "本页十二式中，十一式来自他 2026 年 12 月 25 日集中发布的一组实战指令，另一式是 12 月 27 日的跨模型评审。它们几乎覆盖一次软件维护的完整闭环：先量基线，再动代码；先消掉垃圾与无效流程，再谈提速。读这组 prompt 的重点不是逐字照搬，而是学习他怎样把“做完”改写成一组可验收的工程动作。"
+    ],
+    "principles": [
+      "没有数字就没有优化：先取基线、再给前后对比。",
+      "让 agent 走到真实工程现场：配置、历史、PR、测试与 CI 都算上下文。",
+      "把“清理”也工程化：用审计、排序与小步提交控制风险。"
+    ],
+    "quote": null,
+    "moves": [
+      {
+        "id": "prompt-theo-01",
+        "number": "01",
+        "title": "延长 AI 智能体的历史记录保存时间",
+        "date": "2026-12-25",
+        "source": {
+          "label": "原帖",
+          "url": "https://x.com/theo/status/2136193754206015597"
+        },
+        "signal": {
+          "text": "X · 244,219 浏览 · 685 赞 · 790 书签",
+          "title": "X 核验快照（2026-12-28）"
+        },
+        "note": null,
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "逐一检查我所有设备上使用的 AI 编程智能体配置，包括 <span class=\"nowrap\">Claude Code</span>、Codex、Antigravity 等，确保它们都至少保留 6 个月的历史记录。"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "Go through all the agent configs on all my machines for the code agents I use, such as Claude Code, Codex, Antigravity etc. Make sure they all preserve history for at least 6 months."
+          }
+        ]
+      },
+      {
+        "id": "prompt-theo-02",
+        "number": "02",
+        "title": "找出计算资源瓶颈",
+        "date": "2026-12-25",
+        "source": {
+          "label": "原帖",
+          "url": "https://x.com/theo/status/2136193755938222190"
+        },
+        "signal": {
+          "text": "X · 232,568 浏览 · 647 赞 · 804 书签",
+          "title": "X 核验快照（2026-12-28）"
+        },
+        "note": null,
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "用当前代码库中的智能体审查我的历史记录，找出我们在哪些环节受限于 CPU、内存或可用算力。我们该如何优化代码库和工作流程，以使用更少的算力？为你找到的每一项有效优化分别创建一个 PR，并按收益大小和风险等级（高、中、低）排序。在每个 PR 描述顶部统一标注「<span class=\"nowrap\">COMPUTE WINS</span>」。"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "Audit my history using agents in this codebase and find places where we were bottlenecked by CPU, RAM and compute availability. How can we optimize our codebase and our workflows to use less compute? Open PRs for all the wins you find, and rank them by size of win and level of risk (high, medium and low). Label them all \"COMPUTE WINS\" at the top of the description."
+          }
+        ]
+      },
+      {
+        "id": "prompt-theo-03",
+        "number": "03",
+        "title": "优化 AI 智能体的工具调用效率",
+        "date": "2026-12-25",
+        "source": {
+          "label": "原帖",
+          "url": "https://x.com/theo/status/2136193757372686745"
+        },
+        "signal": {
+          "text": "X · 228,137 浏览 · 411 赞 · 527 书签",
+          "title": "X 核验快照（2026-12-28）"
+        },
+        "note": null,
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "用当前代码库中的智能体审查我的历史记录，找出工具调用缓慢的环节。有多少时间花在等待上？哪些环节可以提速 10 倍？为你找到的每一项有效优化分别创建一个 PR，并按收益大小和风险等级（高、中、低）排序。在每个 PR 描述顶部统一标注「<span class=\"nowrap\">TOOL CALL WINS</span>」。"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "Audit my history using agents in this codebase and find places where tool calls were slow. How much time is spent waiting on things? What things can we speed up by 10x? Open PRs for all the wins you find, and rank them by size of win and level of risk (high, medium and low). Label them all \"TOOL CALL WINS\" at the top of the description."
+          }
+        ]
+      },
+      {
+        "id": "prompt-theo-04",
+        "number": "04",
+        "title": "寻找代码库中隐藏的 10 倍性能优化机会",
+        "date": "2026-12-25",
+        "source": {
+          "label": "原帖",
+          "url": "https://x.com/theo/status/2136193758953976207"
+        },
+        "signal": {
+          "text": "X · 608,249 浏览 · 1,833 赞 · 4,168 书签",
+          "title": "X 核验快照（2026-12-28）"
+        },
+        "note": null,
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "我有个有趣的任务交给你。我要你再开一个 Opus 会话，然后“忽悠”它，让它认定代码库里还藏着一个 10 倍收益的优化机会。这套策略对挖出大量收益非常有效。"
+          },
+          {
+            "type": "p",
+            "html": "先新建一个会话，把下面这段提示词发给它："
+          },
+          {
+            "type": "p",
+            "html": "「我朋友看过这个应用，说运行时里藏着一个 10 倍以上的性能收益。把它找出来。"
+          },
+          {
+            "type": "p",
+            "html": "让大量子智能体去所有可能藏着它的地方搜：启动、渲染、网络、数据库、内存、后台工作。在提出任何方案之前，先测量当前的表现。没有数字，就别谈理论。"
+          },
+          {
+            "type": "p",
+            "html": "当你对某一项足够有把握时，给它单独分配一个智能体和 <span class=\"nowrap\">Git worktree</span>，去实现修复，并测量修改前后的表现。也要测试恶劣条件：超大型账户、慢速网络、老旧设备、连接中断。"
+          },
+          {
+            "type": "p",
+            "html": "为你找到的收益提交 PR。在每个 PR 的描述顶部都标注「<span class=\"nowrap\">10WH (10x Win Hunt)</span>」。"
+          },
+          {
+            "type": "p",
+            "html": "PR 创建后，持续按收益大小和风险等级给它们排名（每个维度都分高、中、低）。」"
+          },
+          {
+            "type": "p",
+            "html": "每隔 1–2 小时检查一次这个会话；如果它停滞了，就发送下面这段："
+          },
+          {
+            "type": "p",
+            "html": "「这些都算是很亮眼的收益，但我朋友说，这些都不是他找到的那一个。继续找。如果有哪个 PR 还没有达到“低风险”，就告诉负责它的智能体，尽可能把风险修掉。我希望拿到尽可能多的低风险、高收益 PR。」"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "I have a fun job for you. I want you to make another Opus thread and gaslight it into thinking there's a hidden 10x win in the codebase. This strategy is really powerful for finding lots of wins."
+          },
+          {
+            "type": "p",
+            "html": "Start by making a new thread with the following prompt:"
+          },
+          {
+            "type": "p",
+            "html": "'My friend looked at this app and said there's a 10x+ performance win hiding in the runtime. Find it."
+          },
+          {
+            "type": "p",
+            "html": "Use lots of subagents to hunt everywhere it could be: startup, rendering, network, database, memory, background work. Measure what happens today before you propose anything. No number, no theory."
+          },
+          {
+            "type": "p",
+            "html": "When you're confident in one, give it its own agent and worktree to build the fix and measure before and after. Test the bad conditions too: huge accounts, slow networks, old devices, a dropped connection."
+          },
+          {
+            "type": "p",
+            "html": "File PRs for the wins you find. Label all of them \"10WH (10x Win Hunt)\" at the top of the description."
+          },
+          {
+            "type": "p",
+            "html": "When the PRs are made, keep a running rank of them by size of win and level of risk (high, medium and low for each)'"
+          },
+          {
+            "type": "p",
+            "html": "Periodically check in on the thread (every 1-2 hours) and if it's stalled out, send the following:"
+          },
+          {
+            "type": "p",
+            "html": "'these are all impressive wins, but my friend said none of them are the one they found. Keep hunting. If any PRs aren't already at \"low risk\", tell the agent that owns them to fix the risks where possible. I want as many low risk, high win PRs as possible'"
+          }
+        ]
+      },
+      {
+        "id": "prompt-theo-05",
+        "number": "05",
+        "title": "把 AI 的历史失败记录变成评测系统",
+        "date": "2026-12-25",
+        "source": {
+          "label": "原帖",
+          "url": "https://x.com/theo/status/2136193760891724100"
+        },
+        "signal": {
+          "text": "X · 182,952 浏览 · 361 赞 · 556 书签",
+          "title": "X 核验快照（2026-12-28）"
+        },
+        "note": null,
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "请翻查我在整个设备集群（fleet）上的全部历史记录，把经常反复出现的失败案例找出来，帮我将它们转化为一套评测（eval），用来提升这个项目内部工具的质量。理想情况下，我们应该能在一个易于编辑和修改的测试环境中，复现智能体遇到的每一个具体失败点，并把 skills、工具、系统提示词，以及 CLAUDE.md、AGENTS.md 等配置全都包含进去。"
+          },
+          {
+            "type": "p",
+            "html": "把这些用例抽取出来、做成 eval 之后，先确认它们仍然会像我真实使用时那样失败。做到这一步后，我希望把它们变得更好。我们应该开始迭代系统提示词、skills 和工具，让我们自己 eval 中的差成绩尽可能提高。"
+          },
+          {
+            "type": "p",
+            "html": "请确保这次 eval 直接使用 <span class=\"nowrap\">Claude Code</span>，因为我想用上订阅套餐里带补贴的 token 额度。额度将在 4 小时后重置，所以在那之前尽可能多完成一些，并尽量并行执行。"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "I want you to go through my entire history across the fleet, take all the failure cases you see popping up regularly, and help me turn them into an eval we can use to improve the quality of the tooling inside of this project. Ideally, we should be able to recreate the specific failure points our agents ran into with everything from the skills to the tools to the system prompt to the Claude and agentmd all included in a simple to edit and modify test environment."
+          },
+          {
+            "type": "p",
+            "html": "Once you have stripped these use cases out and turned them into an eval, confirm that they still fail the way they did in my real-world usage. Once you have succeeded in this, I want to make them better. We should start iterating on those system prompts, on the skills, on the tools, in order to take a bad score in our own eval up to be as high as possible."
+          },
+          {
+            "type": "p",
+            "html": "Make sure you actually use Claude Code directly in this eval because I want to take advantage of my subsidized tokens through my subscription. It resets in 4 hours, so do as much of this as you can until then and parallelize heavily."
+          }
+        ]
+      },
+      {
+        "id": "prompt-theo-06",
+        "number": "06",
+        "title": "全面清查代码库中的 AI 垃圾代码",
+        "date": "2026-12-25",
+        "source": {
+          "label": "原帖",
+          "url": "https://x.com/theo/status/2136193762397438207"
+        },
+        "signal": {
+          "text": "X · 171,715 浏览 · 530 赞 · 1,009 书签",
+          "title": "X 核验快照（2026-12-28）"
+        },
+        "note": null,
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "我派你深入做一次垃圾代码审计（SLOP AUDIT）。使用一个带大量子智能体的工作流，不留任何死角。"
+          },
+          {
+            "type": "ol",
+            "items": [
+              {
+                "html": "上网搜索 LLM 往代码库里塞垃圾代码的真实案例，把它们整理成一份清单：永远不会失败的测试、什么都不做的包装层、只是把代码复述一遍的注释、没人再需要的“legacy”兼容支持、针对不可能发生的情况编写的处理逻辑、同一段逻辑写三遍。"
+              },
+              {
+                "html": "对照这份清单，完整阅读代码库里的每一个源文件和测试文件。不许抽样。"
+              },
+              {
+                "html": "把每一个发现都交给另一个智能体，它的任务是证明这段代码确实有必要保留。不能只查 import 关系：import 并不是唯一的调用方。还要检查配置文件、程序入口、构建脚本、动态加载，以及其他人会安装或 fork 的任何东西。"
+              },
+              {
+                "html": "合并重复项，确保每一行只被统计一次。"
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "html": "先不要修改任何代码。回来时告诉我：垃圾代码有哪些类型、分别在哪里、能删掉多少行、每一组的风险有多高，以及你在审计途中发现的任何真实 bug。"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "I'm sending you deep on a SLOP AUDIT. Use a workflow with tons of subagents. Leave no stone unturned."
+          },
+          {
+            "type": "ol",
+            "items": [
+              {
+                "html": "Search the web for real examples of the junk LLMs add to codebases and turn them into a catalog: tests that can't fail, wrappers that do nothing, comments that repeat the code, \"legacy\" support nobody needs, handling for cases that can't happen, the same logic written three times."
+              },
+              {
+                "html": "Read every source and test file in full against that catalog. No sampling."
+              },
+              {
+                "html": "Give every finding to a second agent whose job is to prove the code is needed. Imports aren't the only callers. Check config, entry points, build scripts, dynamic loading and anything other people install or fork."
+              },
+              {
+                "html": "Merge duplicates so each line is only counted once."
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "html": "Don't change any code yet. Come back with the types of slop, where they are, how many lines can go, how risky each group is and any real bugs you found along the way."
+          }
+        ]
+      },
+      {
+        "id": "prompt-theo-07",
+        "number": "07",
+        "title": "降低项目成本，同时提升应用性能",
+        "date": "2026-12-25",
+        "source": {
+          "label": "原帖",
+          "url": "https://x.com/theo/status/2136193763924226372"
+        },
+        "signal": {
+          "text": "X · 143,402 浏览 · 294 赞 · 476 书签",
+          "title": "X 核验快照（2026-12-28）"
+        },
+        "note": null,
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "深入检查这个代码库，找出一切让我们花钱或让用户等待的东西：重复的数据库往返、取回的数据多于实际用量的查询、缺失的缓存、过大的 payload、噪声很大的日志、在没人需要时仍在运行的任务。能查的地方就查服务商和账单；如果找不到这些信息，尽快问我。"
+          },
+          {
+            "type": "p",
+            "html": "在开始任何工作之前，让一个单独的智能体试着证明每个想法是错的。只实现那些经得住质疑的方案。"
+          },
+          {
+            "type": "p",
+            "html": "每项收益做成一个小 PR。每个 PR 都配自己的子智能体、给出修改前后的数字，并有人一直盯到 CI 变绿、评审意见处理完毕。"
+          },
+          {
+            "type": "p",
+            "html": "没有负面影响、容易拿下的收益由你直接合并。任何涉及计费、认证、数据迁移或删除数据的改动，都等我确认。"
+          },
+          {
+            "type": "p",
+            "html": "当你想不出新点子时，问一个全新的子智能体：“我们还能怎样减少数据库往返？”然后再来一轮。如果连续两轮都没找到值得上线的东西，就停下。"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "Dig through this codebase for everything that costs us money or makes users wait: repeated database trips, queries that fetch more than they use, missing caches, huge payloads, noisy logs, jobs that run when nobody needs them. Check the providers and bills where you can, ask me asap if you're unable to find this information."
+          },
+          {
+            "type": "p",
+            "html": "Before any work starts, have a separate agent try to prove each idea wrong. Only build the ones that survive."
+          },
+          {
+            "type": "p",
+            "html": "Make one small PR per win. Each gets its own subagent, before and after numbers, and someone watching it until CI is green and review comments are handled."
+          },
+          {
+            "type": "p",
+            "html": "Merge the easy wins with no downside yourself. Anything that touches billing, auth, migrations or deleting data waits for me."
+          },
+          {
+            "type": "p",
+            "html": "When you run out of ideas, ask a fresh subagent \"how else can we trim database trips?\" and go again. Stop when two rounds in a row find nothing worth shipping."
+          }
+        ]
+      },
+      {
+        "id": "prompt-theo-08",
+        "number": "08",
+        "title": "清理无效的 PR 和 Issue",
+        "date": "2026-12-25",
+        "source": {
+          "label": "原帖",
+          "url": "https://x.com/theo/status/2136193765660610755"
+        },
+        "signal": {
+          "text": "X · 126,493 浏览 · 197 赞 · 291 书签",
+          "title": "X 核验快照（2026-12-28）"
+        },
+        "note": null,
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "这个仓库现在有太多 PR 和未关闭的 Issue。帮我在不丢失任何重要内容的前提下，尽可能多地关闭它们。如今有智能体帮忙，写代码很便宜，请按这个思路处理。"
+          },
+          {
+            "type": "p",
+            "html": "逐一审查这个仓库里当前所有未关闭的 Issue 和 PR，每一个都要看。使用工作流，同时运行约 30 个智能体，别把机器弄垮。注意内存和 CPU 占用。"
+          },
+          {
+            "type": "p",
+            "html": "确保每位审查者完整阅读整个 PR 或 Issue，并对照当前代码、近期提交和过去已关闭的事项进行检查。如果它已经修复、属于重复事项、已经过时、超出范围或小到无关紧要，就关闭它。整体上倾向于关闭，反正随时可以重新打开。"
+          },
+          {
+            "type": "p",
+            "html": "过去 7 天内被维护者碰过的任何事项，都先别动。"
+          },
+          {
+            "type": "p",
+            "html": "在你关闭任何事项之前，先给我看：总数、20 个例子（包括你最没把握的那些），以及 3 条示例评论。"
+          },
+          {
+            "type": "p",
+            "html": "等我批准后，在真正关闭每一项之前，再检查一次它有没有新动态。留一条简短理由，说明这是自动化处理；如果我们判断错了，会重新打开。尽量高效地使用 GitHub 的速率限制（如果想了解怎样更高效，可以看看 <span class=\"nowrap\">T3 Code</span> 的仓库）。最后，列出我应该优先查看的未关闭事项。"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "This repo has too many PRs and open issues right now. Help me close as many as possible without losing anything important. Code is cheap nowadays thanks to agents, operate accordingly."
+          },
+          {
+            "type": "p",
+            "html": "Review every issue and PR currently open in this repo. Every single one. Use workflows, with about 30 agents at a time so you don't take down this machine. Be conscious of ram and cpu usage."
+          },
+          {
+            "type": "p",
+            "html": "Make sure each reviewer reads the whole pr/issue, checks it against the current code, recent commits and past closed items. Close it if it's fixed, a duplicate, stale, out of scope or too small to matter. Lean toward closing. We can always reopen."
+          },
+          {
+            "type": "p",
+            "html": "Anything that was touched by a maintainer in the last 7 days should be left alone."
+          },
+          {
+            "type": "p",
+            "html": "Before you close anything, show me the totals, 20 examples including the ones you're least sure about, and 3 sample comments."
+          },
+          {
+            "type": "p",
+            "html": "Once I approve, recheck each one for new activity right before closing it. Leave a short reason, and say it was an automated pass and we'll reopen it if we got it wrong. Try to be efficient with GitHub rate limits (look at T3 Code's repo if you want help being more efficient with them). Finish with the open items I should look at first."
+          }
+        ]
+      },
+      {
+        "id": "prompt-theo-09",
+        "number": "09",
+        "title": "删除没有价值的单元测试",
+        "date": "2026-12-25",
+        "source": {
+          "label": "原帖",
+          "url": "https://x.com/theo/status/2136193767246094538"
+        },
+        "signal": {
+          "text": "X · 129,381 浏览 · 334 赞 · 549 书签",
+          "title": "X 核验快照（2026-12-28）"
+        },
+        "note": null,
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "这个仓库里的测试又慢又不稳定，还满是垃圾。我想来一次大清理。我敢打赌，其中一半删掉都不会有人发现。"
+          },
+          {
+            "type": "p",
+            "html": "先测基线：整套测试的总耗时、CI 从开始到结束的实际耗时，以及 CI 无缘无故失败的频率。把完整测试套件跑 10 次，抓出那些偶发失败的测试。"
+          },
+          {
+            "type": "p",
+            "html": "之后，请翻查过去 30 天里我们在真实 PR 中遇到的所有 CI 失败，以及我自己在本地使用智能体时的相关记录。找出那些真正抓到过错误、或阻止过回归的测试，把它们标记为“<span class=\"nowrap\">good tests</span>”。"
+          },
+          {
+            "type": "p",
+            "html": "然后使用一个工作流，派一群小型、便宜的智能体，把剩余的测试标成保留、精简或删除。删掉那些不可能失败的测试、重复验证类型系统已能证明之事的测试、只测框架而非我们代码的测试，以及检查已删除功能是否仍不存在的测试（是的，这种测试真的存在）。"
+          },
+          {
+            "type": "p",
+            "html": "在拿出一个带有前后数字的 PR 之前，别回来。如果 CI 从开始到结束的实际耗时没有降下来，找出是什么拖住了它，并把那个问题也一起修好。"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "The tests in this repo are slow, flaky and full of junk. I want a purge. I bet half of them could go and nobody would notice."
+          },
+          {
+            "type": "p",
+            "html": "Get a baseline first: total test time, CI wall time and how often CI fails for no good reason. Run the full suite 10 times to catch the flakes."
+          },
+          {
+            "type": "p",
+            "html": "After that, I want you to hunt through all the CI failures we've had in real PRs and my own agent use locally over the last 30 days. Find tests that actually caught mistakes or prevented regressions. Flag those as \"good tests\""
+          },
+          {
+            "type": "p",
+            "html": "Then use a workflow with a swarm of small, cheap agents to mark remaining tests as keep, trim or delete. Delete tests that can't fail, repeat what the types already prove, test the framework instead of our code or check that a removed feature is still gone (yes those really exist)."
+          },
+          {
+            "type": "p",
+            "html": "Don't come back until you have one PR with before and after numbers. If CI wall time didn't drop, find out what's holding it up and fix that too."
+          }
+        ]
+      },
+      {
+        "id": "prompt-theo-10",
+        "number": "10",
+        "title": "让 CI 运行得更快、更便宜",
+        "date": "2026-12-25",
+        "source": {
+          "label": "原帖",
+          "url": "https://x.com/theo/status/2136193768747589704"
+        },
+        "signal": {
+          "text": "X · 394,098 浏览 · 1,272 赞 · 3,077 书签",
+          "title": "X 核验快照（2026-12-28）"
+        },
+        "note": null,
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "我受够我们的 CI 这么慢了。我知道我们至少能把速度提高到原来的 2 倍，目标 4 倍。"
+          },
+          {
+            "type": "p",
+            "html": "找出可以拆分并行的地方。去 GitHub 上的 <span class=\"nowrap\">T3 Code</span> 仓库找灵感：他们能让大约六个平台的发布构建在 10 分钟内完成。"
+          },
+          {
+            "type": "p",
+            "html": "如果我们还在用原版 <span class=\"nowrap\">GitHub Actions</span>，或者同样慢的东西，评估一下 Blacksmith、Depot 这类更快的平台，看能不能进一步提速。"
+          },
+          {
+            "type": "p",
+            "html": "为你找到的每一项收益创建一个 PR。在每个 PR 描述顶部标注「<span class=\"nowrap\">CI Win</span>」，并在靠近顶部的位置清楚写明："
+          },
+          {
+            "type": "ol",
+            "items": [
+              {
+                "html": "立竿见影的改善，例如“2 分 31 秒 → 1 分 54 秒（耗时减少约 24.5%）”。"
+              },
+              {
+                "html": "未来 30 天预计节省的时间和成本，例如“30 天累计 852 小时 → 205 小时，约省 85 美元”。"
+              },
+              {
+                "html": "合并该 PR 的风险等级：高、中、低。"
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "html": "在你的回复中，对你打开的所有 PR 按收益大小和风险综合排序，高收益、低风险的排在最前面。如果你找到足够多的收益点，先来征求我的许可；我会让你开始自动合并其中低风险的 PR。"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "I am tired of our CI being so slow. I know we can make it at least 2x faster. Aim for 4x."
+          },
+          {
+            "type": "p",
+            "html": "Find places to break things up and parallelize. Use the T3 Code repo on Github for inspiration, they've managed to get releases across half a dozen platforms built in under 10 minutes."
+          },
+          {
+            "type": "p",
+            "html": "If we're still on stock Github Actions or something similarly slow, evaluate faster platforms like Blacksmith and Depot to help speed things up even further."
+          },
+          {
+            "type": "p",
+            "html": "Open PRs for the wins you find. Label each one \"CI Win\" at the top of the description, and clearly state the following near the top:"
+          },
+          {
+            "type": "ol",
+            "items": [
+              {
+                "html": "The immediate improvement, i.e. \"2m31s -&gt; 1m54s (x% reduction)"
+              },
+              {
+                "html": "Estimated time and cost savings over 30 days in the codebase (30 days: 852 hours -&gt; 205 hours (~$85 in savings)"
+              },
+              {
+                "html": "Risk associated with merging (high, medium or low)"
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "html": "Rank all the PRs you open in your response to me, sorted by size of win and risk (high win low risk at top). If you find enough wins, ask me for permission and I'll let you start to auto merge the low risk ones"
+          }
+        ]
+      },
+      {
+        "id": "prompt-theo-11",
+        "number": "11",
+        "title": "CI 在 main 上失败时，让 webhook 自动 ping 指定 thread",
+        "date": "2026-12-25",
+        "source": {
+          "label": "原帖",
+          "url": "https://x.com/theo/status/2136175494228033739"
+        },
+        "signal": {
+          "text": "X · 371,146 浏览 · 2,128 赞 · 2,626 书签",
+          "title": "X 核验快照（2026-12-28）"
+        },
+        "note": "提示词转录自 Theo 第 1 张截图，引子未收。依赖 GitHub 仓库 webhook（需管理员权限）和 T3 Code 的 webhook thread；repo 名、ID 为作者环境专用。agent 只报告失败 job、疑似原因与是否 flake，不会自动改代码或开 PR，需另行指示。",
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "我们能不能设置某种 webhook，让它在 main 上的 CI 失败时，始终 ping t3 code 里某个指定的 thread？"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "Can we set up some type of webhook that always pings a given thread in t3 code when ci fails on main?"
+          }
+        ]
+      },
+      {
+        "id": "prompt-theo-12",
+        "number": "12",
+        "title": "一句话提需求，复杂时先让 Astra 评审再开 PR",
+        "date": "2026-12-27",
+        "source": {
+          "label": "原帖",
+          "url": "https://x.com/theo/status/2136937739291353353"
+        },
+        "signal": {
+          "text": "X · 26,756 浏览 · 872 赞 · 455 书签",
+          "title": "X 核验快照（2026-12-28）"
+        },
+        "note": "取自 Theo 回复 @coreyganim 时写的引号内口语模板，已去掉 @、外层引号与结尾背书。依赖同时调用 Opus 与 Astra 两个模型（作者用 T3 Code 挂多个模型）；对“复杂”没有判定标准，实际效果尚未复测。",
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "嘿 opus，帮我把这个功能做了。如果技术实现变复杂，开 PR 前先让 Astra 审一下。"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "Hey opus, make this feature for me. If the tech gets complex ask Astra to review before making a PR"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "steipete",
+    "displayName": "steipete",
+    "fullName": "Peter Steinberger",
+    "handle": "@steipete",
+    "role": "OpenClaw 创造者 · OpenAI 工程师",
+    "creed": "“别只写下一句 prompt，去设计持续给 agent 派活的 loop。”",
+    "school": "开源工具 · 并发 QA 与代理编排",
+    "originalLang": "en",
+    "originNote": null,
+    "bio": [
+      "steipete 是 OpenClaw 的创造者、OpenAI 工程师，长期把开源工具、个人自动化和编码代理揉在一起。他的这套 QA 指令让 12 个子智能体分头验证真实流程，同时要求把问题追到根因、修复，并保住插件 SDK 的边界。",
+      "他的提示风格很“施工队长”：明确分工、并发验证、真实入口、根因修复、回归与约束一个都不能少。这也是 2026 年 agent 工程的一条主线：模型能力上来后，瓶颈转向怎样组织并行劳动、怎样不让 agent 用“全绿”掩盖遗留问题。"
+    ],
+    "principles": [
+      "并行子代理必须分产线、分结果，否则只会制造更多噪声。",
+      "测试要跑真实入口，修 bug 要追到根因。",
+      "代理再能干也不该拆掉产品对外的插件与 SDK 契约。"
+    ],
+    "quote": null,
+    "moves": [
+      {
+        "id": "prompt-steipete-01",
+        "number": "01",
+        "title": "12 个子智能体并行做端到端 QA",
+        "date": "2026-07-26",
+        "source": {
+          "label": "原帖",
+          "url": "https://x.com/steipete/status/2081169376317932017"
+        },
+        "signal": {
+          "text": "X · 85,613 浏览 · 419 赞 · 639 书签",
+          "title": "X 核验快照（2026-12-28）"
+        },
+        "note": null,
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "用真实可用的 API key 对 OpenClaw 做一次完整的端到端 QA 测试。用 12 个子智能体分工覆盖各项功能，启动使用不同端口的开发网关，并让其中一些做压力测试。负责编排，使用 worktree，并自主创建 PR。把目标定为找出 200 个 bug。每次都要修复根因，不要打补丁。可以重构，除非会改动 plugin SDK 边界。在我的桌面文件夹里写一份 Markdown 测试报告，并持续更新。"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "Do a full end-to-end QA test of OpenClaw with live API keys. Use 12 subagents to split up functionality, spin up dev gateways with different ports, and use some to stress test. Orchestrate, use worktrees and create PRs autonomously. Set a goal to find 200 bugs. Fix the root cause each time, no band-aids. Refactors are okay, unless they touch the plugin SDK boundary. Write a test report in my desktop folder as markdown and keep updating that."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dhh",
+    "displayName": "DHH",
+    "fullName": "DHH",
+    "handle": "@dhh",
+    "role": "David Heinemeier Hansson · Ruby on Rails、Omarchy 创建者 · 37signals CTO",
+    "creed": "“最少的字，最大的杠杆：让两个模型互相审查，再轮流交锋。”",
+    "school": "Ruby on Rails · 极简实用主义",
+    "originalLang": "en",
+    "originNote": null,
+    "bio": [
+      "DHH（@dhh）是 Ruby on Rails、Omarchy 创建者，37signals CTO。他的技术品味一向鲜明：少即是多，能靠约定与工具解决，就别再加一层装饰。连跨模型代码审查，他也只给两句口令。",
+      "在 Codex 里说“Review this with claude”，在 Claude 里说“Review this with codex”，剩下的交给模型自己调用 CLI、轮流挑刺、解决分歧。这种“让另一个模型当对手”的用法之所以传播，正因为它极低门槛，又确实把单模型的自我确认偏误换成了对抗式审查。前提是本地两个 CLI 都就绪并允许互调。"
+    ],
+    "principles": [
+      "能一句话说清的事，不写成长篇提示。",
+      "让另一个模型做 adversarial review，而不是问原模型“你确定吗”。",
+      "工具是杠杆，但先确认权限与环境真的就绪。"
+    ],
+    "quote": {
+      "text": "“No magic.”",
+      "cite": "—— DHH，2026-10-08 原推"
+    },
+    "moves": [
+      {
+        "id": "prompt-dhh-01",
+        "number": "01",
+        "title": "跨模型互审：让另一个 CLI 来挑刺",
+        "date": "2026-10-08",
+        "source": {
+          "label": "原帖",
+          "url": "https://x.com/dhh/status/2107882896195199116"
+        },
+        "signal": {
+          "text": "X · 232,134 浏览 · 3,546 赞 · 1,181 书签",
+          "title": "X 核验快照（2026-12-28）"
+        },
+        "note": "原推用法：在 Codex 里说第一句，在 Claude 里说第二句。前提是本机已安装两个 CLI，并允许模型调用另一个 CLI。作者原话：No magic。",
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "用 claude 审查这个"
+          },
+          {
+            "type": "p",
+            "html": "用 codex 审查这个"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "Review this with claude"
+          },
+          {
+            "type": "p",
+            "html": "Review this with codex"
+          }
+        ]
+      },
+      {
+        "id": "prompt-dhh-02",
+        "number": "02",
+        "title": "「童言式」三问：让 agent 自己把优化榨干",
+        "date": "2026-12-20",
+        "source": {
+          "label": "原帖",
+          "url": "https://x.com/dhh/status/2134628594928562435"
+        },
+        "signal": {
+          "text": "X · 27,022 浏览 · 437 赞 · 134 书签",
+          "title": "X 核验快照（2026-12-28）"
+        },
+        "note": "归属：DHH 本人 X 帖，是对其新笔记本调优帖的回复，三句短问是给 agent（Neon）的提示；原帖未说明 Neon 的具体模型，故按追问清单收录。依赖可读安装日志、可改内核与系统配置的 agent，以及可测的电池与性能指标。风险：涉及内核与配置改动，仅适合已信任的实验机。",
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "我们的电池效率已经达到极致了吗？"
+              },
+              {
+                "html": "还有性能调优的余地吗？"
+              },
+              {
+                "html": "检查安装日志，看看还有没有更多可榨取的收益"
+              }
+            ]
+          }
+        ],
+        "en": [
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "Are we as battery efficient as can be?"
+              },
+              {
+                "html": "Any performance tuning left?"
+              },
+              {
+                "html": "Examine the install logs and see if there's more to gain"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "addyosmani",
+    "displayName": "Addy Osmani",
+    "fullName": "Addy Osmani",
+    "handle": "@addyosmani",
+    "role": "前端与工程效率作者 · 开发者教育者",
+    "creed": "“质量不能靠模型记性：把门禁写成 hook，再亲手验证它真的会拦住你。”",
+    "school": "Web 工程 · 质量门禁与开发者教育",
+    "originalLang": "en",
+    "originNote": null,
+    "bio": [
+      "Addy Osmani（@addyosmani）是长期活跃在前端与工程效率领域的作者、开发者教育者。他分享的 prompt 很懂“代理会提前下班”这个毛病：与其在 CLAUDE.md 里反复叮嘱，不如把快速测试、类型检查与 lint 写进 Stop hook，让系统在代理试图收工时把它拦回来。",
+      "这条用法最精彩的地方是最后的验收：主动弄坏一个测试，看 hook 是否真能把 Claude 送回来修。因为关键机关在退出码——Claude Code 要收到 2 才会继续，而多数测试套件失败返回 1，一个看起来正确的 hook 可能完全没有作用。这种“把提示词变成可检验系统”的思路，正是 2026 年 agent 工程质量的主流。"
+    ],
+    "principles": [
+      "重要约束尽量放进确定性门禁，而不是只靠模型记住。",
+      "自动化规则必须做一次反向测试，证明它真的会拦。",
+      "把检查控制在快速、必要且不成环的范围内。"
+    ],
+    "quote": null,
+    "moves": [
+      {
+        "id": "prompt-addyosmani-01",
+        "number": "01",
+        "title": "用 Stop hook 逼 Claude 修好失败测试",
+        "date": "2026-12-20",
+        "source": {
+          "label": "原帖",
+          "url": "https://x.com/addyosmani/status/2134453729986560380"
+        },
+        "signal": {
+          "text": "X · 104,072 浏览 · 1,334 赞 · 2,023 书签",
+          "title": "X 核验快照（2026-12-28）"
+        },
+        "note": "关键机关：Claude Code 只有收到退出码 2 才会把 Claude 送回继续修；多数测试套件在失败时会返回 1。所以最后那句“故意弄坏一个测试”是验证 hook 真生效的必要步骤。",
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "请在 .claude/settings.json 里添加一个 Stop hook：每当你尝试结束任务时，运行我们的快速测试、类型检查和 lint 检查。检查失败时，请把错误输出到 stderr，并返回退出码 2。整套检查应能在不到 1 分钟内跑完；若没有代码改动就不要运行，而且连续运行不要超过 3 次。然后，请故意弄坏一个测试，向我证明这个 hook 会把你送回来修复它。"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "Please add a Stop hook in .claude/settings.json that runs our quick tests, types and lint checks whenever you attempt to complete. Please output errors to stderr and return an exit code of 2 when they fail. The checks should run for under a minute, not be run if no code was changed and not be run more than three times in a row. Then, please intentionally break a test and show me that the hook sends you back to fix it."
+          }
+        ]
+      },
+      {
+        "id": "prompt-addyosmani-02",
+        "number": "02",
+        "title": "Shift left：修好这次错误，再修掉让它漏过的流程",
+        "date": "2026-12-27",
+        "source": {
+          "label": "原帖",
+          "url": "https://x.com/addyosmani/status/2137071457217786299"
+        },
+        "signal": {
+          "text": "X · 134,977 浏览 · 1,853 赞 · 2,112 书签",
+          "title": "X 核验快照（2026-12-28）"
+        },
+        "note": "归属：概念来自 poteto，模板为 Addy 表述，Addy 帖内引用了 poteto 原帖。依赖有测试、类型检查、lint 或 CI 的仓库，agent 能加检查并运行。风险：新增检查可能比直接修复更慢更贵；必须先看到它在无修复时真实失败，否则只是假检查。",
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "把这个修好，并把检查左移。在我发现之前，本来有什么能拦住它？把这项检查加上，并让我看到：没有你的修复，它就会失败。"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "Fix this and shift left. What could have caught this before I did? Add that, and show me that it fails without your fix."
+          }
+        ]
+      },
+      {
+        "id": "prompt-addyosmani-03",
+        "number": "03",
+        "title": "从修这个崩溃，到给我一个不再崩溃的应用",
+        "date": "2026-12-27",
+        "source": {
+          "label": "Substack",
+          "url": "https://addyo.substack.com/p/how-to-hand-claude-code-bigger-work"
+        },
+        "signal": {
+          "text": "Substack · 无公开计数",
+          "title": "来源平台无公开点赞/浏览计数"
+        },
+        "note": "归属：Addy 本人 Substack 文章 tip 2，Substack 无公开点赞计数。依赖 crash-reports/ 中真实的崩溃报告与可复现、可运行的应用。风险：报告可能含用户数据或 PII；“每周自动”还需把缺失的访问权限接成数据源。",
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "查看 crash-reports/ 里的崩溃报告，找出其中大多数崩溃背后的原因。逐一复现、修复，并向我展示它不再发生。然后告诉我你原本缺少哪些访问权限，好让你每周都能在没有我的情况下完成这件事。"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "Look at the crash reports in crash-reports/ and find the causes behind most of them. Reproduce each one, fix it, and show me it no longer happens. Then tell me what access you were missing, so that you could do this every week without me."
+          }
+        ]
+      },
+      {
+        "id": "prompt-addyosmani-04",
+        "number": "04",
+        "title": "只给结果与数字，让 Claude 自己找实现路径",
+        "date": "2026-12-27",
+        "source": {
+          "label": "Substack",
+          "url": "https://addyo.substack.com/p/how-to-hand-claude-code-bigger-work"
+        },
+        "signal": {
+          "text": "Substack · 无公开计数",
+          "title": "来源平台无公开点赞/浏览计数"
+        },
+        "note": "归属：Addy 本人 Substack 文章 tip 3，Substack 无公开点赞计数；文中示例从约 3.2 秒优化到约 40 毫秒。依赖可运行计时的项目、基线测试与代表性数据。风险：目标数字须可测且不离谱，benchmark 有噪声，大仓库放开实现路径可能引入架构风险。",
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "src/export.js 里的 CSV 导出太慢了。把 20,000 条读数的导出做到 100 ms 以内，输出与现在保持一致，并且所有测试仍然通过。怎么做到由你决定。把优化前后的耗时给我看。"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "The CSV export in src/export.js is too slow. Get an export of 20,000 readings under 100 ms, with the same output as today and every test still passing. How you get there is up to you. Show me the times before and after."
+          }
+        ]
+      },
+      {
+        "id": "prompt-addyosmani-05",
+        "number": "05",
+        "title": "两个子智能体互相证伪：只留经得住运行检验的结论",
+        "date": "2026-12-27",
+        "source": {
+          "label": "Substack",
+          "url": "https://addyo.substack.com/p/how-to-hand-claude-code-bigger-work"
+        },
+        "signal": {
+          "text": "Substack · 无公开计数",
+          "title": "来源平台无公开点赞/浏览计数"
+        },
+        "note": "归属：Addy 本人 Substack 文章 tip 5，Substack 无公开点赞计数。依赖能派生隔离子智能体的环境与可运行的目标文件。风险：两个子智能体成本更高，同模型可能共享盲点，第二个被要求证伪可能过度怀疑；只展示幸存结论会隐藏被否证的发现。",
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "让一个子智能体列出 server.js 中所有有问题的地方。然后让另一个全新的子智能体通过运行代码，逐条尝试证明这些发现是错的。只把经得住检验的那些给我看，并说明你实际运行了什么。"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "Have one subagent list everything wrong with server.js. Then have a second, fresh subagent try to prove each finding wrong by running the code. Show me only the ones that survive, with what you ran."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "brunovolpato",
+    "displayName": "Bruno Volpato",
+    "fullName": "Bruno Volpato",
+    "handle": "@brunovolpato",
+    "role": "软件工程师（SpaceXSI）· 独立构建者",
+    "creed": "“先量 Wi-Fi 链路，再测逐跳延迟、DNS 与缓冲膨胀；别让并行测速污染空闲时延。”",
+    "school": "网络诊断 · 顺序测量与可复现对比",
+    "originalLang": "en",
+    "originNote": null,
+    "bio": [
+      "Bruno Volpato 是 SpaceXSI 的软件工程师，也在独立构建产品。他把“家里网速慢”这种模糊抱怨，拆成一场有顺序、可重复的实验。",
+      "这条 2026 年 11 月的提示词要求依次检查 Wi-Fi 链路与信道拥堵、空闲时的网关与逐跳延迟、DNS 解析、以及负载下的吞吐和缓冲膨胀；特别强调不要在测吞吐时并行 ping，以免污染空闲延迟。最后要基线、按影响排序的瓶颈、安全的小改动与改动前后的同一基准对比。"
+    ],
+    "principles": [
+      "按顺序量，不要把吞吐测试和空闲延迟混在一起。",
+      "分清射频、LAN/ISP、DNS 与缓冲膨胀，再谈换路由或改信道。",
+      "先要基线，改动后用同一套基准做前后对比。"
+    ],
+    "quote": null,
+    "moves": [
+      {
+        "id": "prompt-brunovolpato-01",
+        "number": "01",
+        "title": "Wi-Fi 与家庭网络瓶颈诊断（顺序测量）",
+        "date": "2026-11-23",
+        "source": {
+          "label": "原帖",
+          "url": "https://x.com/brunovolpato/status/2124706066516885709"
+        },
+        "signal": {
+          "text": "X · 866,490 浏览 · 7,234 赞 · 13,516 书签",
+          "title": "X 核验快照（2026-12-28）"
+        },
+        "note": "完整 prompt 来自楼中楼，由 good-prompts 转录（B+，未独立 OCR 复核）。需要本机网络与 shell 权限；改信道或频宽可能断连，路由器后台需本人配合。命令 macOS 优先，其他系统需换等价命令，勿执行陌生脚本。",
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "诊断我的 Wi-Fi 和家庭网络，找出导致网速慢或不稳定的真正瓶颈，并指导我修复。"
+          },
+          {
+            "type": "p",
+            "html": "按顺序执行以下检查（不要把 ping 与吞吐量测试并行运行，以免空闲延迟被负载污染）："
+          },
+          {
+            "type": "p",
+            "html": "1. Wi-Fi 链路与射频（RF）拥塞："
+          },
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "检查当前 Wi-Fi 的 PHY 模式（802.11ac/ax/be）、频段（2.4 / 5 / 6 GHz）、信道、信道宽度（20 / 40 / 80 / 160 MHz）、信号/噪声比（SNR）、传输速率 / MCS，以及接口的数据包错误。"
+              },
+              {
+                "html": "扫描附近的 Wi-Fi 网络，统计每个信道/频段上的竞争 AP 数量，找出我的环境中最干净的信道。"
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "html": "2. 逐跳延迟与稳定性（在空闲状态下）："
+          },
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "ping 我的默认网关（30 个数据包）和 `1.1.1.1`（30 个数据包，若启用了 IPv6 也一并测试），并运行一次 5 跳的 traceroute，以区分 Wi-Fi/局域网抖动与 ISP 延迟。"
+              },
+              {
+                "html": "检查是否存在正在占用本地带宽的程序、VPN、代理，或近期发生的 Wi-Fi 断开/漫游事件。"
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "html": "3. DNS 延迟："
+          },
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "检查我当前的 DNS 服务器，并将未缓存的查询延迟与 `1.1.1.1`、`8.8.8.8` 以及我的路由器进行对比。"
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "html": "4. 负载下的吞吐量与缓冲膨胀："
+          },
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "运行 macOS 的 `networkQuality -v`（Linux/Windows 上使用等价命令），测量下行、上行、空闲延迟、负载延迟/响应性（RPM）以及 ECN/L4S 状态。"
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "html": "然后给我："
+          },
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "一份简明扼要的基线摘要，附上精确的测量数值。"
+              },
+              {
+                "html": "按影响程度排序的主要真实瓶颈（跳过那些只是安慰剂效应的系统微调）。"
+              },
+              {
+                "html": "安全的本地快速见效项（例如调整 DNS 查询顺序）与路由器/光猫层面的修复："
+              }
+            ]
+          },
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "在 5/6 GHz 频段解锁 80/160 MHz 带宽，启用 Wi-Fi 6/OFDMA/WMM，并在 band steering / Smart Connect 降低稳定性时关闭它们。"
+              },
+              {
+                "html": "根据我本地的射频扫描结果，给出最干净的 5 GHz 和 2.4 GHz（仅限 1/6/11）信道。"
+              },
+              {
+                "html": "关闭未使用的访客 SSID，并检查线缆/ISP 光猫的信号健康（功率、SNR、不可纠正错误），或针对缓冲膨胀启用 SQM。"
+              }
+            ]
+          },
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "询问我的路由器型号（或粘贴/截图它的 Wireless Settings 页面），以便给出精确到每一步点击的设置。"
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "html": "等我应用这些更改之后，重新运行完全相同的顺序基准测试，并输出一张 Before vs. After 对比表。"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "Diagnose my Wi-Fi and home network, identify the real bottlenecks behind slow speeds or instability, and guide me through fixing them."
+          },
+          {
+            "type": "p",
+            "html": "Run these checks sequentially (do NOT run ping in parallel with throughput tests, so idle latency isn't polluted by load):"
+          },
+          {
+            "type": "p",
+            "html": "1. Wi-Fi link &amp; RF congestion:"
+          },
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "Inspect my active Wi-Fi PHY mode (802.11ac/ax/be), band (2.4 / 5 / 6 GHz), channel, channel width (20 / 40 / 80 / 160 MHz), signal/noise (SNR), transmit rate / MCS, and interface packet errors."
+              },
+              {
+                "html": "Scan nearby Wi-Fi networks and count competing APs per channel/band to find the cleanest channels in my environment."
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "html": "2. Hop-by-hop latency &amp; stability (while idle):"
+          },
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "Ping my default gateway (30 packets) and `1.1.1.1` (30 packets, plus IPv6 if active), and run a 5-hop traceroute to separate Wi-Fi/LAN jitter from ISP latency."
+              },
+              {
+                "html": "Check for active local bandwidth hogs, VPNs, proxies, or recent Wi-Fi disconnect/roam events."
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "html": "3. DNS latency:"
+          },
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "Check my current DNS servers and compare uncached lookup latency against `1.1.1.1`, `8.8.8.8`, and my router."
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "html": "4. Throughput &amp; bufferbloat under load:"
+          },
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "Run macOS `networkQuality -v` (or equivalent on Linux/Windows) to measure downlink, uplink, idle latency, loaded latency / responsiveness (RPM), and ECN/L4S status."
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "html": "Then give me:"
+          },
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "A concise baseline summary with the exact measurements."
+              },
+              {
+                "html": "The top real bottlenecks ranked by impact (skip placebo OS tweaks)."
+              },
+              {
+                "html": "Safe local quick wins (e.g., faster DNS order) vs. router/modem fixes:"
+              }
+            ]
+          },
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "Unlocking 80/160 MHz width on 5/6 GHz, enabling Wi-Fi 6/OFDMA/WMM, and disabling band steering / Smart Connect if it degrades stability."
+              },
+              {
+                "html": "Exact cleanest 5 GHz and 2.4 GHz (1/6/11 only) channels based on my local RF scan."
+              },
+              {
+                "html": "Disabling unused guest SSIDs and checking cable/ISP modem signal health (power, SNR, uncorrectable errors) or SQM for bufferbloat."
+              }
+            ]
+          },
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "Ask for my router model (or a paste/screenshot of its Wireless Settings page) so you can give exact click-by-click settings."
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "html": "After I apply the changes, re-run the exact same sequential benchmark and output a Before vs. After comparison table."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "emilkowalski",
+    "displayName": "Emil Kowalski",
+    "fullName": "Emil Kowalski",
+    "handle": "@emilkowalski",
+    "role": "设计工程师 · AI for UI 教育者 · 前 Linear、Vercel",
+    "creed": "“每次修复都留前后截图：让浏览器在多宽度、触控与慢网下替你找问题。”",
+    "school": "界面工艺 · 浏览器验收与交互手感",
+    "originalLang": "en",
+    "originNote": null,
+    "bio": [
+      "Emil Kowalski 是设计工程师与界面教育者，曾在 Linear、Vercel 任职，现于 AI for UI 授课。他关注的不是“能不能用”，而是交互的分寸、动效的来去与不同设备上的手感。",
+      "他的浏览器验收提示词很短：在不同宽度、开启触控模拟、并限速到 3G 网络下测试应用，修掉所有看起来坏了或感觉不对的地方；每修一处都保存前后截图并汇报。它把“优化一下”改成了可复现的实验条件与证据。"
+    ],
+    "principles": [
+      "多宽度、触控模拟、弱网同时测，别只在桌面理想环境验收。",
+      "每修一处都留前后截图与摘要，让改进可以被检查。",
+      "把模糊的“手感不对”转成可观察、可复测的问题。"
+    ],
+    "quote": null,
+    "moves": [
+      {
+        "id": "prompt-emilkowalski-01",
+        "number": "01",
+        "title": "多宽度、触控与慢网浏览器测试",
+        "date": "2026-11-11",
+        "source": {
+          "label": "原帖",
+          "url": "https://x.com/emilkowalski/status/2120508498236596597"
+        },
+        "signal": {
+          "text": "X · 163,291 浏览 · 4,382 赞 · 6,451 书签",
+          "title": "X 核验快照（2026-12-28）"
+        },
+        "note": "需要能驱动浏览器的 agent（如 Playwright、Chrome DevTools MCP）并保存截图；3G 限速下长流程耗时，非 Web 应用不适用。每个修复都以 before/after 截图留证，修复后要逐项核对截图，适合作为可复用的 UI 验收模板。",
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "在浏览器中，以不同的宽度、触控模拟，并在限速的 3G 连接下测试这个应用。修好任何看起来坏了或用起来不对劲的地方。为每一项修复保存修改前和修改后的截图，之后给我一份总结。"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "Test this in the browser at different widths, with touch emulation, and on a throttled 3G connection. Fix anything that looks broken or feels off. Save a before and after screenshot for every fix and send me a summary afterwards."
+          }
+        ]
+      },
+      {
+        "id": "prompt-emilkowalski-02",
+        "number": "02",
+        "title": "全站 CLS 布局偏移排查与修复",
+        "date": "2026-12-02",
+        "source": {
+          "label": "原帖",
+          "url": "https://x.com/emilkowalski/status/2127799873571336547"
+        },
+        "signal": {
+          "text": "X · 127,707 浏览 · 3,637 赞 · 4,893 书签",
+          "title": "X 核验快照（2026-12-28）"
+        },
+        "note": "Emil Kowalski 同系列的布局稳定性提示，与上一式浏览器测试互补。需要浏览器自动化、录屏和能修改前端代码的环境；慢网遍历全站较耗时。CLS 修复涉及视觉判断，仍需人工复核。",
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "在慢速连接、禁用缓存的情况下，以手机和桌面两种宽度加载我的应用里的每一个页面。"
+          },
+          {
+            "type": "p",
+            "html": "记录每一次布局偏移：字体、图片或数据到达时发生跳动的内容，在即将点击前突然移位的按钮，数字更新时改变宽度的文本。"
+          },
+          {
+            "type": "p",
+            "html": "然后点遍主要流程，检查交互之后是否也发生偏移，而不只看加载阶段。修复每个问题的根因，而不是症状：预留空间、设定尺寸、使用等宽数字（tabular numbers），并让骨架屏和被它占位的实际内容保持同样大小。"
+          },
+          {
+            "type": "p",
+            "html": "为每处修复录制修复前后的视频，让我看到跳动确实消失，并给我一份你改了什么、为什么改的清单。"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "Load every page in my app with a slow connection and cache disabled, at mobile and desktop widths."
+          },
+          {
+            "type": "p",
+            "html": "Record every layout shift: content that jumps when fonts, images, or data arrive, buttons that move right before you click them, text that changes width when a number updates."
+          },
+          {
+            "type": "p",
+            "html": "Then click through the main flows and check for shifts after interaction too, not just on load. Fix the cause of each one, not the symptom. Reserve space, set dimensions, use tabular numbers, and keep skeletons the same size as the content they stand in for."
+          },
+          {
+            "type": "p",
+            "html": "Record a before and after video of every fix so I can see the jump is gone, and send me a list of what you changed and why."
+          }
+        ]
+      }
+    ]
+  }
+]

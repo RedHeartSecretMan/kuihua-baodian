@@ -1,0 +1,1020 @@
+[
+  {
+    "id": "boris",
+    "displayName": "Boris",
+    "fullName": "Boris Cherny",
+    "handle": "@bcherny",
+    "role": "Claude Code 创建者 · Anthropic",
+    "creed": "“像对同事一样说话：给目标、给投入、给验证。”",
+    "school": "Claude Code · 产品化编码代理",
+    "originalLang": "en",
+    "originNote": null,
+    "bio": [
+      "Boris（@bcherny）是 Claude Code 的创建者，任职于 Anthropic。作为把编码代理从演示推向日常开发的人，他强调提示不是越细越好，而是要说清三件事：要做什么、该投入多少、如何验证。",
+      "本页保留的是他展示的一段口语需求：没有长到夸张的结构化角色指令，却同时交代了成品气质、技术手段、打磨程度和允许投入的探索量。适合拿来对照“把需求说完整”和“把提示写得机械冗长”的区别。"
+    ],
+    "principles": [
+      "需求里同时交代目标、投入程度与验收方式。",
+      "先让 agent 大胆做出能体验的成品，再用迭代打磨。",
+      "结构不等于长度：一口气说清楚也能是好提示。"
+    ],
+    "quote": null,
+    "moves": [
+      {
+        "id": "prompt-boris-01",
+        "number": "01",
+        "title": "用一段口语需求做播客互动页",
+        "date": "2026-10-07",
+        "source": {
+          "label": "原帖",
+          "url": "https://x.com/bcherny/status/2107532985897771152"
+        },
+        "signal": {
+          "text": "X · 1,149,969 浏览 · 1,756 赞 · 1,830 书签",
+          "title": "X 核验快照（2026-12-28）"
+        },
+        "note": null,
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "最新一期 Acquired 的 Home Depot 节目真的太精彩了。我想让你做一个 artifact，把整期节目讲述出来。把它做得漂亮、可交互，重点传达整期节目里那些商业智慧的精华。一定要做得非常好，多用些 token、不断迭代，直到你自己都为它骄傲。也许可以贯穿全篇加入水彩插画和历史照片，朝着《纽约客》或《纽约时报》数据可视化的调性去做，而且要做得更好。我觉得你可以用 OpenCV 来做水彩图像。"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "The latest acquired Home Depot episode is really amazing. I want you to make an artifact that narrates the entire episode. Make it beautiful and interactive and focus on communicating the nugggets of business wisdom throughout the episode. Make it really good, use lots of tokens and iterate till you’re proud of it. Maybe add watercolor illustrations and historical photos throughout, aim for New Yorker or nytimes data viz vibes but better. I think you can use OpenCV for water color images"
+          }
+        ]
+      },
+      {
+        "id": "prompt-boris-02",
+        "number": "02",
+        "title": "Claude Tag 的四条日常指令：打勾、复现 bug、挖数据、讲代码",
+        "date": "2026-09-26",
+        "source": {
+          "label": "原帖",
+          "url": "https://x.com/bcherny/status/2103538666597691552"
+        },
+        "signal": {
+          "text": "X · 351,292 浏览 · 1,497 赞 · 1,403 书签",
+          "title": "X 核验快照（2026-12-28）"
+        },
+        "note": "Boris 本人用 Claude Tag 的示例原句，2026-09-26 发布，比窗口早 1 天。依赖 Slack 内的 Claude Tag、个人连接器与工作流；②需仓库写权限；①②为常驻指令，会持续自动开 PR、打标签；千万 token 为预算示例，@ 需按对象替换。",
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "@Claude 这个频道里的 thread 解决后，用 ✅ 回应它"
+              },
+              {
+                "html": "@Claude 从现在开始，这个频道里的每个 bug 都尝试端到端地复现，把整个 app 跑起来。一旦复现出 bug，就提交一个 PR 修复它，并 @ 对应的团队做代码审查"
+              },
+              {
+                "html": "@Claude 针对这份奇怪的数据，头脑风暴约 100 个可能的解释假设，用 workflow 来验证或证伪它们。花大约 1000 万 token 深入挖掘。把结果画成图表。"
+              },
+              {
+                "html": "@Claude 给我做一个互动游戏，解释这部分代码是怎么工作的，然后做一份幻灯片，向团队里的其他人讲解它"
+              }
+            ]
+          }
+        ],
+        "en": [
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "@Claude react to threads in this channel with ✅ when resolved"
+              },
+              {
+                "html": "@Claude from now on, attempt to repro every bug in this channel end to end, running the full app. once you reproduce the bug, put up a pr to fix it and tag the right team for code review"
+              },
+              {
+                "html": "@Claude brainstorm ~100 hypotheses for what could explain this weird data, use a workflow to in/validate. spend 10m tokens or so digging very deep. draw a chart with the result."
+              },
+              {
+                "html": "@Claude make me an interactive game explaining how this part of the code works, then make a slide deck explaining it for others on the team"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "prompt-boris-03",
+        "number": "03",
+        "title": "好 prompt：从根因修掉所有 flaky 测试",
+        "date": "2026-12-24",
+        "source": {
+          "label": "原帖",
+          "url": "https://x.com/bcherny/status/2135821793848156191"
+        },
+        "signal": {
+          "text": "X · 667,643 浏览 · 2,725 赞 · 1,329 书签",
+          "title": "X 核验快照（2026-12-28）"
+        },
+        "note": "Boris 12 连帖第 6 条，只取好提示词；同帖坏提示词把审查目录、运行遍数、results.txt、分派子代理、先确认后修全写死。依赖 Claude Code、CI 的不稳定测试数据，每周需定时；“要穷尽”会增加 token 与耗时，旧模型未必适用。",
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "修掉我们所有 flaky 测试的根因。用 CI 的数据找出 flaky 测试。要穷尽。每周做一次。"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "fix the root causes for all our flakies. use the data from ci to find flakes. be exhaustive. do it weekly."
+          }
+        ]
+      },
+      {
+        "id": "prompt-boris-04",
+        "number": "04",
+        "title": "把过去的每个 bug 和回归变成 CI 护栏",
+        "date": "2026-12-27",
+        "source": {
+          "label": "原帖",
+          "url": "https://x.com/bcherny/status/2136982002243101156"
+        },
+        "signal": {
+          "text": "X · 261,834 浏览 · 1,594 赞 · 2,253 书签",
+          "title": "X 核验快照（2026-12-28）"
+        },
+        "note": "Boris 本人原创，引用自己更早的“1b”prompt，只去编号。依赖能改 CI 的编码 agent、足够长的 git 历史、CI 配置与类型/lint 工具链。90% 是目标而非保证，作者自述在 Claude Code 仓库过夜后约 30–40%；改 CI 权限高，建议先审 diff。",
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "回顾过去每一个 bug 和回归，实现本可以阻止它们发生的 CI 检查。尽可能优先采用简单的检查，比如使用类型和 lint 规则。确保你的修复足够稳健，不会随着代码库演进很快再次退化。不断爬山，直到找到本可以阻止 90% 历史故障的护栏。"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "Look at every past bug and regression, and implement the ci checks that would have prevented them. Prefer simple checks like using types and lint rules where possible. Make sure your fixes are robust and won’t quickly regress as the codebase evolves. Hill climb until you find the guardrails that would have prevented 90% of past breakages."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "catwu",
+    "displayName": "Cat Wu",
+    "fullName": "Cat Wu",
+    "handle": "@_catwu",
+    "role": "Claude Code 创始产品负责人（时任 Anthropic）· 现 OpenAI 核心产品",
+    "creed": "“把硬约束、历史偏好和确认边界写进同一个 prompt。”",
+    "school": "AI 产品 · 从日常摩擦到 Agent 工作流",
+    "originalLang": "en",
+    "originNote": null,
+    "bio": [
+      "Cat Wu 曾任 Claude Code 产品负责人，现于 OpenAI 负责核心产品。她贴在 X 上的提示词大多来自真实产品与工作现场：给专用 agent 配权限提醒 hook、让 Cowork 按偏好管理日历、直接联系重度用户做访谈。",
+      "这些例子共同说明：好的 prompt 有时只是把一个稳定流程交给 agent，并把权限、偏好、边界与用户来源写清楚。产品经理看待提示词的方式，不是“写一段角色设定”，而是设计一个能安全运行、持续得到反馈的工作回路。"
+    ],
+    "principles": [
+      "把重复性摩擦（权限、日程、回访）变成可复用流程。",
+      "允许 agent 行动前，先定义授权、偏好和升级条件。",
+      "用户研究要回到真实重度用户，而不是只问模型“你觉得呢”。"
+    ],
+    "quote": null,
+    "moves": [
+      {
+        "id": "prompt-catwu-01",
+        "number": "01",
+        "title": "让专用 agent 配置权限提醒 hook",
+        "date": "2026-02-12",
+        "source": {
+          "label": "原帖",
+          "url": "https://x.com/_catwu/status/2021650827233169662"
+        },
+        "signal": {
+          "text": "X · 30,032 浏览 · 492 赞 · 383 书签",
+          "title": "X 核验快照（2026-12-28）"
+        },
+        "note": null,
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "用 claude code guide agent 帮我配置一个 hook：只要 Claude Code 在等待权限提示，就给我发一条 macOS 通知。"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "use the claude code guide agent to help me setup a hook that gives me a macos notification whenever claude code is waiting on a permission prompt"
+          }
+        ]
+      },
+      {
+        "id": "prompt-catwu-02",
+        "number": "02",
+        "title": "让 Cowork 按偏好管理日历",
+        "date": "2026-07-20",
+        "source": {
+          "label": "原帖",
+          "url": "https://x.com/_catwu/status/2079011428380602526"
+        },
+        "signal": {
+          "text": "X · 63,563 浏览 · 537 赞 · 495 书签",
+          "title": "X 核验快照（2026-12-28）"
+        },
+        "note": null,
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "管理我这周的日历。要求：1. 会议时间少于 20 小时 2. 去掉重复和冲突的会议。去看看过去几周我拒绝了哪些类型的会议。晚餐不计入这 20 小时。构建一个你会不断完善的 skill。更新邀请前先问我。"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "Manage my calendar for the week. Requirements: 1. &lt;20 hours of meetings 2. Dedupe conflicting meetings. Look at past weeks to see what kinds of meetings I decline. Dinners don't count against the 20 hours. Build a skill that you refine. Ask me before updating invites."
+          }
+        ]
+      },
+      {
+        "id": "prompt-catwu-03",
+        "number": "03",
+        "title": "从重度用户里直接约反馈",
+        "date": "2026-10-08",
+        "source": {
+          "label": "原帖",
+          "url": "https://x.com/_catwu/status/2107967210467803152"
+        },
+        "signal": {
+          "text": "X · 172,645 浏览 · 744 赞 · 451 书签",
+          "title": "X 核验快照（2026-12-28）"
+        },
+        "note": null,
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "上周谁使用 &lt;feature&gt; 最多？给我做一个按使用量排序的前 10 名 artifact，然后联系他们，约他们聊 15 分钟。"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "who used &lt;feature&gt; the most last week? make me a artifact of the top 10 by usage, then reach out and schedule 15 min to chat."
+          }
+        ]
+      },
+      {
+        "id": "prompt-catwu-04",
+        "number": "04",
+        "title": "做功能调研时，我通常会问模型这四件事",
+        "date": "2026-10-08",
+        "source": {
+          "label": "原帖",
+          "url": "https://x.com/_catwu/status/2108010848127967652"
+        },
+        "signal": {
+          "text": "X · 810 浏览 · 7 赞 · 9 书签",
+          "title": "X 核验快照（2026-12-28）"
+        },
+        "note": "Cat Wu 回复 @ashkaidev 时给出的本人提问结构，热度低但属亲口原文。适合有产品上下文的对话模型，最好配合真实用户反馈或使用数据。这只是四个问题，不是带数据入口的完整 prompt，模型归纳的痛点仍需回真实用户核验。",
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "我通常会问这类问题："
+          },
+          {
+            "type": "ol",
+            "listClass": "prompt-list",
+            "items": [
+              {
+                "html": "这个功能的主要用例 / 工作流"
+              },
+              {
+                "html": "你会怎么把它推荐给同事"
+              },
+              {
+                "html": "给我看看这个功能有哪些让人沮丧的地方"
+              },
+              {
+                "html": "你接下来会用什么来支持它"
+              }
+            ]
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "i typically ask things like:"
+          },
+          {
+            "type": "ol",
+            "listClass": "prompt-list",
+            "items": [
+              {
+                "html": "top use cases / workflows for the feature"
+              },
+              {
+                "html": "how they would pitch it to a teammate"
+              },
+              {
+                "html": "show me what’s frustrating about the feature"
+              },
+              {
+                "html": "what would you use to support next"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "thariq",
+    "displayName": "Thariq",
+    "fullName": "Thariq",
+    "handle": "@trq212",
+    "role": "前 Claude Code 团队（Anthropic）· 现 OpenAI",
+    "creed": "“先让 AI 采访你，把模糊需求问成 SPEC；实现时记下偏离。”",
+    "school": "Claude Code · 规格驱动与实现记忆",
+    "originalLang": "en",
+    "originNote": null,
+    "bio": [
+      "Thariq（@trq212）曾在 Claude Code 团队，现于 OpenAI。他分享的内容围绕一个很具体的痛点：人和 agent 都急着动手，结果做的是一个双方各自想象的产品。于是先让 Claude 采访用户、逐项敲定 SPEC；写代码时再顺手留下 implementation notes。",
+      "前者把“需求访谈”前置成 agent 的工作，后者把实现时的取舍写进仓库，供下一轮会话和后来的维护者接手。两式合起来，是一套减少长任务失忆的“任务接续术”：先对齐再执行，并在执行中留下可读的轨道。"
+    ],
+    "principles": [
+      "规格没齐之前先采访，不要假装已经理解。",
+      "把实现中的取舍写下来，让上下文可跨轮次延续。",
+      "好的 agent 流程会让隐含决策显式化。"
+    ],
+    "quote": null,
+    "moves": [
+      {
+        "id": "prompt-thariq-01",
+        "number": "01",
+        "title": "先让 Claude 采访你，直到 SPEC 完整",
+        "date": "2025-12-29",
+        "source": {
+          "label": "原帖",
+          "url": "https://x.com/trq212/status/2005315279455142243"
+        },
+        "signal": {
+          "text": "X · 133,596 浏览 · 1,270 赞 · 2,323 书签",
+          "title": "X 核验快照（2026-12-28）"
+        },
+        "note": null,
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "读一下这份 @SPEC.md，用 AskUserQuestionTool 对我做一次详细的访谈，任何方面都可以问：技术实现、UI 与 UX、顾虑、取舍等等。但务必确保不要问显而易见的问题。"
+          },
+          {
+            "type": "p",
+            "html": "要问得非常深入，并持续访谈我，直到规格完整，然后把 SPEC 写进文件。"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "read this @SPEC.md and interview me in detail using the AskUserQuestionTool about literally anything: technical implementation, UI &amp; UX, concerns, tradeoffs, etc. but make sure the questions are not obvious"
+          },
+          {
+            "type": "p",
+            "html": "be very in-depth and continue interviewing me continually until it's complete, then write the spec to the file"
+          }
+        ]
+      },
+      {
+        "id": "prompt-thariq-02",
+        "number": "02",
+        "title": "实现时顺手写下 implementation notes",
+        "date": "2026-05-19",
+        "source": {
+          "label": "原帖",
+          "url": "https://x.com/trq212/status/2056415973125796184"
+        },
+        "signal": {
+          "text": "X · 840,870 浏览 · 9,619 赞 · 12,009 书签",
+          "title": "X 核验快照（2026-12-28）"
+        },
+        "note": null,
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "实现 &lt;SPEC&gt;。在做的过程中，持续维护一个 implementation-notes.html 文件（或 Markdown 文件），记录规格里没有、你必须自己拿主意的决定，不得不改动的地方，你做过的取舍，以及任何其他我应该知道的事。"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "implement &lt;SPEC&gt; and while you do, keep a running implementation-notes.html file (or markdown) with decisions you had to make weren't in the spec, things you had to change, tradeoffs you had to make or anything else I should know"
+          }
+        ]
+      },
+      {
+        "id": "prompt-thariq-03",
+        "number": "03",
+        "title": "实现时顺手记下品味与设计决定，以及没选的备选方案",
+        "date": "2026-12-27",
+        "source": {
+          "label": "原帖",
+          "url": "https://x.com/trq212/status/2136923689232855137"
+        },
+        "signal": {
+          "text": "X · 977,095 浏览 · 18,223 赞 · 25,058 书签",
+          "title": "X 核验快照（2026-12-28）"
+        },
+        "note": "Thariq 原帖，已去掉“a prompt I've been liking to avoid slop:”引子。无工具依赖，任何能写代码的 agent 可用，无需写文件；与同页 implementation-notes 条相近，但聚焦品味/设计决定与备选方案；会让回答变长，可能漏记隐含决定。",
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "在实现这个的过程中，持续记录你遇到的、我的 prompt 里没有写明的品味与设计决策。最后把它们输出给我，并附上你为每一个决策考虑过的其他选项。"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "while implementing this, keep a running list of the taste and design decisions you run into that weren't in my prompt. Output them for me at the end, along with the other options you considered for each one."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "coreyganim",
+    "displayName": "Corey Ganim",
+    "fullName": "Corey Ganim",
+    "handle": "@coreyganim",
+    "role": "AI 运营教育者 · Build With AI 主理人 · Return My Time 联合创始人",
+    "creed": "“别让每个 bot 都重新选模型：写作交给 Claude，编码交给 Codex，规则写进所有系统与共享记忆。”",
+    "school": "多模型编排 · 个人与团队 Agent 运营",
+    "originalLang": "en",
+    "originNote": null,
+    "bio": [
+      "Corey Ganim 是 AI 运营教育者，主持 Build With AI、联合创办 Return My Time，面向非技术创业者讲解怎样把 AI 真正接进业务。他擅长把“多订阅、多模型、多个 bot”的混乱，整理成可执行的规则。",
+      "2026 年 10 月，他给出一段五步提示：安装 Claude Code CLI 与 OpenAI Codex CLI，登录两种订阅，测试模型，然后把模型路由规则写进所有 bot 的系统提示与共享记忆——写作交给 Claude，编码、脚本和终端交给 Codex；两者都失败时自己做并说明。这条 prompt 把“模型选择”从个人习惯变成了组织规则。"
+    ],
+    "principles": [
+      "给每个 bot 相同的模型路由规则，并同步到共享记忆。",
+      "更新系统提示前保留其余内容，完成后逐一验证并汇报。",
+      "登录凭证与权限要限量，失败时要有明确回退。"
+    ],
+    "quote": null,
+    "moves": [
+      {
+        "id": "prompt-coreyganim-01",
+        "number": "01",
+        "title": "全 bot 模型路由：写作交给 Claude，代码交给 Codex",
+        "date": "2026-10-15",
+        "source": {
+          "label": "原帖",
+          "url": "https://x.com/coreyganim/status/2110467523418194103"
+        },
+        "signal": {
+          "text": "X · 406,429 浏览 · 1,730 赞 · 3,702 书签",
+          "title": "X 核验快照（2026-12-28）"
+        },
+        "note": "需要能操作电脑的 Grok Bot，以及 Claude Code CLI、OpenAI Codex CLI，并授予全部 bot 系统提示词与共享记忆权限；模型名会过期。不要把登录链接与验证码交给不可信 bot，改动前备份，路由规则只是经验。",
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "连接我的 Claude 和 ChatGPT 订阅，让我所有的 bot 都能使用它们。"
+          },
+          {
+            "type": "p",
+            "html": "1. 在你的电脑上安装 Claude Code CLI 和 OpenAI Codex CLI（如有需要，升级 Node）。分别启动这两个订阅的登录（Claude：`claude setup-token`；Codex：`codex login --device-auth`），把登录链接和验证码发给我。我来登录，并把你需要的任何内容粘贴回去。把 Claude token 私下保存好，并让它自动加载。"
+          },
+          {
+            "type": "p",
+            "html": "2. 把默认模型设为：Claude Code 使用 Claude Opus 5.5，Codex 使用 6.1 Sol。用一条简短提示分别测试这两个模型，并告诉我分别是哪些模型作出了回答。"
+          },
+          {
+            "type": "p",
+            "html": "3. 把以下模型路由规则（MODEL ROUTING RULES）加入我每一个 bot 的系统提示词，包括你自己的。其他内容保持原样不变："
+          },
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "写作（草稿、邮件、帖子、回复、文案、简报）：通过 CLI 让 Claude 写出最终文本，然后对照该 bot 的语气规则审阅。"
+              },
+              {
+                "html": "编程、脚本、数据处理和终端操作：使用 Codex。"
+              },
+              {
+                "html": "浏览器和桌面任务：继续使用你惯用的电脑工具。"
+              },
+              {
+                "html": "如果任一 CLI 失败，就由你自己完成任务，并明确说明。"
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "html": "4. 把同一条规则保存到我的共享记忆中，这样我以后创建的每一个 bot 也会遵循它。"
+          },
+          {
+            "type": "p",
+            "html": "5. 完成后，告诉我你更新了哪些 bot，并确认两项测试都已通过。"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "Connect my Claude and ChatGPT subscriptions so all of my bots can use them."
+          },
+          {
+            "type": "p",
+            "html": "1. On your computer, install the Claude Code CLI and the OpenAI Codex CLI (upgrade Node if needed). Start each subscription login (Claude: `claude setup-token`; Codex: `codex login --device-auth`) and send me the sign-in links and codes. I'll sign in and paste back anything you need. Store the Claude token privately and load it automatically."
+          },
+          {
+            "type": "p",
+            "html": "2. Set the defaults to these models: Claude Opus 5.5 for Claude Code and 6.1 Sol for Codex. Test each one with a quick prompt and tell me which models answered."
+          },
+          {
+            "type": "p",
+            "html": "3. Add these MODEL ROUTING RULES to every one of my bots' system prompts, including yours. Keep everything else in each prompt exactly as it is:"
+          },
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "Writing (drafts, emails, posts, replies, copy, briefs): write the final text with Claude through the CLI, then review it against the bot's voice rules."
+              },
+              {
+                "html": "Coding, scripts, data processing, and terminal work: use Codex."
+              },
+              {
+                "html": "Browser and desktop tasks: keep using your normal computer tools."
+              },
+              {
+                "html": "If either CLI fails, do the task yourself and say so."
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "html": "4. Save the same rule to my shared memory so any bot I create later follows it too."
+          },
+          {
+            "type": "p",
+            "html": "5. When you're done, tell me which bots you updated and confirm both tests passed."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "davidattisaas",
+    "displayName": "David Attias",
+    "fullName": "David Attias",
+    "handle": "@david_attisaas",
+    "role": "DevRel @adapty · 独立 App 增长作者",
+    "creed": "“先找一个无需声音、两秒就懂的视觉钩子，再谈功能与增长。”",
+    "school": "产品增长 · 视觉钩子与短视频传播",
+    "originalLang": "en",
+    "originNote": null,
+    "bio": [
+      "David Attias（@david_attisaas）是 Adapty 的开发者关系从业者，每天分享 App 与增长打法，长期服务法语区 App 开发者社区。他的“Aha moment”方法在 2026 年 10 月连续发展为视觉钩子、达人筛选与付费墙三条提示词。",
+      "主卡提示词长达三千余字符：先让 Claude 扮演懂 TikTok/Reels/Shorts 爆款机制的消费级移动产品设计师，再输入自己 App 的能力、用户、平台、付费点与限制，要求找出“一个视觉功能”，使 10 秒无声竖屏视频足以让人惊呼“我也要试”。七条声画筛选、十条创意、五维评分、前三名分镜与一周 MVP，都在同一套方法里。"
+    ],
+    "principles": [
+      "视觉钩子必须通过无声两秒测试，还要让人想拿自己的照片或数据试一次。",
+      "功能必须接回核心价值与付费墙，不能只是孤立噱头。",
+      "先拍片验证需求，再写代码；同时评估隐私、平台规则与服务器成本。"
+    ],
+    "quote": null,
+    "moves": [
+      {
+        "id": "prompt-davidattisaas-01",
+        "number": "01",
+        "title": "找到你 App 的「啊哈时刻」功能",
+        "date": "2026-10-17",
+        "source": {
+          "label": "原帖",
+          "url": "https://x.com/david_attisaas/status/2111479347425296476"
+        },
+        "signal": {
+          "text": "X · 63,953 浏览 · 441 赞 · 1,577 书签",
+          "title": "X 核验快照（2026-12-28）"
+        },
+        "note": "作者 @david_attisaas，DevRel @adapty，长期分享 App 增长与营销方法。适用于消费级移动 App 的增长与产品设计：围绕「无声测试」的 7 条硬筛选，先找能在 10 秒竖屏无声视频里展示视觉转变的功能，再给出 10 个想法、5 维打分、前 3 名的逐镜头分镜、实现方式与付费墙设计。使用时替换 [fill in] / [填写] 等占位符并补充产品信息；原帖用 Claude，任意强语言模型可运行，无需外部 API。输出是产品/营销建议，模型可能给出同质化、不可行或难以兑现的「爆款」点子；「10 秒视频」与「几十条评论」只是成功信号假设，不保证传播效果，结果需人工评估取舍。以 TikTok / Reels / Shorts 传播为目标时，须核对 App Store、Google Play、TikTok 与 Meta 的广告及平台规则，并评估隐私、用户数据与服务器成本风险。英文原文全小写排版，译文保留其列表、占位符与分步结构。",
+        "warning": null,
+        "foldable": true,
+        "zh": [
+          {
+            "type": "p",
+            "html": "你是一位资深产品设计师，专攻消费级移动 App，擅长打造凭借一个视觉功能就在 TikTok、Reels 和 Shorts 上爆火的 App。你对以下产品背后的机制了如指掌：FaceApp（看到自己变老的模样）、Lensa（你的 AI 头像）、Remini（一张模糊照片被修复）、Cal AI（拍下餐食照片 → 得出卡路里）、PictureThis（拍下植物照片 → 识别出它的名字）、IKEA Place（把一件家具以 AR 摆进你的房间）以及 Spotify Wrapped（把你的数据变成可视化图像）。"
+          },
+          {
+            "type": "p",
+            "html": "我的 App："
+          },
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "名称：[填写]"
+              },
+              {
+                "html": "它是做什么的（1 句话）：[填写]"
+              },
+              {
+                "html": "目标用户：[填写]"
+              },
+              {
+                "html": "平台：[ios / android / web]"
+              },
+              {
+                "html": "现有功能：[填写]"
+              },
+              {
+                "html": "用户付费购买的是什么：[填写]"
+              },
+              {
+                "html": "限制条件（团队、预算、时间线、技术栈）：[填写]"
+              },
+              {
+                "html": "（如果我有 App 的截图，会附上）"
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "html": "目标："
+          },
+          {
+            "type": "p",
+            "html": "找到那一个可以加进我的 App 的视觉功能，让一段 10 秒的竖屏视频，在没有旁白、没有文字的情况下，让人们发出这样的反应：「这太疯狂了，我必须试试」。成功信号：出现几十条「这个 App 叫什么名字？」的评论。"
+          },
+          {
+            "type": "p",
+            "html": "无声测试。每个想法都必须通过这 7 道筛选："
+          },
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "无声、无字幕，2 秒内能看懂"
+              },
+              {
+                "html": "屏幕上有可见的转变：无聊的输入变成惊艳的输出，而且发生在同一个镜头里"
+              },
+              {
+                "html": "即时投射：观众会想「我想看看它拿我的照片 / 我的狗 / 我的房间 / 我的数据会做出什么」"
+              },
+              {
+                "html": "门槛极低：一张照片、一次扫描或一个手势，10 秒内出结果"
+              },
+              {
+                "html": "结果可分享：用户自己想把它发出去（病毒式循环）"
+              },
+              {
+                "html": "与 App 的核心价值挂钩，并把人引向付费墙。不是孤立的花招"
+              },
+              {
+                "html": "今天就能做出来（生成式 AI、设备端视觉、AR/LiDAR、触觉反馈……），小团队在几周内可完成"
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "html": "可以探索的机制（寻找灵感，不要照抄）："
+          },
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "变身：变老、风格化、修复、重新布置，「你变成……的样子」"
+              },
+              {
+                "html": "魔法扫描：把摄像头对准一件普通物品，App 就能揭示隐藏的信息"
+              },
+              {
+                "html": "揭示：用户的数据变成令人意外的可视化画面"
+              },
+              {
+                "html": "赋予生命：一张静态的画或照片动起来、会说话、能活动"
+              },
+              {
+                "html": "AR 投射：结果出现在真实的房间里或真实的身体上"
+              },
+              {
+                "html": "未来模拟：「如果……，6 个月后你 / 你的房间 / 你的账户会怎样」"
+              },
+              {
+                "html": "令人满足的物理手势：摇一摇、倾斜、吹气、翻转手机"
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "html": "避免："
+          },
+          {
+            "type": "p",
+            "html": "聊天机器人、仪表盘、文字统计、新手引导、任何需要口头解释的内容，以及任何要等 3 秒之后才出现的「惊艳」效果。"
+          },
+          {
+            "type": "p",
+            "html": "方法："
+          },
+          {
+            "type": "p",
+            "html": "第 1 步：生成 10 个未经打磨、各不相同的想法，每个一行（机制 + 用户提供什么 + 用户得到什么）。"
+          },
+          {
+            "type": "p",
+            "html": "第 2 步：按 5 个标准为每个想法打分（满分 10 分）：即时惊艳感、无声可读性、让人想在自己身上试一试的冲动、与变现的关联、可行性。要毫不留情：无声可读性低于 7 分的一律淘汰。把结果用表格展示。"
+          },
+          {
+            "type": "p",
+            "html": "第 3 步：针对排名前 3 的想法，详细说明："
+          },
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "功能名称 + 一句话推介"
+              },
+              {
+                "html": "视频的第一个镜头（0 到 1 秒）：我们究竟看到什么"
+              },
+              {
+                "html": "一支 8 到 15 秒、无旁白的视频的逐镜头分镜（录屏 + 可选：实景拍摄）"
+              },
+              {
+                "html": "我们预期会在视频下方大量出现的那条评论"
+              },
+              {
+                "html": "让人想试一试的心理触发点"
+              },
+              {
+                "html": "实现方式：用哪个模型或 API、设备端还是云端、每次使用的预估成本、响应时间"
+              },
+              {
+                "html": "把付费墙放在哪里才不会毁掉惊艳感（例如模糊预览、免费试用 1 次）"
+              },
+              {
+                "html": "1 周内能做出的 MVP，然后是完整版本"
+              },
+              {
+                "html": "风险：隐私、App Store / Google Play 规则、TikTok 和 Meta 广告规则、如果爆火后的服务器成本"
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "html": "第 4 步：用 3 句话推荐一个应当优先打造的功能。然后给出 5 个「第一个镜头」创意，在写任何代码之前先用视频验证需求（用 Figma 或 After Effects 做动画原型）。"
+          },
+          {
+            "type": "p",
+            "html": "如果关于我的 App 的重要信息有所缺失，请在开始前最多问我 3 个问题。"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "you are a senior product designer who specializes in consumer mobile apps that blow up on tiktok, reels and shorts thanks to one visual feature. you know the mechanics behind faceapp (see yourself aged), lensa (your ai avatars), remini (a blurry photo restored), cal ai (photo of your meal → calories), picturethis (photo of a plant → its name), ikea place (a piece of furniture placed in your room in ar) and spotify wrapped (your data turned into a visual) inside out."
+          },
+          {
+            "type": "p",
+            "html": "my app:"
+          },
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "name: [fill in]"
+              },
+              {
+                "html": "what it does (1 sentence): [fill in]"
+              },
+              {
+                "html": "target audience: [fill in]"
+              },
+              {
+                "html": "platform: [ios / android / web]"
+              },
+              {
+                "html": "current features: [fill in]"
+              },
+              {
+                "html": "what the user pays for: [fill in]"
+              },
+              {
+                "html": "constraints (team, budget, timeline, stack): [fill in]"
+              },
+              {
+                "html": "(i'll attach screenshots of the app if i have them)"
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "html": "goal:"
+          },
+          {
+            "type": "p",
+            "html": "find the one visual feature to add to my app so that a 10-second vertical video, with no voiceover and no text, makes people react: \"that's insane, i need to try this\". the success signal: dozens of \"what's the name of the app?\" comments."
+          },
+          {
+            "type": "p",
+            "html": "the sound-off test. every idea has to pass these 7 filters:"
+          },
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "understandable in under 2 seconds, sound off, no captions"
+              },
+              {
+                "html": "a visible transformation on screen: a boring input becomes a spectacular output, in the same shot"
+              },
+              {
+                "html": "instant projection: the viewer thinks \"i want to see what it does with my photo / my dog / my room / my data\""
+              },
+              {
+                "html": "minimal effort: one photo, one scan or one gesture. result in under 10 seconds"
+              },
+              {
+                "html": "the result is shareable: the user wants to post it themselves (viral loop)"
+              },
+              {
+                "html": "tied to the app's core value and leading to the paywall. not an isolated gimmick"
+              },
+              {
+                "html": "buildable today (generative ai, on-device vision, ar/lidar, haptics…) by a small team in a few weeks"
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "html": "mechanics to explore (get inspired, don't copy):"
+          },
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "transformation: age, stylize, restore, redecorate, \"you as…\""
+              },
+              {
+                "html": "magic scan: point the camera at an ordinary object and the app reveals hidden info"
+              },
+              {
+                "html": "reveal: the user's data becomes a surprising visual"
+              },
+              {
+                "html": "bring to life: a static drawing or photo that animates, talks, moves"
+              },
+              {
+                "html": "ar projection: the result appears in the real room or on the real body"
+              },
+              {
+                "html": "future simulation: \"you / your room / your account in 6 months if…\""
+              },
+              {
+                "html": "satisfying physical gesture: shake, tilt, blow, flip the phone"
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "html": "avoid:"
+          },
+          {
+            "type": "p",
+            "html": "chatbots, dashboards, text stats, onboarding, anything that needs a spoken explanation, any \"wow\" that lands after 3 seconds."
+          },
+          {
+            "type": "p",
+            "html": "method:"
+          },
+          {
+            "type": "p",
+            "html": "step 1: generate 10 raw, varied ideas, one line each (mechanic + what the user gives + what they get)."
+          },
+          {
+            "type": "p",
+            "html": "step 2: score each idea out of 10 on 5 criteria: instant wow, sound-off clarity, urge to try it on yourself, link to monetization, feasibility. be ruthless: cut anything under 7 on sound-off clarity. show the result as a table."
+          },
+          {
+            "type": "p",
+            "html": "step 3: for the top 3, detail:"
+          },
+          {
+            "type": "ul",
+            "items": [
+              {
+                "html": "feature name + one-sentence pitch"
+              },
+              {
+                "html": "the video's first shot (0 to 1 s): exactly what we see"
+              },
+              {
+                "html": "a shot-by-shot storyboard for an 8 to 15 s video, no voice (screen recording + optionally a camera filming real life)"
+              },
+              {
+                "html": "the comment we expect to see en masse under the video"
+              },
+              {
+                "html": "the psychological trigger that makes people want to try it"
+              },
+              {
+                "html": "implementation: model or api, on-device or cloud, estimated cost per use, response time"
+              },
+              {
+                "html": "where to put the paywall without killing the wow (e.g. blurred preview, 1 free try)"
+              },
+              {
+                "html": "an mvp buildable in 1 week, then the full version"
+              },
+              {
+                "html": "risks: privacy, app store / google play rules, tiktok and meta ad rules, server costs if it blows up"
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "html": "step 4: recommend one single feature to build first, in 3 sentences. then give 5 first-shot ideas to test demand on video before writing any code (animated prototype in figma or after effects)."
+          },
+          {
+            "type": "p",
+            "html": "if important info about my app is missing, ask me at most 3 questions before you start."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rileybrown",
+    "displayName": "Riley Brown",
+    "fullName": "Riley Brown",
+    "handle": "@rileybrown",
+    "role": "AI 创作者、创始人兼投资人 · v2.video",
+    "creed": "“把项目当成推动我人生的系统：先分析全部连接，再设一个 Organizer 线程持续排优先。”",
+    "school": "个人 Agent OS · 项目、连接器与长期记忆",
+    "originalLang": "en",
+    "originNote": null,
+    "bio": [
+      "Riley Brown（@rileybrown）是 YouTuber、创始人兼投资人，正在做 Agent Native 相关项目；他长期用视频记录 AI 产品的真实工作流。",
+      "2026 年 10 月，他展示 Claude Code Projects 的个人 Agent OS：把名为 Tony 的项目定义为“推动我的人生向前”，让它扫描邮件、Slack 等全部连接，提出可立刻搭建的线程与自动化，并设一个 Organizer 线程持续排优先级、维护可编辑的待办和重要文档。热度之外更要看到边界：连接器权限极大，必须先最小授权，且不要让它自动发送或付款。"
+    ],
+    "principles": [
+      "先声明长期目标，再设计连接器、线程与自动化。",
+      "让 Organizer 线程负责优先级、计划与可编辑的待办文档。",
+      "最小授权、关键决策留给人；个人 Agent 不应自动发送或付款。"
+    ],
+    "quote": null,
+    "moves": [
+      {
+        "id": "prompt-rileybrown-01",
+        "number": "01",
+        "title": "在 Claude 里打造私人 Agent「Tony」",
+        "date": "2026-10-10",
+        "source": {
+          "label": "原帖",
+          "url": "https://x.com/rileybrown/status/2108899765320638935"
+        },
+        "signal": {
+          "text": "X · 109,826 浏览 · 1,474 赞 · 2,826 书签",
+          "title": "X 核验快照（2026-12-28）"
+        },
+        "note": "需要 Claude app 的 Claude Code Project 与邮件、Slack 等连接器；“分析所有连接”意味着极广的数据访问，应先做最小授权并保留人工审批。别让它自动发送或付款，长期待办文档也可能固化错误的优先级。",
+        "warning": null,
+        "foldable": false,
+        "zh": [
+          {
+            "type": "p",
+            "html": "这个项目负责推动我的人生向前，你要按事情的重要程度帮我把事情办成。分析我的所有连接，包括 email、slack 和任何平台，并建议我们现在就可以建立的线程和自动化流程。你的其中一个线程应命名为 Organizer，负责排定优先级和制定计划，并维护一份持续更新、可编辑的文档，记录我们的待办清单和重要文档。"
+          }
+        ],
+        "en": [
+          {
+            "type": "p",
+            "html": "this project is responsible for moving my life forward, you are to help me get things done in order of how important they are. Analyze all my connections including email, slack, and any platform and suggest threads and automations that we can set up now. One of your threads should be called the Organizer, which does the prioritizing and planning, which keeps an up to date editable document of our todo lists and important documents."
+          }
+        ]
+      }
+    ]
+  }
+]
