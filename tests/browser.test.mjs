@@ -889,6 +889,9 @@ test('real-browser regression', { timeout: 240000 }, async (t) => {
       assert.equal(await evaluate(`document.querySelector('.back-link').textContent`), '返回');
 
       await evaluate(`document.querySelector('[data-font-choice="ipa"]').click(); true`);
+      assert.equal(await evaluate(`document.documentElement.dataset.fontSource`), 'ipa');
+      assert.equal(await evaluate(`localStorage.getItem('kuihua:font-source')`), 'ipa');
+      await sleep(80);
       await evaluate(`document.querySelector('.back-link').click(); true`);
       await waitForPath('/index.html');
       await evaluate('document.fonts.ready');
