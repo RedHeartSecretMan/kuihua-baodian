@@ -53,8 +53,9 @@
   font-weight: 400;
   font-display: swap;
   size-adjust: 95%;
-  ascent-override: 93%;
-  descent-override: 25%;
+  ascent-override: 98%;
+  descent-override: 16%;
+  unicode-range: U+0020, U+2190-21FF, U+2460-24FF, U+2600-27BF, U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FF00-FFEF;
   src: url("./fonts/lxgw-neo-zhisong-400.woff2") format("woff2");
 }
 
@@ -74,7 +75,7 @@
   --gold-pale: #d9bd83;
   --lacquer: #2b1212;
   --lacquer-deep: #150a0a;
-  --font-cjk: "STIX Two Text", "LXGW Neo ZhiSong", "Songti SC", "STSong", "Source Han Serif SC", Georgia, serif;
+  --font-cjk: "LXGW Neo ZhiSong", "STIX Two Text", "Songti SC", "STSong", "Source Han Serif SC", Georgia, serif;
   --font-english: "STIX Two Text", "LXGW Neo ZhiSong", Georgia, "Times New Roman", serif;
   --font-serif: var(--font-cjk);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -358,7 +359,8 @@ html::-webkit-scrollbar, body::-webkit-scrollbar,
   white-space: nowrap;
 }
 .book[data-lang="en"] .creed-tag {
-  padding: 0 7px;
+  margin-top: calc((var(--creed-size) * var(--creed-lh) - 22px) / 2);
+  padding: 2px 7px 0;
   font-size: 0.67rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -451,7 +453,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar,
   letter-spacing: 0.06em;
   white-space: nowrap;
 }
-.book[data-lang="en"] .prompt-no { padding: 0 8px; letter-spacing: 0.04em; }
+.book[data-lang="en"] .prompt-no { padding: 3px 8px 0; letter-spacing: 0.04em; }
 .prompt-title { margin: 0; color: #26160f; font-family: var(--font-serif); font-size: clamp(1.26rem, 1.85vw, 1.56rem); font-weight: 700; line-height: 1.44; letter-spacing: -0.026em; text-wrap: balance; }
 .book[data-lang="en"] .prompt-title { letter-spacing: -0.015em; }
 
@@ -567,7 +569,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar,
   align-items: center;
   justify-content: center;
   min-height: 22px;
-  padding: 1px 6px 0 calc(7px + 0.03em);
+  padding: 0 6px 0 calc(7px + 0.03em);
   color: #7b291a;
   background: #f6dfd1;
   border: 1px solid #e2bca7;
@@ -579,7 +581,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar,
   letter-spacing: 0.03em;
   white-space: nowrap;
 }
-.book[data-lang="en"] .prompt-recent { padding: 0 7px; letter-spacing: 0.03em; }
+.book[data-lang="en"] .prompt-recent { padding: 4px 7px 0; letter-spacing: 0.03em; }
 .prompt-signal {
   margin-left: auto;
   color: #715746;
@@ -1275,7 +1277,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar,
     margin-top: calc((var(--creed-size) * var(--creed-lh) - 20px) / 2 - 0.5px);
     padding: 0 6px 0 calc(6px + 0.1em);
   }
-  .book[data-lang="en"] .creed-tag { font-size: 0.64rem; padding: 0 6px; margin-top: calc((var(--creed-size) * var(--creed-lh) - 20px) / 2); }
+  .book[data-lang="en"] .creed-tag { font-size: 0.64rem; padding: 2px 6px 0; margin-top: calc((var(--creed-size) * var(--creed-lh) - 20px) / 2); }
   .master-dossier { margin-bottom: 21px; padding: 16px 16px 17px; gap: 11px; }
   .dossier-bio p { font-size: 0.9rem; line-height: 1.84; }
   .dossier-principles { font-size: 0.85rem; }
@@ -1292,7 +1294,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar,
   .prompt { border-radius: 8px; box-shadow: none; }
   .prompt-head { flex-wrap: wrap; gap: 7px 8px; padding: 14px 15px 12px; border-radius: 8px 8px 0 0; }
   .prompt-no { font-size: 0.68rem; min-height: 22px; padding: 1px 6px 0 calc(6px + 0.06em); }
-  .book[data-lang="en"] .prompt-no { padding: 0 6px; }
+  .book[data-lang="en"] .prompt-no { padding: 2px 6px 0; }
   .prompt-title { flex: 1 1 calc(100% - 67px); font-size: 1.19rem; line-height: 1.48; }
   .copy-wrap { order: 3; margin-left: auto; }
   .copy-btn { min-height: 44px; gap: 5px; padding: 0 11px; font-size: 0.77rem; }

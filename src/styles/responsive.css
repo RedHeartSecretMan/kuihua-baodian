@@ -66,7 +66,7 @@
     margin-top: calc((var(--creed-size) * var(--creed-lh) - 20px) / 2 - 0.5px);
     padding: 0 6px 0 calc(6px + 0.1em);
   }
-  .book[data-lang="en"] .creed-tag { font-size: 0.64rem; padding: 0 6px; margin-top: calc((var(--creed-size) * var(--creed-lh) - 20px) / 2); }
+  .book[data-lang="en"] .creed-tag { font-size: 0.64rem; padding: 2px 6px 0; margin-top: calc((var(--creed-size) * var(--creed-lh) - 20px) / 2); }
   .master-dossier { margin-bottom: 21px; padding: 16px 16px 17px; gap: 11px; }
   .dossier-bio p { font-size: 0.9rem; line-height: 1.84; }
   .dossier-principles { font-size: 0.85rem; }
@@ -83,7 +83,7 @@
   .prompt { border-radius: 8px; box-shadow: none; }
   .prompt-head { flex-wrap: wrap; gap: 7px 8px; padding: 14px 15px 12px; border-radius: 8px 8px 0 0; }
   .prompt-no { font-size: 0.68rem; min-height: 22px; padding: 1px 6px 0 calc(6px + 0.06em); }
-  .book[data-lang="en"] .prompt-no { padding: 0 6px; }
+  .book[data-lang="en"] .prompt-no { padding: 2px 6px 0; }
   .prompt-title { flex: 1 1 calc(100% - 67px); font-size: 1.19rem; line-height: 1.48; }
   .copy-wrap { order: 3; margin-left: auto; }
   .copy-btn { min-height: 44px; gap: 5px; padding: 0 11px; font-size: 0.77rem; }

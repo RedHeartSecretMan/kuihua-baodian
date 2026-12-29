@@ -224,6 +224,9 @@ test('self-hosted fonts, licences page and 100% CJK charset coverage are present
   }
   assert.deepEqual([...missing], [], `CJK chars missing from fonts/charset.txt: ${[...missing].join('')}`);
   assert.match(html, /rel="preload" as="font" type="font\/woff2" href="\.\/fonts\/lxgw-neo-zhisong-400\.woff2"/);
+  assert.match(html, /--font-cjk: "LXGW Neo ZhiSong", "STIX Two Text"/);
+  assert.match(html, /ascent-override: 98%;\s*descent-override: 16%;/);
+  assert.match(html, /unicode-range: U\+0020,/);
   assert.match(html, /href="\.\/licenses\.html"/);
   assert.match(html, /class="voice-dot after-cjk-close"/);
 });

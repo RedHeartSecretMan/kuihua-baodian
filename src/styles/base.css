@@ -218,7 +218,8 @@
   white-space: nowrap;
 }
 .book[data-lang="en"] .creed-tag {
-  padding: 0 7px;
+  margin-top: calc((var(--creed-size) * var(--creed-lh) - 22px) / 2);
+  padding: 2px 7px 0;
   font-size: 0.67rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -311,7 +312,7 @@
   letter-spacing: 0.06em;
   white-space: nowrap;
 }
-.book[data-lang="en"] .prompt-no { padding: 0 8px; letter-spacing: 0.04em; }
+.book[data-lang="en"] .prompt-no { padding: 3px 8px 0; letter-spacing: 0.04em; }
 .prompt-title { margin: 0; color: #26160f; font-family: var(--font-serif); font-size: clamp(1.26rem, 1.85vw, 1.56rem); font-weight: 700; line-height: 1.44; letter-spacing: -0.026em; text-wrap: balance; }
 .book[data-lang="en"] .prompt-title { letter-spacing: -0.015em; }
 
@@ -427,7 +428,7 @@
   align-items: center;
   justify-content: center;
   min-height: 22px;
-  padding: 1px 6px 0 calc(7px + 0.03em);
+  padding: 0 6px 0 calc(7px + 0.03em);
   color: #7b291a;
   background: #f6dfd1;
   border: 1px solid #e2bca7;
@@ -439,7 +440,7 @@
   letter-spacing: 0.03em;
   white-space: nowrap;
 }
-.book[data-lang="en"] .prompt-recent { padding: 0 7px; letter-spacing: 0.03em; }
+.book[data-lang="en"] .prompt-recent { padding: 4px 7px 0; letter-spacing: 0.03em; }
 .prompt-signal {
   margin-left: auto;
   color: #715746;
