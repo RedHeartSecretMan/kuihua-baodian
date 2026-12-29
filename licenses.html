@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#2a1212">
+  <title>葵花宝典 · 许可与字体</title>
+  <meta name="robots" content="noindex,follow">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="font" type="font/woff2" href="./fonts/stix-two-text-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="./fonts/stix-two-text-italic-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="./fonts/lxgw-neo-zhisong-400.woff2" crossorigin>
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('kuihua:font-source') === 'ipa') {
+          document.documentElement.dataset.fontSource = 'ipa';
+        }
+        var lang = localStorage.getItem('kuihua:lang');
+        if (lang === 'en') {
+          document.documentElement.lang = 'en';
+          document.title = 'Kuihua Baodian · Licences & Fonts';
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    @font-face {
+      font-family: 'STIX Two Text';
+      font-style: normal;
+      font-weight: 400 700;
+      font-display: swap;
+      size-adjust: 108%;
+      src: url('./fonts/stix-two-text-latin.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'STIX Two Text';
+      font-style: italic;
+      font-weight: 400 700;
+      font-display: swap;
+      size-adjust: 108%;
+      src: url('./fonts/stix-two-text-italic-latin.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'LXGW Neo ZhiSong';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      size-adjust: 95%;
+      ascent-override: 93%;
+      descent-override: 25%;
+      src: url('./fonts/lxgw-neo-zhisong-400.woff2') format('woff2');
+    }
+    :root {
+      --ink: #2b1b14;
+      --paper: #f5ebd4;
+      --sheet: #fffaf0;
+      --line: #d2ba8d;
+      --line-soft: #e4d2ae;
+      --muted: #765d49;
+      --cinnabar: #a13120;
+      --cinnabar-deep: #7c2318;
+      --font-cjk: 'STIX Two Text', 'LXGW Neo ZhiSong', 'Songti SC', 'STSong', 'Source Han Serif SC', Georgia, serif;
+      --font-english: 'STIX Two Text', 'LXGW Neo ZhiSong', Georgia, 'Times New Roman', serif;
+      --font-serif: var(--font-cjk);
+    }
+    html[lang="en"] { --font-serif: var(--font-english); }
+    html[data-font-source="ipa"] {
+      --font-cjk: 'STIX Two Text', 'IPAexMincho', 'IPAmjMincho', 'Songti SC', 'STSong', Georgia, serif;
+      --font-english: 'STIX Two Text', 'IPAexMincho', 'IPAmjMincho', Georgia, 'Times New Roman', serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      padding: clamp(20px, 4vw, 48px) clamp(16px, 4vw, 32px);
+      color: var(--ink);
+      background: radial-gradient(ellipse at 50% 0%, #fdf8eb 0%, #f7edda 52%, #efe1c5 100%);
+      font-family: var(--font-serif);
+      font-feature-settings: 'kern' 1, 'liga' 1;
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    main { max-width: 780px; margin: 0 auto; }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(139, 103, 63, 0.35);
+    }
+    .back-link {
+      color: var(--cinnabar-deep);
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-color: transparent;
+      text-underline-offset: 3px;
+    }
+    .back-link:hover, .back-link:focus-visible { text-decoration-color: currentColor; }
+    .lang-switch {
+      display: inline-flex;
+      height: 34px;
+      padding: 2px;
+      background: rgba(196, 154, 82, 0.08);
+      border: 1px solid var(--line);
+      border-radius: 5px;
+    }
+    .lang-opt {
+      min-width: 32px;
+      padding: 0 8px;
+      color: var(--muted);
+      background: transparent;
+      border: 0;
+      border-radius: 3px;
+      font-family: var(--font-cjk);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-opt[lang="en"] { font-family: var(--font-english); font-size: 0.74rem; font-weight: 700; }
+    .lang-opt[aria-pressed="true"] { color: #f9ebcf; background: var(--cinnabar-deep); }
+    h1 { margin: 26px 0 8px; color: #25150e; font-size: clamp(1.8rem, 4vw, 2.3rem); font-weight: 700; line-height: 1.28; }
+    .lead { margin: 0 0 24px; color: var(--muted); font-size: 0.94rem; }
+    section.card {
+      margin: 0 0 16px;
+      padding: 18px 22px;
+      background: rgba(255, 251, 240, 0.84);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+    h2 { margin: 0 0 8px; color: var(--cinnabar-deep); font-size: 1.05rem; font-weight: 700; }
+    p { margin: 0 0 10px; font-size: 0.9rem; }
+    p:last-child { margin-bottom: 0; }
+    a.ext {
+      color: var(--cinnabar);
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-color: transparent;
+      text-underline-offset: 3px;
+    }
+    a.ext:hover, a.ext:focus-visible { text-decoration-color: currentColor; }
+    .font-toggle {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .font-btn {
+      min-height: 40px;
+      padding: 0 14px;
+      color: var(--ink);
+      background: var(--sheet);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .font-btn:hover { border-color: #a8804e; }
+    .font-btn[aria-pressed="true"] {
+      color: #f9ebcf;
+      background: var(--cinnabar-deep);
+      border-color: var(--cinnabar-deep);
+    }
+    .status { margin-top: 10px; color: var(--muted); font-size: 0.8rem; }
+    .links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px; font-size: 0.86rem; }
+    @media (max-width: 640px) {
+      .font-btn, .lang-switch { min-height: 44px; height: auto; }
+      section.card { padding: 15px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="topbar">
+      <a class="back-link" href="./index.html" data-en="Back to Kuihua Baodian">返回葵花宝典</a>
+      <div class="lang-switch" role="group" aria-label="语言切换" data-en-aria="Language">
+        <button class="lang-opt" type="button" data-lang-choice="zh" aria-pressed="true">中</button>
+        <button class="lang-opt" type="button" data-lang-choice="en" lang="en" aria-pressed="false">EN</button>
+      </div>
+    </header>
+
+    <h1 data-en="Licences &amp; Fonts">许可与字体</h1>
+    <p class="lead" data-en="All fonts are served locally from the same origin with zero third-party runtime requests.">页面全部字体均由同源静态文件提供，不发起任何第三方运行时请求。</p>
+
+    <section class="card">
+      <h2 data-en="STIX Two Text · SIL Open Font License 1.1">STIX Two Text · SIL Open Font License 1.1</h2>
+      <p data-en="Self-hosted normal and italic Latin WOFF2 files (400–700) used for English text, numerals, and inline Latin characters.">自托管西文正体与斜体 WOFF2 文件（400–700），用于英文正文、数字及中西文混排中的拉丁字符。</p>
+      <div class="links">
+        <a class="ext" href="./fonts/OFL-STIXTwoText.txt" data-en="Read SIL OFL 1.1">查看 SIL OFL 1.1 原文</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 data-en="LXGW Neo ZhiSong · IPA Font License 1.0">LXGW Neo ZhiSong（霞鹜新致宋）· IPA Font License 1.0</h2>
+      <p data-en="Subsetted WOFF2 covering only the characters used by this anthology (400 weight). Under IPA Font License 1.0, you may switch below to locally installed original IPA fonts (IPAexMincho / IPAmjMincho).">按本书实际用字裁切的 WOFF2 子集（400 字重）。依 IPA Font License 1.0 要求，可在下方切换为本机安装的原始 IPA 字体（IPAexMincho / IPAmjMincho）。</p>
+      <div class="font-toggle" role="group" aria-label="中文字体来源" data-en-aria="Chinese font source">
+        <button class="font-btn" type="button" data-font-choice="bundled" aria-pressed="true" data-en="Bundled LXGW Neo ZhiSong subset">捆绑霞鹜新致宋子集</button>
+        <button class="font-btn" type="button" data-font-choice="ipa" aria-pressed="false" data-en="Local IPAexMincho / IPAmjMincho">本机原始 IPA 字体</button>
+      </div>
+      <p class="status" id="font-status" aria-live="polite"></p>
+      <div class="links">
+        <a class="ext" href="./fonts/LICENSE-LXGWNeoZhiSong.txt" data-en="Read IPA Font License 1.0">查看 IPA Font License 1.0 原文</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 data-en="Code Licence &amp; Content Attribution">代码许可与内容归属</h2>
+      <p data-en="Source code, layout, templates, build scripts, and tests are MIT licensed. Third-party prompt texts, names, handles, and quotations remain with their respective authors.">HTML 结构、样式、脚本、模板、构建与测试采用 MIT 许可；第三方 prompt 原文、姓名、账号与引语权利归原作者所有，不随 MIT 再授权。</p>
+      <div class="links">
+        <a class="ext" href="./LICENSE">MIT LICENSE</a>
+        <a class="ext" href="./NOTICE">NOTICE</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var LANG_KEY = 'kuihua:lang';
+      var FONT_KEY = 'kuihua:font-source';
+      var textNodes = [].slice.call(document.querySelectorAll('[data-en]'));
+      var ariaNodes = [].slice.call(document.querySelectorAll('[data-en-aria]'));
+      textNodes.forEach(function (el) { el.dataset.zh = el.textContent; });
+      ariaNodes.forEach(function (el) { el.dataset.zhAria = el.getAttribute('aria-label') || ''; });
+
+      var langBtns = [].slice.call(document.querySelectorAll('[data-lang-choice]'));
+      var fontBtns = [].slice.call(document.querySelectorAll('[data-font-choice]'));
+      var statusEl = document.getElementById('font-status');
+      var curLang = 'zh';
+      var curFont = 'bundled';
+
+      try {
+        if (localStorage.getItem(LANG_KEY) === 'en') curLang = 'en';
+        if (localStorage.getItem(FONT_KEY) === 'ipa') curFont = 'ipa';
+      } catch (e) {}
+
+      function renderStatus() {
+        if (curLang === 'en') {
+          statusEl.textContent = curFont === 'ipa'
+            ? 'Active: local IPAexMincho / IPAmjMincho (falls back to system serif if not installed).'
+            : 'Active: bundled LXGW Neo ZhiSong subset.';
+        } else {
+          statusEl.textContent = curFont === 'ipa'
+            ? '当前：本机 IPAexMincho / IPAmjMincho（未安装时回退至系统宋体）。'
+            : '当前：捆绑霞鹜新致宋子集。';
+        }
+      }
+
+      function applyLang(lang, persist) {
+        curLang = lang === 'en' ? 'en' : 'zh';
+        var isEn = curLang === 'en';
+        document.documentElement.lang = isEn ? 'en' : 'zh-CN';
+        document.title = isEn ? 'Kuihua Baodian · Licences & Fonts' : '葵花宝典 · 许可与字体';
+        textNodes.forEach(function (el) { el.textContent = isEn ? el.dataset.en : el.dataset.zh; });
+        ariaNodes.forEach(function (el) { el.setAttribute('aria-label', isEn ? el.dataset.enAria : el.dataset.zhAria); });
+        langBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.langChoice === curLang)); });
+        if (persist) { try { localStorage.setItem(LANG_KEY, curLang); } catch (e) {} }
+        renderStatus();
+      }
+
+      function applyFont(src, persist) {
+        curFont = src === 'ipa' ? 'ipa' : 'bundled';
+        if (curFont === 'ipa') document.documentElement.dataset.fontSource = 'ipa';
+        else delete document.documentElement.dataset.fontSource;
+        fontBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.fontChoice === curFont)); });
+        if (persist) { try { localStorage.setItem(FONT_KEY, curFont); } catch (e) {} }
+        renderStatus();
+      }
+
+      langBtns.forEach(function (b) {
+        b.addEventListener('click', function () { applyLang(b.dataset.langChoice, true); });
+      });
+      fontBtns.forEach(function (b) {
+        b.addEventListener('click', function () { applyFont(b.dataset.fontChoice, true); });
+      });
+
+      applyFont(curFont, false);
+      applyLang(curLang, false);
+    })();
+  </script>
+</body>
+</html>
