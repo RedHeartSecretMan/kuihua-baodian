@@ -322,7 +322,8 @@
 .book[data-lang="en"] .version.en { order: -1; border-left: 0; }
 .book[data-lang="en"] .version.zh { border-left: 1px solid var(--line-soft); }
 .lang-label { display: flex; align-items: center; gap: 8px; margin: 0 0 15px; color: var(--muted); font-family: var(--font-cjk); font-size: 0.79rem; font-weight: 600; line-height: 1.4; letter-spacing: 0.055em; }
-.lang-label::before { content: ""; width: 15px; height: 2px; flex: none; border-radius: 2px; background: var(--cinnabar); transform: translateY(0.5px); }
+.lang-label::before { content: ""; width: 15px; height: 2px; flex: none; border-radius: 2px; background: var(--cinnabar); transform: translateY(0); }
+.version.zh .lang-label::before { transform: translateY(-0.5px); }
 .version.en .lang-label { font-family: var(--font-english); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.065em; }
 .lang-tag {
   display: inline-flex;
@@ -342,6 +343,8 @@
   letter-spacing: 0.04em;
 }
 .book[data-lang="en"] .lang-tag { padding: 0 6px; letter-spacing: 0.03em; }
+.book[data-lang="zh"] .version.zh .lang-tag { transform: translateY(-0.5px); }
+.book[data-lang="en"] .version.zh .lang-tag { padding-top: 2px; transform: translateY(-0.5px); }
 .lang-tag.is-orig {
   color: var(--cinnabar-deep);
   background: rgba(161, 49, 32, 0.07);
@@ -421,7 +424,7 @@
   font-size: 0.8rem;
   line-height: 1.5;
 }
-.prompt-foot time { font-family: var(--font-english); font-size: 0.79rem; letter-spacing: 0.015em; }
+.prompt-foot time { position: relative; top: 1.75px; font-family: var(--font-english); font-size: 0.79rem; letter-spacing: 0.015em; }
 .prompt-recent {
   flex: none;
   display: inline-flex;

@@ -164,14 +164,16 @@ test('real-browser regression', { timeout: 240000 }, async (t) => {
         const noDy = Math.abs(cy(pHead.querySelector('.prompt-no')) - cy(pHead.querySelector('.prompt-title')));
         const copyDy = Math.abs(cy(pHead.querySelector('.copy-btn')) - cy(pHead.querySelector('.prompt-title')));
         const foot = document.querySelector('#prompt-emilkowalski-01 .prompt-foot');
+        const timeEl = foot.querySelector('time');
+        const timeOpticalTop = parseFloat(getComputedStyle(timeEl).top) || 0;
         const footItems = [
           foot.querySelector('.prompt-recent'),
-          foot.querySelector('time'),
+          timeEl,
           foot.querySelector('.foot-dot'),
           foot.querySelector('a'),
           foot.querySelector('a .icon'),
           foot.querySelector('.prompt-signal'),
-        ].map(cy);
+        ].map((el, index) => cy(el) - (index === 1 ? timeOpticalTop : 0));
         const footSpread = Math.max(...footItems) - Math.min(...footItems);
         return { creedDy, noDy, copyDy, footSpread };
       })()`);
