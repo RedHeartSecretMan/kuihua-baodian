@@ -14,9 +14,14 @@
   --gold-pale: #d9bd83;
   --lacquer: #2b1212;
   --lacquer-deep: #150a0a;
-  --font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+  --font-cjk: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
   --font-english: Georgia, "Noto Serif SC", "Times New Roman", serif;
+  --font-serif: var(--font-cjk);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html[lang="en"] {
+  --font-serif: var(--font-english);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
