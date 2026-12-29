@@ -10,16 +10,17 @@
 
 ### 自托管双语字体与排版一致性
 
-- 引入与个人主页和简历同款的自托管双语衬线字体方案：`STIX Two Text`（正体/斜体 400–700，`size-adjust: 108%`）负责拉丁字符与齐线等宽数字，按本书用字裁切的 `LXGW Neo ZhiSong`（霞鹜新致宋 400 子集，`size-adjust: 95%`、`ascent-override: 95%`、`descent-override: 19%`，以 `unicode-range` 限定中文字符并主导中文行高轴线）负责中文衬线；全站 3 份 WOFF2 合计约 332 KB，预加载且零第三方运行时请求。
-- 根除 macOS `Songti SC` 中西文基线上浮及不同平台宋体差异，并新增 `scripts/subset-fonts.mjs` 与 `fonts/charset.txt` 保障新增文案时的字符覆盖校验；以 `95% / 19%` 行高度量配平中文字形视觉中心并统一采用对称内边距，使「心法」「第壹式」「近三月」徽章、语种标签（`— 中文 译文`）及招卡页脚日期/来源行在不同浏览器中均保持视觉中心对齐。
-- 依 `IPA Font License 1.0` 新增 `licenses.html`（含 `STIX Two Text` 与 `LXGW Neo ZhiSong` 许可全文链接及切回本机原始 IPA 字体 `IPAexMincho` / `IPAmjMincho` 的开关），并在名录页脚提供 `许可` / `Licences` 入口。
+- 引入与个人主页和简历同款的自托管双语衬线字体方案：`STIX Two Text`（正体/斜体 400–700，`size-adjust: 108%`、`ascent-override: 86%`、`descent-override: 22%`、`line-gap-override: 0%`）负责拉丁字符与齐线等宽数字，按本书用字裁切的 `LXGW Neo ZhiSong`（霞鹜新致宋 400 子集，`size-adjust: 95%`、`ascent-override: 95%`、`descent-override: 19%`、`line-gap-override: 0%`，以 `unicode-range` 限定中文字符并主导中文行高轴线）负责中文衬线；全站 3 份 WOFF2 合计约 332 KB，预加载且零第三方运行时请求。
+- 从字体度量根源对齐中西文行盒中心，移除全站 14 处散落的 `padding-top: 1.5px` / `top: 0.75px` 局部补丁（包括中文原帖在英文模式下打反的徽章偏移与无条件压低的页脚日期）；同步修复 `licenses.html` 顶部语言开关与字体按钮的 `inline-flex` 居中、并将 `@font-face` 与 `src/styles/tokens.css` 纳入自动一致性契约校验。
+- 新增 `scripts/subset-fonts.mjs` 与 `fonts/charset.txt` 保障新增文案时的字符覆盖校验；依 `IPA Font License 1.0` 新增 `licenses.html`（含 `STIX Two Text` 与 `LXGW Neo ZhiSong` 许可全文链接及切回本机原始 IPA 字体 `IPAexMincho` / `IPAmjMincho` 的开关），并在名录页脚提供 `许可` / `Licences` 入口。
 
 ### 极简交互与细节打磨
 
 - **封面**：主按钮「开卷研读」（`Open Book`）居中置于金色焦点位，左侧为「宗师名录」（第一页），右侧为「检索全书」，外侧等宽确保严格同轴；砍掉多余副标，只留一行核心统计。
-- **底栏**：左侧新增「首页」（`Home`）按钮并锚定最左（目录页仅留「首页」避免与「上一页」重复，`ArrowLeft` 仍可退回封面）；右侧对调顺序，将翻页按钮置于内侧、固定宽度的 `[ 中 | EN ]` 语言切换锚定最右，全书 27 页坐标稳定不横跳；封面底栏保持安静，仅保留语言切换；中间统一为 `1 / 25 · 目录 · 检索` 纯净链接样式。
-- **目录、人物页与检索弹层**：去掉冗余小标、导语、说明文案、`origin-note`、`dossier-recent` 与多余的日期前缀；将 `/` 键帽收入目录搜索按钮内部；检索弹层精简为单行命令栏，并补齐 320px 双语窄屏无溢出适配。
-- **名家按语页脚对齐**：将 `.voice-item figcaption` 中的纯文本间隔符改为居中 CSS 圆点 `.voice-dot`，对全角右括号后的留白做对称补偿，并将「来源」与页脚链接统一为悬停显下划线，消除视觉重心下沉感。
+- **底栏**：左侧新增「首页」（`Home`）按钮并锚定最左（目录页仅留「首页」避免与「上一页」重复，`ArrowLeft` 仍可退回封面）；右侧对调顺序，将翻页按钮置于内侧、固定宽度的 `[ 中 | EN ]` 语言切换锚定最右，全书 27 页坐标稳定不横跳；封面底栏保持安静，仅保留语言切换；中间统一为 `1 / 25 · 目录 · 检索` 纯净链接样式；390px / 375px 主流手机宽度保留分隔圆点，仅在 ≤360px 窄屏隐藏。
+- **目录、人物页、许可页与检索弹层**：去掉冗余小标、导语、说明文案、`origin-note`、`dossier-recent` 与多余的日期前缀；将 `/` 键帽收入目录搜索按钮内部；修复检索弹层 `Tab` 焦点循环顺序与 DOM 顺序一致（`输入框 → 关闭 → 结果列表`）；`moves-nav` 在字体就绪后重算溢出箭头与渐隐；点击 `许可` 时排除修饰键/中键新标签打开场景；检索弹层精简为单行命令栏，并补齐 320px 双语窄屏无溢出适配。
+- **工程单一真源清理**：封面标签页标题与近三月排序标记分别从 `#cover` 的 `data-tab-title*` 属性和卡片 `.prompt-recent` 节点读取，移除脚本硬编码；统一中英 `note` 数据转义口径；清理 `copy.js` 中不可达的 `.prompt-code` 分支，`.prompt-pre` 回退字体改为 `var(--font-cjk)`，并同步更新 `docs/architecture.md`。
+- **名家按语与目录页脚对齐**：`.voice-item` 改为纵向 flex 布局、`.voice-item figcaption` 改为双端对齐页脚，将「来源」/ `Source` 固定在右下角并与同行卡片底部齐平，避免窄屏或长出处出现行首孤立圆点；同时移除 `.voice-dot` 与 `translateY(-1.5px)` 补偿，`.directory-foot` 直接复用居中 `.foot-dot`，链接统一为悬停显下划线。
 
 ## 0.1.0 — 首版：25 位宗师、81 式秘技与纸本交互书
 
