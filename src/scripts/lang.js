@@ -1,0 +1,66 @@
+// Default reading language switch: "zh" (Chinese primary) or "en" (English primary).
+const LANG_STORAGE_KEY = "kuihua:lang";
+const langBook = document.getElementById("book");
+const langSwitch = document.getElementById("lang-switch");
+const langButtons = langSwitch ? [...langSwitch.querySelectorAll(".lang-opt[data-lang-choice]")] : [];
+const langFeedback = document.getElementById("copy-feedback");
+let currentLang = "zh";
+
+function readStoredLang() {
+  try {
+    const saved = window.localStorage.getItem(LANG_STORAGE_KEY);
+    return saved === "en" || saved === "zh" ? saved : null;
+  } catch (_) {
+    return null;
+  }
+}
+
+function writeStoredLang(lang) {
+  try {
+    window.localStorage.setItem(LANG_STORAGE_KEY, lang);
+  } catch (_) {}
+}
+
+function syncCopyMenuOrder(lang) {
+  document.querySelectorAll(".copy-menu").forEach((menu) => {
+    const primary = menu.querySelector(`.copy-option[data-copy-lang="${lang}"]`);
+    const secondary = menu.querySelector(`.copy-option[data-copy-lang="${lang === "en" ? "zh" : "en"}"]`);
+    if (primary && secondary && menu.firstElementChild !== primary) {
+      menu.insertBefore(primary, secondary);
+    }
+  });
+}
+
+function getLang() {
+  return currentLang;
+}
+
+function setLang(nextLang, options = {}) {
+  if (nextLang !== "zh" && nextLang !== "en") return false;
+  const { persist = true, announce = true } = options;
+  currentLang = nextLang;
+  if (langBook) langBook.dataset.lang = nextLang;
+  langButtons.forEach((btn) => {
+    btn.setAttribute("aria-pressed", String(btn.dataset.langChoice === nextLang));
+  });
+  syncCopyMenuOrder(nextLang);
+  if (persist) writeStoredLang(nextLang);
+  if (announce && langFeedback) {
+    langFeedback.textContent = nextLang === "en"
+      ? "默认语言已切换为英文，中文为次要语言。"
+      : "默认语言已切换为中文，英文为次要语言。";
+  }
+  window.dispatchEvent(new CustomEvent("kuihua:lang", { detail: { lang: nextLang } }));
+  return true;
+}
+
+if (langSwitch) {
+  langSwitch.addEventListener("click", (event) => {
+    const btn = event.target.closest(".lang-opt[data-lang-choice]");
+    if (!btn) return;
+    const choice = btn.dataset.langChoice;
+    if (choice && choice !== currentLang) setLang(choice);
+  });
+}
+
+setLang(readStoredLang() || "zh", { persist: false, announce: false });
