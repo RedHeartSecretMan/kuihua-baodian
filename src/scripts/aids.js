@@ -72,6 +72,9 @@ window.addEventListener("kuihua:page", () => {
   }, 24);
 });
 window.addEventListener("resize", updateAllMovesNavFades, { passive: true });
+window.addEventListener("kuihua:lang", () => {
+  window.setTimeout(updateAllMovesNavFades, 0);
+});
 
 backTop.addEventListener("click", () => {
   const scroller = currentScroller();

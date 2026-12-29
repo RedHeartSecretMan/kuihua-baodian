@@ -1,0 +1,183 @@
+{
+  "theo": {
+    "role": "Founder of T3 Code · CEO of t3dotcodes",
+    "creed": "“Write the engineering loop into the prompt: have the agent open PRs, watch CI, and return before-and-after numbers.”",
+    "school": "AI Coding Agents · Engineering Loops",
+    "bio": [
+      "Theo is the founder of T3 Code and CEO of t3dotcodes. He treats coding agents as real engineers—asking them not just to fill in a few lines, but to audit session history, locate bottlenecks, purge tests and CI, open PRs, and report before-and-after numbers.",
+      "Eleven of the twelve moves on this page come from his December 25, 2026 sprint of practical prompts, paired with a cross-model review on December 27. Together they span a full maintenance loop: measure a baseline before touching code, remove dead weight before chasing speed, and rewrite 'done' into verifiable engineering actions."
+    ],
+    "principles": [
+      "No numbers, no optimization: measure a baseline first, then show before and after.",
+      "Put the agent at the real engineering site: configs, history, PRs, tests, and CI are all context.",
+      "Engineer the cleanup too: control risk with audits, ranking, and small PRs."
+    ],
+    "moves": {
+      "prompt-theo-01": {
+        "title": "Extend AI agent history retention"
+      },
+      "prompt-theo-02": {
+        "title": "Find compute resource bottlenecks"
+      },
+      "prompt-theo-03": {
+        "title": "Optimize AI agent tool-call speed"
+      },
+      "prompt-theo-04": {
+        "title": "Hunt for a hidden 10x runtime win"
+      },
+      "prompt-theo-05": {
+        "title": "Turn agent failure history into an eval suite"
+      },
+      "prompt-theo-06": {
+        "title": "Run a full-codebase AI slop audit"
+      },
+      "prompt-theo-07": {
+        "title": "Cut costs while speeding up the app"
+      },
+      "prompt-theo-08": {
+        "title": "Clear stale PRs and issues"
+      },
+      "prompt-theo-09": {
+        "title": "Purge low-value unit tests"
+      },
+      "prompt-theo-10": {
+        "title": "Make CI faster and cheaper"
+      },
+      "prompt-theo-11": {
+        "title": "Ping a thread on main CI failures via webhook",
+        "note": "Transcribed from Theo's first screenshot without the lead-in. Requires GitHub repo webhook admin access and a T3 Code webhook thread; repo names and IDs are author-specific. The agent only reports the failing job, likely cause, and flake status—it will not edit code or open PRs unless asked."
+      },
+      "prompt-theo-12": {
+        "title": "One-liner feature ask with Astra review when complex",
+        "note": "Taken from the quoted template in Theo's reply to @coreyganim, trimming the @-mention, outer quotes, and closing endorsement. Requires access to both Opus and Astra (Theo runs multiple models in T3 Code). 'Complex' has no formal criteria, and results have not been independently re-tested."
+      }
+    }
+  },
+  "steipete": {
+    "role": "Creator of OpenClaw · OpenAI Engineer",
+    "creed": "“Don't just write a single prompt—design a loop that keeps dispatching real work to agents.”",
+    "school": "Open-Source Tools · Parallel QA & Orchestration",
+    "bio": [
+      "steipete is the creator of OpenClaw and an engineer at OpenAI, blending open-source tooling, personal automation, and coding agents. His QA prompt fans out 12 subagents against live flows while requiring root-cause fixes and protecting the plugin SDK boundary.",
+      "His style reads like a site foreman: clear division of labor, parallel verification, live entry points, root-cause fixes, regressions, and hard boundaries. As model capability rises, the bottleneck shifts to orchestrating parallel work without letting agents hide leftover issues behind green checks."
+    ],
+    "principles": [
+      "Parallel subagents need distinct lanes and deliverables, or they only create noise.",
+      "Test real entry points and fix root causes, never band-aids.",
+      "Even capable agents must not break public plugin and SDK contracts."
+    ],
+    "moves": {
+      "prompt-steipete-01": {
+        "title": "End-to-end QA with 12 parallel subagents"
+      }
+    }
+  },
+  "dhh": {
+    "role": "David Heinemeier Hansson · Creator of Ruby on Rails & Omarchy · 37signals CTO",
+    "creed": "“Fewest words, highest leverage: have two models review each other in turn.”",
+    "school": "Ruby on Rails · Minimalist Pragmatism",
+    "bio": [
+      "DHH (@dhh) created Ruby on Rails and Omarchy and serves as CTO of 37signals. His taste is unmistakable: less is more, and if convention and tooling can solve a problem, skip the extra layer. Even cross-model code review takes only two short commands.",
+      "Say 'Review this with claude' inside Codex, and 'Review this with codex' inside Claude; let the models invoke each other's CLIs, poke holes, and resolve disagreements. It lowers the bar dramatically while trading single-model confirmation bias for adversarial review—provided both CLIs are installed and permitted to invoke each other."
+    ],
+    "principles": [
+      "Never write a paragraph when one sentence says it clearly.",
+      "Use a second model for adversarial review instead of asking the first if it is sure.",
+      "Tools are leverage—confirm permissions and setup before delegating."
+    ],
+    "quote": {
+      "text": "“No magic.”",
+      "cite": "— DHH, original post on 2026-10-08"
+    },
+    "moves": {
+      "prompt-dhh-01": {
+        "title": "Cross-model review: let the other CLI poke holes",
+        "note": "Original usage: say the first line in Codex and the second line in Claude. Requires both CLIs installed locally and permission for one model to invoke the other. Author's comment: No magic."
+      },
+      "prompt-dhh-02": {
+        "title": "Three plain questions to squeeze every last optimization",
+        "note": "Attribution: DHH's reply in his new laptop tuning thread, prompting an agent called Neon (specific model not stated). Requires an agent that can read install logs and modify kernel/system configs, plus measurable battery and performance metrics. Risk: touches kernel and system settings—use only on trusted test machines."
+      }
+    }
+  },
+  "addyosmani": {
+    "role": "Frontend & Engineering Productivity Author · Developer Educator",
+    "creed": "“Don't trust model memory for quality: write gates as hooks and prove they actually catch failures.”",
+    "school": "Web Engineering · Quality Gates & Education",
+    "bio": [
+      "Addy Osmani (@addyosmani) writes and teaches widely on frontend craft and engineering productivity. His prompt targets a familiar agent flaw—stopping early—by moving quick tests, typechecks, and lints into a Stop hook that forces the agent back to work.",
+      "The sharpest step is the final verification: intentionally break a test to prove the hook sends Claude back. The key mechanism is exit code 2—most test suites exit with 1, so a hook that looks right can silently do nothing. Turning prompts into testable systems captures the mainstream quality standard of 2026."
+    ],
+    "principles": [
+      "Put critical constraints inside deterministic gates, not model memory.",
+      "Test every automated rule in reverse to prove it actually blocks failures.",
+      "Keep checks fast, scoped, and loop-free."
+    ],
+    "moves": {
+      "prompt-addyosmani-01": {
+        "title": "Stop hook that forces Claude to fix failing tests",
+        "note": "Key detail: Claude Code only loops back on exit code 2, whereas most test suites exit with 1 on failure. Intentionally breaking a test is essential to prove the hook actually works."
+      },
+      "prompt-addyosmani-02": {
+        "title": "Shift left: fix the bug and the gap that let it slip through",
+        "note": "Attribution: concept from poteto; template phrased by Addy, who quotes poteto's original post. Requires a repo with tests, typechecks, lint, or CI where the agent can add and run checks. Risk: added checks can cost more than a direct fix; always verify the check fails without the fix first."
+      },
+      "prompt-addyosmani-03": {
+        "title": "From fixing one crash to an app that stops crashing",
+        "note": "Attribution: Tip 2 from Addy's Substack post (no public counter). Requires real crash reports in crash-reports/ and a reproducible runnable app. Risk: reports may contain user data or PII; weekly automation still requires wiring missing access as data sources."
+      },
+      "prompt-addyosmani-04": {
+        "title": "Specify the outcome and number; let Claude find the path",
+        "note": "Attribution: Tip 3 from Addy's Substack post (no public counter); example improved from ~3.2 s to ~40 ms. Requires a runnable benchmark, baseline tests, and representative data. Risk: target numbers must be measurable and realistic; benchmarks are noisy, and open-ended refactors in large repos can add architectural risk."
+      },
+      "prompt-addyosmani-05": {
+        "title": "Adversarial subagents: keep only findings that survive execution",
+        "note": "Attribution: Tip 5 from Addy's Substack post (no public counter). Requires isolated subagents and a runnable target file. Risk: running two subagents costs more, identical models may share blind spots, and asking the second to falsify can make it overly skeptical; showing only survivors hides disproven findings."
+      }
+    }
+  },
+  "brunovolpato": {
+    "role": "Software Engineer (SpaceXSI) · Indie Builder",
+    "creed": "“Measure the Wi-Fi link, hop-by-hop latency, DNS, and bufferbloat in sequence—never let parallel speed tests pollute idle ping.”",
+    "school": "Network Diagnostics · Sequential Measurement",
+    "bio": [
+      "Bruno Volpato is a software engineer at SpaceXSI and an indie builder. He turns the vague complaint 'my home Wi-Fi feels slow' into a disciplined, repeatable sequence of measurements.",
+      "His November 2026 prompt checks Wi-Fi link and RF congestion, idle gateway and hop latency, DNS lookups, and throughput/bufferbloat under load—explicitly forbidding parallel pings during throughput tests. It finishes with a baseline, impact-ranked bottlenecks, safe fixes, and a matching before-and-after benchmark."
+    ],
+    "principles": [
+      "Measure sequentially; never mix throughput loads with idle latency pings.",
+      "Separate RF, LAN/ISP, DNS, and bufferbloat before touching router settings.",
+      "Always capture a baseline and rerun the exact same benchmark after changes."
+    ],
+    "moves": {
+      "prompt-brunovolpato-01": {
+        "title": "Sequential Wi-Fi & home network bottleneck diagnosis",
+        "note": "Full prompt comes from a reply thread transcribed by good-prompts (rated B+, not independently OCR-checked). Requires local network and shell access; changing channels or width can briefly disconnect, and router admin panels require user help. Commands favor macOS—swap equivalents on other OSes and avoid untrusted scripts."
+      }
+    }
+  },
+  "emilkowalski": {
+    "role": "Design Engineer · Educator at AI for UI · ex-Linear, Vercel",
+    "creed": "“Save before-and-after screenshots for every fix: let the browser catch issues across widths, touch, and slow networks.”",
+    "school": "Interface Craft · Browser Verification & Motion",
+    "bio": [
+      "Emil Kowalski is a design engineer and educator, formerly at Linear and Vercel and now teaching at AI for UI. He cares not just about whether an interface works, but about timing, motion, and feel across real devices.",
+      "His browser verification prompt is crisp: test at multiple widths, with touch emulation, on a throttled 3G connection; fix anything that looks broken or feels off; save before-and-after screenshots and summarize every fix. It turns 'polish this' into reproducible conditions and evidence."
+    ],
+    "principles": [
+      "Test multiple widths, touch emulation, and slow networks—never just desktop ideal conditions.",
+      "Attach before-and-after screenshots and a summary to every fix.",
+      "Turn vague 'feels off' feedback into observable, re-testable defects."
+    ],
+    "moves": {
+      "prompt-emilkowalski-01": {
+        "title": "Browser QA across widths, touch, and throttled 3G",
+        "note": "Requires a browser-capable agent (e.g., Playwright or Chrome DevTools MCP) that can save screenshots. Long flows are slow under 3G throttling, and non-web apps are out of scope. Every fix carries before/after evidence—ideal as a reusable UI sign-off template."
+      },
+      "prompt-emilkowalski-02": {
+        "title": "Full-app CLS layout shift audit and fixes",
+        "note": "Companion prompt in Emil Kowalski's layout stability series. Requires browser automation, video recording, and write access to frontend code; traversing every page on a slow network takes time. CLS fixes involve visual judgment and still merit human review."
+      }
+    }
+  }
+}

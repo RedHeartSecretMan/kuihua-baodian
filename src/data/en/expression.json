@@ -1,0 +1,217 @@
+{
+  "karpathy": {
+    "role": "Co-founder of OpenAI · Former Head of AI at Tesla",
+    "creed": "“Add one line at the end and change the container of the answer.”",
+    "school": "AI Research · Output Media & Interactive Artifacts",
+    "bio": [
+      "Andrej Karpathy (@karpathy) co-founded OpenAI, previously led AI at Tesla, and has long taught AI to broad audiences. He favors terse directives that rethink how a model delivers its result.",
+      "Five words—'structure your response as HTML'—mark a shift in mindset: an answer need not stay trapped inside a chat bubble. It can be an interactive page you open, click, inspect, and iterate on."
+    ],
+    "principles": [
+      "Treat the output medium as part of the prompt: ask for HTML when a page works better.",
+      "Even five-word tips carry leverage when you understand why they reshape the deliverable.",
+      "Use interactive artifacts as tools for thought, not final decoration."
+    ],
+    "moves": {
+      "prompt-karpathy-01": {
+        "title": "Structure the answer directly as HTML"
+      },
+      "prompt-karpathy-02": {
+        "title": "One sentence to build HackerTube: a YouTube clone from HN videos",
+        "note": "Two lines verbatim from Karpathy's blog; the second is a post-deploy follow-up. Requires Claude Code + Opus 5.5, a Google API key, a VPS, a domain, and cleaned HN comments. It is a project-level brief without acceptance criteria; Karpathy reported ~2 hours plus manual setup (blog has no public counter)."
+      }
+    }
+  },
+  "kazik": {
+    "fullName": "Kazik (数字生命卡兹克)",
+    "displayName": "Kazik",
+    "tabTitle": "Kazik",
+    "role": "AI Writer · Creator of WeChat publication “数字生命卡兹克”",
+    "creed": "“Break trending AI workflows into prompts anyone can reuse—and let AI guide your next curiosity.”",
+    "school": "Chinese AI Community · Actionable Prompt Playbooks",
+    "bio": [
+      "Kazik (数字生命卡兹克) runs one of the most influential Chinese AI publications on WeChat. Rather than inventing abstract frameworks, he distills viral posts, interviews, papers, and weeks of hands-on trials into ready-to-run prompts with clear provenance.",
+      "His November 2026 Life Meaning Design prompt shifts from productivity to reflection—a 20–30 minute multi-turn conversation grounded in everyday life. Read alongside his ZPD tutor, two-sided steelman, live web pages, and 100x template, it traces a move from 'work faster' to 'understand yourself better.'"
+    ],
+    "principles": [
+      "Make trending workflows reusable, without claiming borrowed ideas as original.",
+      "Long prompts hinge on pacing and stop conditions, not piling up rules.",
+      "Feed the model concrete details before asking for warm or nuanced output."
+    ],
+    "moves": {
+      "prompt-kazik-01": {
+        "title": "One daily essay targeting your cognitive blind spots",
+        "note": "Conceptual sources: Wan Weigang's interview tip ('ask Claude to write one essay daily'), Lauren's reminder on blind spots, and Vygotsky's Zone of Proximal Development. Kazik and Keda turned it into a prompt with citations, deduplication, and comprehension checks. Best with long-memory AI."
+      },
+      "prompt-kazik-02": {
+        "title": "Turn what you learned into an interactive web page",
+        "note": "Follow-up instruction appended directly inside the 'one daily essay' conversation above—not a standalone prompt."
+      },
+      "prompt-kazik-03": {
+        "title": "Before answering, run a two-sided steelman argument",
+        "note": "Grounded in the steelman concept; inspired by a post shared on X/Reddit, expanded into a balanced two-sided version that strengthens both sides. Best for probing an existing judgment rather than clarifying basic requirements."
+      },
+      "prompt-kazik-04": {
+        "title": "Push the goal to 100x: general optimization template",
+        "note": "Adapted from Lauren's (@poteto) 100x prompt—not an original concept by Kazik. This reusable template was co-written by Kazik and tashi. The article warns that model optimization ideas can hallucinate: have a second model verify raw code, data, and logs before implementing."
+      },
+      "prompt-kazik-05": {
+        "title": "Life Meaning Design: 20–30 min to craft more meaningful moments",
+        "note": "First published on WeChat on 2026-11-26 (Sohu mirror showed 3,277 views; reposted on Huxiu). Method drawn from Bill Burnett & Dave Evans's Life Meaning Design course; prompt adapted by Kazik and Keda, focusing on 'moments of meaning' rather than career testing. ~2,950 Chinese chars, paced for 20–30 min, 6–9 questions, and a 5,000–7,000-char handbook. Not psychological counseling—pause and suggest professional support if the user is in distress. Recommended GPT-6.2 Chat / Extra High (Gemini and Claude also work)."
+      },
+      "prompt-kazik-06": {
+        "title": "10 go-to prompts for getting work done with agents",
+        "note": "Attribution: 10-item X compilation by Kazik; several ideas are widely used and overlap with his 2026-08-21 WeChat list (first principles, cross-domain transfer, two-sided steelman). Replace XX in items 9–10 with days/windows. Requires a coding agent with repo, git history, and PR access; broad scans can blow context on huge repos."
+      },
+      "prompt-kazik-07": {
+        "title": "Keep complexity inside the system: UX audit and direct fixes",
+        "note": "Attribution: Kazik's X post. Requires a coding agent with repo write access and UI preview; Gemini advisor and GPT review steps are optional. Risk: 'fix directly… and merge to production' grants high autonomy—use only with tests and rollback, and keep human UX sign-off."
+      },
+      "prompt-kazik-08": {
+        "title": "Polish product motion to Apple-level smoothness",
+        "note": "Attribution: Kazik's X post. Requires a coding agent that can edit UI code, preview animations, and measure frame rate; Gemini/GPT review steps are optional. Risk: motion taste is subjective and needs human QA; 'locked max fps' requires self-measurement and reduced-motion support."
+      },
+      "prompt-kazik-09": {
+        "title": "Fact-check: separate facts, inferences, and value judgments",
+        "note": "Requires web search to verify sources. Five-tier evidence labels keep verdicts comparable, while separating factual accuracy from reasoning validity. Useful for claims, stats, news summaries, and proposals—never a substitute for legal, medical, or financial advice. Sourced from the full WeChat article (NetEase mirror truncates it)."
+      },
+      "prompt-kazik-10": {
+        "title": "Polaroid 3D figurine: turn a portrait into a chibi clay figure",
+        "note": "Co-credited to Kazik and AIZ Xiaozhu (AIZ小朱); team-curated entry. Usage: start a new ChatGPT chat, select 'Create image' (default GPT-Image 2.5), upload a portrait photo, and paste the prompt. Facial features and proportions may be stylized. Sourced from the full NetEase mirror; original WeChat URL not located."
+      }
+    }
+  },
+  "emollick": {
+    "role": "Wharton Professor · Empirical AI Practitioner",
+    "creed": "“Treat AI as a sparring partner: simulate, grade, give feedback, and adapt difficulty to your performance.”",
+    "school": "Business & Learning Research · Deliberate Practice",
+    "bio": [
+      "Ethan Mollick (@emollick) is a professor at Wharton and one of the earliest empirical practitioners publishing hands-on AI prompts. He focuses less on whether AI can answer trivia and more on whether it can simulate, score, and adapt like a great coach.",
+      "His March 2023 negotiation coach is the oldest move in this anthology yet still timeless: a complete deliberate-practice loop covering scenario, user turn, counterpart response, rubric feedback, and adaptive difficulty."
+    ],
+    "principles": [
+      "Make the learner act first, then give feedback—never do the exercise for them.",
+      "Score against explicit discipline criteria and adjust difficulty dynamically.",
+      "Keep simulations turn-by-turn with concrete counterpart responses."
+    ],
+    "moves": {
+      "prompt-emollick-01": {
+        "title": "Negotiation coach: a deliberate-practice simulator"
+      },
+      "prompt-emollick-02": {
+        "title": "Hand an entire research topic to Opus 5.6 overnight",
+        "note": "Attribution: prompt from Mollick's article. X metrics reflect the announcement post (407,671 views / 2,615 likes / 2,617 bookmarks), not standalone prompt engagement. Requires web data access, analysis execution, and long-running capability. Risk: outputs lack formal peer review and incur real compute/data cost—human review remains essential."
+      },
+      "prompt-emollick-03": {
+        "title": "Neo-Gothic flooded city shader: two sentences and 'make it better'",
+        "note": "Attribution: Mollick's X post, repeating two lines from a year-earlier quote post (quoted text only). Requires twigl.app and a model supporting Persistent mode. Risk: results are model-version sensitive, 'make it better' has no objective acceptance bar, and the 60s video is only a demo."
+      },
+      "prompt-emollick-04": {
+        "title": "Explain recursion across nine visual style shifts",
+        "note": "Attribution: Mollick's X post, published one day before the recent window (2026 addendum); originally made with Claude Opus 5.5. Requires an environment that writes code to render animated video. Risk: tied to recursion, styles are model-chosen and hard to reproduce, and teaching efficacy is untested."
+      }
+    }
+  },
+  "baoyu": {
+    "fullName": "Baoyu (宝玉)",
+    "displayName": "Baoyu",
+    "tabTitle": "Baoyu",
+    "role": "AI Practitioner & Writer · Creator of “Baoyu's Notes”",
+    "creed": "“Short prompts set direction; long prompts set hard floors. Iterate like a demanding client until it opens and works.”",
+    "school": "Practical AI Writing · Visual Artifacts & Interactive Literature",
+    "bio": [
+      "Baoyu (宝玉, @dotey) writes on LLMs, prompt engineering, software engineering, and frontend craft on his blog 'Baoyu's Notes' (宝玉的分享). He tests ideas firsthand and publishes full prompts alongside their outputs.",
+      "In September 2026, he used two lines to have Opus 5.5 redesign an app icon in pure JavaScript and Canvas, and published a 5,000-character prompt turning Peach Blossom Spring into a 3D interactive scene with GPT 6 Astra—pairing sharp medium selection with rigorous creative specifications."
+    ],
+    "principles": [
+      "Name the output medium directly: Canvas for icons, live web pages for interactive literature.",
+      "In long prompts, rank priorities first and list explicit prohibitions to guard craft and fidelity.",
+      "Treat AI as a collaborator who revises across rounds, not a one-shot slot machine."
+    ],
+    "moves": {
+      "prompt-baoyu-01": {
+        "title": "One-liner app icon redesign with JS + Canvas",
+        "note": "The author stresses drawing on HTML Canvas with JavaScript rather than SVG, noting the first draft beat expectations before iterative polish. Requires Opus 5.5 (at the time) or a similar agent that runs code and previews Canvas pages; swap product name and URL."
+      },
+      "prompt-baoyu-02": {
+        "title": "Step inside the text: turn literature into a 3D web scene",
+        "note": "Published 2026-09-19 (8 days before the recent window). Main prompt is 4,328 chars plus a 935-char sample scene for Peach Blossom Spring, built with GPT 6 Astra in ChatGPT Pro. Attach the full literary text and swap the scene description when reusing. Explicitly forbids faking 3D with photos, panoramas, video, or parallax backgrounds, and demands real-browser QA; weaker models often stop at plans or fake 3D."
+      }
+    }
+  },
+  "guizang": {
+    "fullName": "Guizang (歸藏)",
+    "displayName": "Guizang",
+    "tabTitle": "Guizang",
+    "role": "Visual & Design AI Creator · “Guizang's AI Toolbox”",
+    "creed": "“Start with a great reference image, then push realism in a second pass—reference freely, never copy.”",
+    "school": "AI Visual Design · 3D Web & Agent Workflows",
+    "bio": [
+      "Guizang (歸藏, @op7418) brings ten years of design experience to AI creation through his WeChat publication 'Guizang's AI Toolbox'. Throughout 2026 he published open prompts for 3D web scenes, SVG explainers, games, and Personal Agent workflows.",
+      "Instead of asking for 'pretty visuals,' he starts from a strong visual reference, generates rotatable pure-code 3D scenes, then runs a screenshot-grounded second pass for realism—alongside full cloud-agent briefings that produce a 90-second video daily."
+    ],
+    "principles": [
+      "Supply a strong reference image first, then recreate composition, light, and mood in Three.js/GLSL.",
+      "Generate first, refine second against real screenshots; borrow mood, never copy work.",
+      "Always run one manual trial of an end-to-end Agent workflow before scheduling it."
+    ],
+    "quote": {
+      "text": "“Take inspiration freely—just don't copy someone else's work.”",
+      "cite": "— Guizang, on style references (2026-12-13)"
+    },
+    "moves": {
+      "prompt-guizang-01": {
+        "title": "Pure-code 3D Chinese dreamcore scene (with pass-2 polish line)",
+        "note": "Requires an aesthetic reference image first (author used Midjourney V9). Guizang noted only GPT-6.3 Astra (and likely Fable 5.2) achieved comparable fidelity. The second paragraph is a follow-up refinement line, not a standalone prompt. Sourced from the NetEase mirror; original WeChat link unavailable."
+      },
+      "prompt-guizang-02": {
+        "title": "SVG vector explainer animation in under a minute",
+        "note": "Curated and published by Guizang from his workflow. He notes this prompt only secures visual style—define pacing and script separately, reference without copying (Kurzgesagt, Yukai Du, Ordinary Folk), and dub with Seed Audio 1.5. Requires SVG-video rendering plus multimodal video inspection."
+      },
+      "prompt-guizang-03": {
+        "title": "AI morning brief + 90s explainer video for cloud agents",
+        "note": "Built for cloud-computer Personal Agents (Grok Bot / Muse / Dots). Requires three open-source skills, Node, Playwright + Chromium, FFmpeg, Python, edge-tts, and an X account; asks to auto-install dependencies and schedule a 9 AM daily cron. Original timestamp 2026-10-08 21:18 (NetEase mirror). Author urges testing one run before scheduling and forbidding autonomous posting. Replace @<your-handle> and review dependency, schedule, and safety boundaries carefully."
+      }
+    }
+  },
+  "janestreet": {
+    "role": "Global Quantitative Trading Firm · Author of janestreet/agent_skills",
+    "creed": "“Diagnose where you will get stuck first, then ask one question at a time until you can explain and transfer it.”",
+    "school": "Pedagogical Engineering · Socratic Skill Maps",
+    "bio": [
+      "Jane Street is a global quantitative trading firm. In November 2026 it open-sourced agent_skills on GitHub—turning internal craft into installable Agent Skills—and socratic-tutor quickly hit #1 on Hacker News with 728 points.",
+      "Rather than 'teach me,' it is a 102-line SKILL.md: confirm intent, split the topic into 4–10 sub-skills, run a 3–5 question diagnostic, track a 0–5 ASCII skill map, ask one question at a time, explain only after 2–3 misses, weave spaced review, and finish with a mixed assessment."
+    ],
+    "principles": [
+      "Diagnose first and map sub-skills; never treat every learner as starting from zero.",
+      "Ask one question at a time so the learner reasons, predicts, and explains.",
+      "Explain only after 2–3 misses; validate mastery with spaced review and mixed checks."
+    ],
+    "moves": {
+      "prompt-janestreet-01": {
+        "title": "Socratic tutor: structured diagnostic teaching skill",
+        "note": "From socratic-tutor/SKILL.md in Jane Street's open-source repo janestreet/agent_skills—a full teaching skill rather than a tweet prompt. Published 2026-11-03; hit HN front page 2026-11-10 (728 points; 21,962 stars on 2026-12-28). Drop the SKILL.md (with YAML front matter) into Claude Code, Codex, or Cursor, or paste directly into chat; no external API needed. Repo license was not verified here—confirm terms before commercial use or redistribution. Long sessions take time and strict grading depends on instruction adherence."
+      }
+    }
+  },
+  "alexalbert": {
+    "role": "Researcher at Anthropic · Host of Inside Anthropic Podcast",
+    "creed": "“Give explainer videos an audience profile: no background, one viewing, two or three takeaways.”",
+    "school": "AI Research Communication · Explainer Videos & Audience Empathy",
+    "bio": [
+      "Alex Albert is a researcher at Anthropic and host of the Inside Anthropic podcast. He regularly shares model experiments and practical workflows on X, especially Claude-generated explainer videos and interactive artifacts.",
+      "On December 24, 2026, quoting Boris Cherny's post on explaining codebases via video, he added three lines of audience framing: assume zero background and a single skim, cover only 2–3 key points like talking to a friend, and save punchy lines for pivotal moments (~428K views, 6.3K bookmarks). Credited to original author @alexalbert__ (@addyosmani only reposted)."
+    ],
+    "principles": [
+      "Give video-generating models an explicit audience profile, not just visual directions.",
+      "Cap takeaways and save punchy lines for key beats to prevent overload.",
+      "Credit the original author accurately and note model, scope, and version limits."
+    ],
+    "moves": {
+      "prompt-alexalbert-01": {
+        "title": "Three-line audience framing for explainer videos",
+        "note": "By Alex Albert (Anthropic researcher, host of Inside Anthropic), quoting Boris Cherny's explainer-video post with three lines of audience framing. Requires a video-generating model/environment (Opus 5.6 context in the original). Limiting to 2–3 takeaways may be too thin for deep dives, and output varies by model version."
+      }
+    }
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "poteto": {
+    "role": "React Compiler Core Team · Grok Bot at SpaceXSI",
+    "creed": "“Set goals that feel slightly absurd, then pull them back to earth with empirical proof.”",
+    "school": "Agent Reliability · Prompt Engineering",
+    "bio": [
+      "poteto (Lauren Tan) serves on the React Compiler core team and works on Grok Bot at SpaceXSI. Her prompting style pairs audacious targets with blind tests, ablations, static checks, and clear observable signals.",
+      "From 100x goals to auditing agent-facing prose, restating problems, demanding empirical proof, and building five throwaway prototypes behind one switcher, she builds self-correcting systems combining prompts, context, code constraints, and evals."
+    ],
+    "principles": [
+      "Goals may be bold, but verification must be empirical.",
+      "Never write prose for rules that lint, types, or tests can enforce.",
+      "Restate the problem for cheap alignment; prototype rough ideas to find new directions."
+    ],
+    "quote": {
+      "text": "“your prompts should feel a little delusional”",
+      "cite": "— poteto, original post on 2026-11-29"
+    },
+    "moves": {
+      "prompt-poteto-01": {
+        "title": "Set goals that feel slightly delusional"
+      },
+      "prompt-poteto-02": {
+        "title": "Audit every piece of agent-facing prose"
+      },
+      "prompt-poteto-03": {
+        "title": "Have the AI restate your goals and problem first"
+      },
+      "prompt-poteto-04": {
+        "title": "Add a dose of 'be empirical'"
+      },
+      "prompt-poteto-05": {
+        "title": "Break defaults with 5 rough prototypes"
+      },
+      "prompt-poteto-06": {
+        "title": "Say 'shift left' whenever you catch yourself correcting the agent",
+        "note": "'shift left' is poteto's exact phrase for moving checks and error prevention to the start of a task. No tools required—works with any conversational agent, though execution depends on context and model understanding with no built-in acceptance test."
+      },
+      "prompt-poteto-07": {
+        "title": "Trust agents more: the inverse pyramid starting with codebase fixes",
+        "note": "Original framework plus project instructions by poteto, not a standalone one-liner; paired with the pstack plugin. Requires Claude Code, Cursor, or similar coding agents, pstack skills, and chat/review history. Strongly opinionated and not backed by a controlled study."
+      }
+    }
+  },
+  "tibo": {
+    "role": "OpenAI · Lead for Codex & ChatGPT",
+    "creed": "“Put time budgets, run modes, and explanation depth directly in the prompt.”",
+    "school": "Model Interaction · Compute Budgets & Agent Settings",
+    "bio": [
+      "Thibault Sottiaux leads Codex & ChatGPT at OpenAI. Rather than rigid templates, he shares the dials that steer model effort: how deeply to explain, how long to think, how many subagents to fan out, and when to stop.",
+      "Grouping his ELI5 default, time-budget cue, and 128-subagent setting gives a clean control panel for model investment. Treat high concurrency cautiously—it burns usage quickly, as the author himself warned."
+    ],
+    "principles": [
+      "State explanation depth and time budget before asking for the answer.",
+      "Parallelism isn't free: match subagent count to task value.",
+      "Tool specifics age out; clear goals and resource boundaries last."
+    ],
+    "quote": {
+      "text": "“Warning. Don’t do this at home kids. This will destroy your usage.”",
+      "cite": "— Tibo, follow-up warning on the 128-subagent setup (2026-12-14)"
+    },
+    "moves": {
+      "prompt-tibo-01": {
+        "title": "Set ELI5 as the default explanation depth"
+      },
+      "prompt-tibo-02": {
+        "title": "Control thinking depth with time budgets"
+      },
+      "prompt-tibo-03": {
+        "title": "Enable 128 subagents and persistent mode"
+      }
+    }
+  },
+  "dexhorthy": {
+    "role": "Co-founder of HumanLayer · Lead Author of 12-Factor Agents",
+    "creed": "“Treat prompts as first-class code; when context fills up, compact intentionally and start fresh.”",
+    "school": "Context Engineering · 12-Factor Agents",
+    "bio": [
+      "Dex Horthy (@dexhorthy) co-founded HumanLayer and authored 12-Factor Agents. His focus is practical: moving LLM apps from flashy demos to reliable production by managing state, context, tools, and human checkpoints.",
+      "The progress.md compaction line comes from his talk and essay on coding-agent context engineering. It turns a full context window from a failure mode into an intentional gear shift: persist the goal, approach, completed steps, and active failure into a file, then continue cleanly in a fresh window."
+    ],
+    "principles": [
+      "Compact intentionally and restart before context fills up—don't grind until forgetting.",
+      "Write progress, plans, and failures into durable files instead of relying on chat history.",
+      "Own your prompts and state machines instead of outsourcing reliability to frameworks."
+    ],
+    "quote": {
+      "text": "“Don’t outsource your prompt engineering to a framework… own your prompts and treat them as first-class code.”",
+      "cite": "— HumanLayer, 12-Factor Agents"
+    },
+    "moves": {
+      "prompt-dexhorthy-01": {
+        "title": "Compact progress into progress.md before context fills",
+        "note": "From HumanLayer's ace-fca.md in Advanced Context Engineering for Coding Agents (based on the 2025-08-20 YC talk; first committed 08-29). The authors call this intentional compaction—part of a broader frequent intentional compaction workflow."
+      },
+      "prompt-dexhorthy-02": {
+        "title": "Wrap conditional rules in <important if=\"...\"> blocks",
+        "note": "Attribution: Dex's own blog example, keeping <important if> tags verbatim while omitting the companion /improve-claude-md skill and npx command. Requires a coding agent that reads CLAUDE.md. Risk: the author notes no strict parser enforces the tag—keep conditions narrow and validate across models."
+      }
+    }
+  },
+  "mattpocock": {
+    "role": "Author of Total TypeScript & AI Hero · TypeScript / AI Educator",
+    "creed": "“One prompt a day: turn engineering instinct into a review question that forces verifiable outcomes.”",
+    "school": "TypeScript · Verifiability & Maintainability",
+    "bio": [
+      "Matt Pocock (@mattpocockuk) created Total TypeScript and AI Hero. His viral prompts consistently push agents past 'looks finished' back to 'genuinely verifiable and easier to maintain.'",
+      "A single question—'How do we make this change fully verifiable?'—drives agents to spin up real services, click through UIs, and run end-to-end checks. His comment purge classifies tautologies, excuses, stale notes, and ADRs—best applied incrementally while preserving essential docstrings."
+    ],
+    "principles": [
+      "Ask how to make the change fully verifiable before editing code.",
+      "Promote repeated engineering judgment into lint rules, tests, or ADRs.",
+      "Prompts can be short, as long as acceptance actions are concrete."
+    ],
+    "quote": {
+      "text": "“How do we make this change fully verifiable?”",
+      "cite": "— Matt Pocock, “Prompt of the day” (2026-11-05)"
+    },
+    "moves": {
+      "prompt-mattpocock-01": {
+        "title": "Comment purge: Tautology, Excuse, Stale, Decision Record",
+        "note": "The author takes a strong 'comments considered harmful' stance. Aggressive deletion can remove useful context—preserve required doc comments, type annotations, and tool directives, and ratchet down in small PRs."
+      },
+      "prompt-mattpocock-02": {
+        "title": "One question to make any change fully verifiable",
+        "note": "According to the author, this single question nudges agents to verify every change thoroughly—registering real services and clicking through the frontend—dramatically raising output quality."
+      },
+      "prompt-mattpocock-03": {
+        "title": "Run /retro on your last 10 sessions to make repos easier to navigate",
+        "note": "Attribution: Matt's 'Prompt of the day'. /retro comes from mattpocock/skills; without it, replace with 'retrospective' or use the second sentence directly. Requires access to the last 10 session logs and repo; review navigation edits manually."
+      },
+      "prompt-mattpocock-04": {
+        "title": "Use /codebase-design to spot shallow modules worth deleting",
+        "note": "Attribution: Matt's 'Prompt of the day'. /codebase-design is his skill (without it, ask for 'shallow modules + deletion test'); the deletion test comes from Ousterhout's A Philosophy of Software Design. Identifies candidates only—review manually and scope directories in large repos."
+      },
+      "prompt-mattpocock-05": {
+        "title": "Restructure a messy AGENTS.md with 3 increasingly radical subagents",
+        "note": "Attribution: Matt's 'Prompt of the day'. /writing-for-agents is his skill (replace with plain prose instructions if uninstalled). Requires subagent dispatch, PR creation, and an existing AGENTS.md. Risk: higher cost, potential over-refactoring, and heavier review on a single PR."
+      },
+      "prompt-mattpocock-06": {
+        "title": "Split a one-way-door PR into two reversible steps",
+        "note": "Attribution: Matt's 'Prompt of the day'; expand/contract is a standard release pattern. Requires stacked PR workflow support and an agent that can edit code and open PRs (feature flags optional). Risk: without stacked PRs, step 2 merges awkwardly and splits can introduce intermediate bugs."
+      },
+      "prompt-mattpocock-07": {
+        "title": "Evaluate a new technology on 6 axes (XState v6 example)",
+        "note": "Attribution: Matt's 'Prompt of the day'; swap XState v6 for any candidate tech. Requires repo read access, web research, and draft PR capability. Risk: PoC depth depends on existing tests, the model chooses the 'gnarliest' problem itself, and criterion 5a reflects Matt's preference rather than a universal law."
+      }
+    }
+  },
+  "voxyz": {
+    "role": "AI Coding Practitioner · Claude Code / Codex Workflow Author",
+    "creed": "“Strip the interface down to purpose: UX, DX, and AX must rise together, never at each other's expense.”",
+    "school": "AI Coding UX · Minimalist Product Review",
+    "bio": [
+      "Vox (@Voxyz_ai) is an AI coding creator focused on practical Claude Code and Codex workflows, sharing ready-to-paste rules, checks, and prompts with over 35,000 followers on X.",
+      "His three-in-one review condenses craft into one standard: as clean as Linear's website or Apple Notes—simple purpose, architecture, design, and implementation. Cut taglines, helper text, and secondary labels; if a screen needs them to make sense, fix the layout. Every change should lift UX, DX, and AX together without breaking existing behavior."
+    ],
+    "principles": [
+      "Strip to purpose: cut taglines, helper text, and secondary labels so UI stops explaining UI.",
+      "When comprehension relies on extra words, redesign the layout instead.",
+      "Elevate UX, DX, and AX together without regressions."
+    ],
+    "moves": {
+      "prompt-voxyz-01": {
+        "title": "Three-in-one minimalist review for UX, DX, and AX",
+        "note": "Turns 'as simple as Linear or Apple Notes' into actionable criteria: cut taglines, helper text, and secondary labels, fix layout when comprehension fails, and raise UX, DX, and AX together. Aesthetic judgment is subjective—pair aggressive trimming with usability testing on complex tools."
+      }
+    }
+  },
+  "steveruizok": {
+    "role": "CEO of tldraw · Designer & Developer",
+    "creed": "“One question—‘find all the implicit state machines’—turns messy button logic into an inspectable model.”",
+    "school": "Open-Source Canvas · Implicit State Machines",
+    "bio": [
+      "Steve Ruiz is the CEO of tldraw, blending design and engineering. Drawing from real UI edge cases, he often nails state-management bugs with one razor-sharp sentence.",
+      "On October 31, 2026, he posted 'find all of the implicit state machines in my app'. It drew roughly 2.43M views and 16K bookmarks, spawning full state-machine audit workflows. Its strength lies in raising the abstraction level: behind toggles, animations, loaders, and modals sit unnamed state machines."
+    ],
+    "principles": [
+      "Expose hidden state machines in live code before piling on more conditionals.",
+      "Document states, transitions, invariants, and edge cases before refactoring.",
+      "Verify state models with tests or runtime evidence—not every branch is a state machine."
+    ],
+    "moves": {
+      "prompt-steveruizok-01": {
+        "title": "Find all implicit state machines in the app",
+        "note": "One sentence asking a coding agent to scan the repo for implicit state machines hidden across branches and side effects. Models may misclassify ordinary conditionals or invent invariants—require evidence and manual review. Expanded by @trevin on 2026-11-06 with evidence and regression tests."
+      }
+    }
+  }
+}

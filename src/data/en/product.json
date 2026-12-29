@@ -1,0 +1,148 @@
+{
+  "boris": {
+    "role": "Creator of Claude Code · Anthropic",
+    "creed": "“Talk to the agent like a colleague: give the goal, the effort, and how to verify.”",
+    "school": "Claude Code · Productized Coding Agents",
+    "bio": [
+      "Boris Cherny (@bcherny) created Claude Code at Anthropic. Having brought coding agents from demos into everyday engineering, he stresses that prompts don't improve with sheer verbosity—just state what you want, how much effort to spend, and how to verify it.",
+      "His conversational brief carries no bloated persona boilerplate, yet covers tone, craft, tooling, polish level, and exploration budget. It illustrates the gap between expressing a requirement completely and writing mechanically rigid instructions."
+    ],
+    "principles": [
+      "State goal, effort level, and verification criteria together.",
+      "Let the agent build a tangible artifact first, then refine through iteration.",
+      "Structure is not length: a clear conversational paragraph can be a great prompt."
+    ],
+    "moves": {
+      "prompt-boris-01": {
+        "title": "Build an interactive podcast page from one conversational brief"
+      },
+      "prompt-boris-02": {
+        "title": "Four everyday Claude Tag commands: checkmark, repro, data hunt, explain",
+        "note": "Boris's own Claude Tag example lines, published 2026-09-26 (one day before the recent window). Requires Slack Claude Tag, personal connectors, and workflows; item 2 needs repo write access, items 1–2 are standing instructions that auto-open PRs and react, and '10m tokens' is an example budget. Replace @ targets for your team."
+      },
+      "prompt-boris-03": {
+        "title": "Good prompt: fix root causes for all flaky tests",
+        "note": "Item 6 of Boris's 12-post thread, keeping only the good prompt (the bad version hardcoded review directories, run counts, results.txt, subagent splits, and confirmation gates). Requires Claude Code and CI flake data; 'be exhaustive' raises token/time cost, and older models may underperform."
+      },
+      "prompt-boris-04": {
+        "title": "Turn every past bug and regression into CI guardrails",
+        "note": "Original prompt by Boris, referencing his earlier '1b' prompt with the label stripped. Requires a CI-capable coding agent, deep git history, CI config, and type/lint toolchains. 90% is an aspiration, not a guarantee (Boris noted ~30–40% overnight on Claude Code); review CI diffs carefully."
+      }
+    }
+  },
+  "catwu": {
+    "role": "Founding PM of Claude Code (ex-Anthropic) · Core Product at OpenAI",
+    "creed": "“Put hard constraints, past preferences, and approval boundaries in the same prompt.”",
+    "school": "AI Product · Everyday Friction to Agent Workflows",
+    "bio": [
+      "Cat Wu was the founding product lead for Claude Code at Anthropic and now works on core products at OpenAI. Her posts come straight from real workflows: permission-alert hooks, preference-driven calendar management, and scheduling interviews with top users.",
+      "Together they show that a great prompt often hands off a repeatable process with permissions, preferences, escalation rules, and user sources clearly bounded—designing a safe feedback loop rather than a theatrical persona."
+    ],
+    "principles": [
+      "Turn recurring friction—permissions, calendars, follow-ups—into reusable workflows.",
+      "Define authorization, preferences, and escalation triggers before agents act.",
+      "Ground product discovery in real power users, not just model opinions."
+    ],
+    "moves": {
+      "prompt-catwu-01": {
+        "title": "Configure a permission-prompt notification hook"
+      },
+      "prompt-catwu-02": {
+        "title": "Let Cowork manage your calendar by preference"
+      },
+      "prompt-catwu-03": {
+        "title": "Book 15-minute feedback chats with top power users"
+      },
+      "prompt-catwu-04": {
+        "title": "Four questions to ask during feature discovery",
+        "note": "Cat Wu's own discovery structure from a reply to @ashkaidev—low views, but firsthand. Best used with product context and real user feedback/usage logs; it is a four-question outline, not a complete data-connected prompt, so validate synthesized pain points with real users."
+      }
+    }
+  },
+  "thariq": {
+    "role": "ex-Claude Code Team (Anthropic) · Now at OpenAI",
+    "creed": "“Have the AI interview you into a complete SPEC, then log every deviation while building.”",
+    "school": "Claude Code · Spec-Driven Continuity",
+    "bio": [
+      "Thariq (@trq212) previously worked on the Claude Code team and is now at OpenAI. He tackles a common failure mode: humans and agents both rush to code, building different mental models. His fix is to have Claude interview you until the SPEC is airtight, then maintain implementation notes while coding.",
+      "One fronts requirements alignment; the other leaves a readable trail in the repo for the next session and future maintainers—making implicit decisions explicit across long tasks."
+    ],
+    "principles": [
+      "Interview before building; never pretend an ambiguous spec is complete.",
+      "Record tradeoffs during implementation so context survives across sessions.",
+      "Good agent workflows make hidden decisions explicit."
+    ],
+    "moves": {
+      "prompt-thariq-01": {
+        "title": "Have Claude interview you until SPEC.md is complete"
+      },
+      "prompt-thariq-02": {
+        "title": "Keep running implementation notes while coding"
+      },
+      "prompt-thariq-03": {
+        "title": "Log taste & design decisions plus rejected options",
+        "note": "Thariq's original post, trimming the lead-in 'a prompt I've been liking to avoid slop:'. Tool-agnostic—works with any coding agent without writing files. Similar to implementation-notes, but focused on taste/design choices and alternatives; makes replies longer and may still omit implicit choices."
+      }
+    }
+  },
+  "coreyganim": {
+    "role": "AI Operations Educator · Host of Build With AI · Co-founder of Return My Time",
+    "creed": "“Stop making every bot pick a model from scratch: route writing to Claude, coding to Codex, everywhere.”",
+    "school": "Multi-Model Routing · Agent Operations",
+    "bio": [
+      "Corey Ganim teaches AI operations through Build With AI and co-founded Return My Time, helping non-technical founders wire AI into real workflows. He turns the sprawl of multiple subscriptions, models, and bots into clear operating rules.",
+      "His October 2026 five-step prompt installs both CLIs, signs into both subscriptions, verifies each model, and writes model-routing rules into every bot's system prompt and shared memory—writing to Claude, coding and terminal work to Codex, with an explicit fallback."
+    ],
+    "principles": [
+      "Give every bot identical routing rules and sync them into shared memory.",
+      "Preserve existing system prompt text, verify after updating, and report back.",
+      "Keep logins and permissions scoped, with an explicit fallback on failure."
+    ],
+    "moves": {
+      "prompt-coreyganim-01": {
+        "title": "Global bot model routing: Claude writes, Codex codes",
+        "note": "Requires a computer-capable Grok Bot, Claude Code CLI, OpenAI Codex CLI, and write access to all bots' system prompts and shared memory; specific model names age over time. Never share login links or codes with untrusted bots, back up prompts first, and treat routing splits as heuristics."
+      }
+    }
+  },
+  "davidattisaas": {
+    "role": "DevRel @adapty · Indie App Growth Writer",
+    "creed": "“Find a visual hook understood in two seconds with the sound off before writing a single line of code.”",
+    "school": "Product Growth · Visual Hooks & Short-Form Video",
+    "bio": [
+      "David Attias (@david_attisaas) works in developer relations at Adapty, sharing daily mobile growth playbooks with indie builders and the French-speaking app community. His October 2026 'Aha moment' series spans visual hooks, creator outreach, and paywalls.",
+      "His flagship prompt casts Claude as a consumer mobile designer fluent in TikTok/Reels/Shorts virality, filters ten ideas through a seven-rule sound-off test, scores them on five axes, storyboards the top three, and plans a one-week MVP tied directly to the paywall."
+    ],
+    "principles": [
+      "Visual hooks must pass a 2-second sound-off test and invite instant self-projection.",
+      "Tie the hook back to core value and the paywall—never build an isolated gimmick.",
+      "Validate demand with video prototypes first; check privacy, store rules, and server costs."
+    ],
+    "moves": {
+      "prompt-davidattisaas-01": {
+        "title": "Find your app's visual 'Aha moment' feature",
+        "note": "By @david_attisaas (DevRel @adapty). Built for consumer mobile growth: 7 sound-off filters produce 10 ideas, 5-axis scores, top-3 storyboards, implementation specs, and paywall placement. Fill in the placeholders; any strong LLM works without external APIs. Outputs are hypotheses, not viral guarantees—verify App Store, Google Play, TikTok, and Meta rules plus privacy and server costs. Original English uses lowercase formatting, preserved verbatim."
+      }
+    }
+  },
+  "rileybrown": {
+    "role": "AI Creator, Founder & Investor · v2.video",
+    "creed": "“Treat the project as a system moving life forward: scan connections, then appoint an Organizer thread.”",
+    "school": "Personal Agent OS · Projects, Connectors & Memory",
+    "bio": [
+      "Riley Brown (@rileybrown) is a YouTuber, founder, and investor building Agent Native projects, documenting practical AI workflows on video.",
+      "In October 2026, he showcased Tony—a Claude Code Project framed as a personal Agent OS that scans email, Slack, and other connectors, proposes automations, and maintains priorities inside an Organizer thread. Note the boundary: broad connectors demand least-privilege access and human approval before sending or spending."
+    ],
+    "principles": [
+      "Declare the long-term objective before wiring connectors, threads, and automations.",
+      "Assign an Organizer thread to prioritize, plan, and maintain editable docs.",
+      "Keep permissions minimal and never let personal agents auto-send or auto-pay."
+    ],
+    "moves": {
+      "prompt-rileybrown-01": {
+        "title": "Build personal agent 'Tony' inside Claude Projects",
+        "note": "Requires Claude Code Projects in the Claude app plus email, Slack, or other connectors. 'Analyze all my connections' grants sweeping data access—apply least privilege and keep human sign-off. Do not allow automatic sending or payments, and review persistent todo docs so flawed priorities don't calcify."
+      }
+    }
+  }
+}

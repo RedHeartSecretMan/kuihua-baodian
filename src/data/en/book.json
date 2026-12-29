@@ -1,0 +1,75 @@
+{
+  "title": "Kuihua Baodian",
+  "coverTitle": "Kuihua Baodian · The Sunflower Manual",
+  "recentWindowLabel": "2026-09-27 to 2026-12-27",
+  "volumes": {
+    "delivery": {
+      "numeral": "Vol. I",
+      "title": "Engineering Delivery",
+      "blurb": "Ship working code: performance, QA, quality gates, cross-model review, network debugging, and browser verification."
+    },
+    "context": {
+      "numeral": "Vol. II",
+      "title": "Context & Verification",
+      "blurb": "Clarify goals, manage context, and verify every change: from coding objectives to navigable repos and hidden state machines."
+    },
+    "product": {
+      "numeral": "Vol. III",
+      "title": "Product & Collaboration",
+      "blurb": "From requirements interviews, prototypes, and user feedback to multi-model routing, growth, and personal Agent boundaries."
+    },
+    "expression": {
+      "numeral": "Vol. IV",
+      "title": "Knowledge & Expression",
+      "blurb": "Learning, research, presentation, and judgment: using AI to understand the world and make better decisions."
+    }
+  },
+  "trends": {
+    "01": {
+      "title": "From one-shot spells to verifiable loops",
+      "text": "High-bookmark prompts from the last three months rarely promise magic in a single line. Matt requires before-and-after evidence for every fix, Addy shifts mistakes left into failing checks, Theo sends agents across history and CI to return PRs and numbers, and poteto stacks codebase, static analysis, evals, and human review into an inverted pyramid. Prompts now demand artifacts and verifiable outcomes."
+    },
+    "02": {
+      "title": "Stronger models need fewer rigid steps",
+      "text": "OpenAI's GPT-6 guide notes that overly specific instructions that once helped can now hurt results; Anthropic similarly warns that legacy instructions can add cost, cause side effects, or stop working. Boris Cherny fixes flaky tests by stating the goal like he would to a colleague, Addy turns a single correction into a workflow, and Steve Ruiz uncovers implicit state machines with one question."
+    },
+    "03": {
+      "title": "Context engineering: compression, skills, clean windows",
+      "text": "poteto audits agent-facing docs with blind ablations; Jane Street encodes pedagogy inside a complete SKILL.md; Andrej Karpathy grows HackerTube from a brief delegation on 10-31; Riley Brown turns Claude Projects into a personal Agent OS with an Organizer. The common thread is delegating long work to durable files, skills, or sub-agents rather than stuffing one bloated conversation."
+    },
+    "04": {
+      "title": "From text answers to interactive visual artifacts",
+      "text": "Kazik appends new knowledge into live web pages and turns portraits into Polaroid figurines; Baoyu uses a 5,000-word prompt to stage literature interactively; Guizang starts from reference images to build 3D, SVG animations, and AI morning news videos in pure code; Ethan Mollick sparks a neo-Gothic flooded city with two shader sentences; Emil Kowalski verifies UI across widths, touch, and 3G. Output media is now a first-class part of prompt design."
+    },
+    "05": {
+      "title": "Beyond speed: AI as coach, mirror, and thinking partner",
+      "text": "Kazik turns exploring life meaning into a 20–30 minute multi-turn session; Jane Street's Socratic tutor maps your skills before teaching; Alex Albert brings audience empathy to explainer videos; David Attias turns the model into a product growth strategist for Aha moments. The anthology also keeps a few timeless coaching prompts outside the window, such as Ethan Mollick's negotiation coach, for contrast."
+    }
+  },
+  "voices": [
+    {
+      "quote": "“Some instructions and interventions designed for earlier models add cost, cause side effects, or no longer work.”",
+      "attribution": "Anthropic docs, “Prompting Claude Fable 5.2” · 2026-11 (via Simon Willison, 11-10)"
+    },
+    {
+      "quote": "“Models understand nuance and ambiguity much better now, so overly specific guidance that used to help can actually get in the way.”",
+      "attribution": "Eric Provencher, OpenAI Developer Experience · GPT-6 guide, 2026-10-02"
+    },
+    {
+      "quote": "“In early 2026, both OpenAI and Anthropic were advising people to spell out details in skills; by September, both were advising cutting instructions down.”",
+      "attribution": "Ethan Mollick, Wharton professor · 2026-11-30"
+    },
+    {
+      "quote": "“Without internet access or skills, all three models scored below 4%. With Mass Spec Skills added, roughly 97% of attempts identified and verified the exact molecule.”",
+      "attribution": "Google DeepMind blog · 2026-11-25 (vendor benchmark)"
+    },
+    {
+      "quote": "“Across 277 real bug-fixing tasks, TokenEconomizer cut costs for multiple AI coding agents by 18.4%–30.9% while keeping success rates broadly flat.”",
+      "attribution": "Microsoft Research · 2026-11-16 (author-reported, not independently replicated)"
+    },
+    {
+      "quote": "“ChatGPT's memory feature quietly injected ‘pelican riding a bicycle’ (along with a startlingly long list of other personal context) into the conversation without me asking. I still dislike this feature.”",
+      "attribution": "Simon Willison · 2026-12-13 field notes"
+    }
+  ]
+}

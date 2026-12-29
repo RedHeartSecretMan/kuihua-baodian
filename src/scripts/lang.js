@@ -4,6 +4,17 @@ const langBook = document.getElementById("book");
 const langSwitch = document.getElementById("lang-switch");
 const langButtons = langSwitch ? [...langSwitch.querySelectorAll(".lang-opt[data-lang-choice]")] : [];
 const langFeedback = document.getElementById("copy-feedback");
+
+const textNodes = [...document.querySelectorAll("[data-en]")];
+const ariaNodes = [...document.querySelectorAll("[data-en-aria]")];
+const placeholderNodes = [...document.querySelectorAll("[data-en-placeholder]")];
+const titleNodes = [...document.querySelectorAll("[data-en-title]")];
+
+textNodes.forEach((el) => { el.dataset.zh = el.textContent; });
+ariaNodes.forEach((el) => { el.dataset.zhAria = el.getAttribute("aria-label") || ""; });
+placeholderNodes.forEach((el) => { el.dataset.zhPlaceholder = el.getAttribute("placeholder") || ""; });
+titleNodes.forEach((el) => { el.dataset.zhTitle = el.getAttribute("title") || ""; });
+
 let currentLang = "zh";
 
 function readStoredLang() {
@@ -31,6 +42,28 @@ function syncCopyMenuOrder(lang) {
   });
 }
 
+function applyLocale(lang) {
+  const isEn = lang === "en";
+  document.documentElement.lang = isEn ? "en" : "zh-CN";
+  if (langBook) langBook.dataset.lang = lang;
+  textNodes.forEach((el) => {
+    el.textContent = isEn ? el.dataset.en : el.dataset.zh;
+  });
+  ariaNodes.forEach((el) => {
+    el.setAttribute("aria-label", isEn ? el.dataset.enAria : el.dataset.zhAria);
+  });
+  placeholderNodes.forEach((el) => {
+    el.setAttribute("placeholder", isEn ? el.dataset.enPlaceholder : el.dataset.zhPlaceholder);
+  });
+  titleNodes.forEach((el) => {
+    el.setAttribute("title", isEn ? el.dataset.enTitle : el.dataset.zhTitle);
+  });
+  langButtons.forEach((btn) => {
+    btn.setAttribute("aria-pressed", String(btn.dataset.langChoice === lang));
+  });
+  syncCopyMenuOrder(lang);
+}
+
 function getLang() {
   return currentLang;
 }
@@ -39,15 +72,11 @@ function setLang(nextLang, options = {}) {
   if (nextLang !== "zh" && nextLang !== "en") return false;
   const { persist = true, announce = true } = options;
   currentLang = nextLang;
-  if (langBook) langBook.dataset.lang = nextLang;
-  langButtons.forEach((btn) => {
-    btn.setAttribute("aria-pressed", String(btn.dataset.langChoice === nextLang));
-  });
-  syncCopyMenuOrder(nextLang);
+  applyLocale(nextLang);
   if (persist) writeStoredLang(nextLang);
   if (announce && langFeedback) {
     langFeedback.textContent = nextLang === "en"
-      ? "默认语言已切换为英文，中文为次要语言。"
+      ? "Reading language switched to English, with Chinese as secondary."
       : "默认语言已切换为中文，英文为次要语言。";
   }
   window.dispatchEvent(new CustomEvent("kuihua:lang", { detail: { lang: nextLang } }));

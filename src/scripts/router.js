@@ -2,44 +2,71 @@
 const pages = [...document.querySelectorAll(".leaf")];
 const pageIds = new Map(pages.map((page, index) => [page.id, index]));
 const book = document.getElementById("book");
+const homeButton = document.getElementById("home-page");
 const prevButton = document.getElementById("prev-page");
 const nextButton = document.getElementById("next-page");
 const nextLabel = document.getElementById("next-label");
 const progress = document.getElementById("page-progress");
 const indexLink = document.getElementById("index-link");
-const barDot = document.getElementById("bar-dot");
+const barDotIndex = document.getElementById("bar-dot-index");
+const barDotSearch = document.getElementById("bar-dot-search");
 const barSearch = document.getElementById("bar-search");
-const coverTitle = "葵花宝典 · 群侠心法录";
+const coverTitleZh = "葵花宝典 · 群侠心法录";
+const coverTitleEn = "Kuihua Baodian · The Sunflower Manual";
 let current = -1;
+
+function syncFoldButtons() {
+  const isEn = getLang() === "en";
+  document.querySelectorAll(".prompt-fold-btn").forEach((btn) => {
+    const card = btn.closest(".prompt");
+    const isFolded = Boolean(card && card.classList.contains("is-folded"));
+    btn.setAttribute("aria-expanded", String(!isFolded));
+    btn.textContent = isFolded
+      ? (isEn ? "Expand full prompt" : "展开全文")
+      : (isEn ? "Collapse" : "收起长文");
+  });
+}
 
 function updateBar() {
   const page = pages[current];
+  const isEn = getLang() === "en";
   const isCover = page.id === "cover";
   const isDirectory = page.id === "directory";
   const isLast = current === pages.length - 1;
+
+  homeButton.hidden = isCover;
+  prevButton.hidden = isCover || isDirectory;
   prevButton.disabled = current === 0;
+  nextButton.hidden = isCover;
   nextButton.disabled = false;
+
+  progress.hidden = isCover;
+  barDotIndex.hidden = isCover || isDirectory;
   indexLink.hidden = isCover || isDirectory;
-  barDot.hidden = isCover || isDirectory;
-  barSearch.hidden = isCover || isDirectory;
+  barDotSearch.hidden = isCover;
+  barSearch.hidden = isCover;
+
   if (isCover) {
-    progress.textContent = "卷首 · 群侠名录";
-    nextLabel.textContent = "开卷";
-    nextButton.setAttribute("aria-label", "开卷：阅读第一位宗师");
+    progress.textContent = "";
+    nextLabel.textContent = isEn ? "Start" : "开卷";
+    nextButton.setAttribute("aria-label", isEn ? "Open book: read the first master" : "开卷：阅读第一位宗师");
   } else if (isDirectory) {
-    progress.textContent = page.dataset.progress;
-    nextLabel.textContent = "开始研读";
-    nextButton.setAttribute("aria-label", "下一页：开始研读");
+    progress.textContent = isEn ? "Directory" : "目录";
+    nextLabel.textContent = isEn ? "Start" : "开始研读";
+    nextButton.setAttribute("aria-label", isEn ? "Next: start reading" : "下一页：开始研读");
   } else if (isLast) {
     progress.textContent = page.dataset.progress;
-    nextLabel.textContent = "合卷";
-    nextButton.setAttribute("aria-label", "合卷：返回封面");
+    nextLabel.textContent = isEn ? "Close" : "合卷";
+    nextButton.setAttribute("aria-label", isEn ? "Close book: return to cover" : "合卷：返回封面");
   } else {
     progress.textContent = page.dataset.progress;
-    nextLabel.textContent = "下一页";
-    nextButton.setAttribute("aria-label", "下一页");
+    nextLabel.textContent = isEn ? "Next" : "下一页";
+    nextButton.setAttribute("aria-label", isEn ? "Next page" : "下一页");
   }
-  document.title = isCover ? coverTitle : `葵花宝典 · ${page.dataset.title}`;
+
+  document.title = isCover
+    ? (isEn ? coverTitleEn : coverTitleZh)
+    : (isEn ? `Kuihua Baodian · ${page.dataset.titleEn || page.dataset.title}` : `葵花宝典 · ${page.dataset.title}`);
 }
 
 function showPage(id, options = {}) {
@@ -103,6 +130,7 @@ function goPrev() {
   if (current > 0) showPage(pages[current - 1].id, { push: true, direction: -1 });
 }
 
+homeButton.addEventListener("click", () => showPage("cover", { push: true, direction: -1 }));
 prevButton.addEventListener("click", goPrev);
 nextButton.addEventListener("click", goNext);
 indexLink.addEventListener("click", () => showPage("directory", { push: true, direction: -1 }));
@@ -138,8 +166,7 @@ book.addEventListener("click", (event) => {
     const card = foldBtn.closest(".prompt");
     if (!card) return;
     const isFolded = card.classList.toggle("is-folded");
-    foldBtn.setAttribute("aria-expanded", String(!isFolded));
-    foldBtn.textContent = isFolded ? "展开全文" : "收起长文";
+    syncFoldButtons();
     if (isFolded) scrollElementIntoView(card, 16);
   }
 });
@@ -178,5 +205,11 @@ window.addEventListener("popstate", () => {
   resolveHash(location.hash, { replaceInvalid: true });
 });
 
+window.addEventListener("kuihua:lang", () => {
+  if (current >= 0) updateBar();
+  syncFoldButtons();
+});
+
 window.Kuihua = { showPage, openPrompt, getLang, setLang };
+syncFoldButtons();
 resolveHash(location.hash, { replaceInvalid: !pageIds.has((location.hash || "#cover").slice(1)) });

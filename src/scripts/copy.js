@@ -78,12 +78,15 @@ async function copyText(text) {
   }
 }
 
+function getDefaultCopyAria(button) {
+  return getLang() === "en" ? (button.dataset.enAria || "") : (button.dataset.zhAria || "");
+}
+
 function getControl(wrap) {
   if (!wrap) return null;
   const button = wrap.querySelector(".copy-btn");
   const menu = wrap.querySelector(".copy-menu");
   if (!button || !menu) return null;
-  if (!button.dataset.defaultAria) button.dataset.defaultAria = button.getAttribute("aria-label") || "";
   return { wrap, button, menu, options: [...menu.querySelectorAll(".copy-option")] };
 }
 
@@ -102,11 +105,10 @@ function closeMenu(returnFocus) {
 
 function resetFeedback(button) {
   window.clearTimeout(button._copyReset);
-  if (!button.dataset.defaultAria) return;
   button.classList.remove("is-copied", "is-error");
   const label = button.querySelector(".copy-label");
-  if (label) label.textContent = "复制";
-  button.setAttribute("aria-label", button.dataset.defaultAria);
+  if (label) label.textContent = getLang() === "en" ? "Copy" : "复制";
+  button.setAttribute("aria-label", getDefaultCopyAria(button));
 }
 
 function openMenu(control) {
@@ -131,7 +133,8 @@ async function copyPrompt(control, lang) {
   const label = button.querySelector(".copy-label");
   const number = button.dataset.copyPrompt;
   const body = card.querySelector(lang === "zh" ? ".body.zh" : ".body.en");
-  const languageName = lang === "zh" ? "中文" : "英文";
+  const uiEn = getLang() === "en";
+  const languageName = uiEn ? (lang === "zh" ? "Chinese" : "English") : (lang === "zh" ? "中文" : "英文");
   const text = blockText(body);
 
   window.clearTimeout(button._copyReset);
@@ -145,9 +148,14 @@ async function copyPrompt(control, lang) {
   button.disabled = false;
   button.classList.toggle("is-copied", copied);
   button.classList.toggle("is-error", !copied);
-  label.textContent = copied ? "已复制" : "重试";
-  button.setAttribute("aria-label", copied ? `已复制招式 ${number} 的${languageName} prompt` : `复制招式 ${number} 的${languageName} prompt 失败，点击重试`);
-  copyStatus.textContent = copied ? `已复制${languageName} prompt。` : `${languageName} prompt 复制失败，请手动选择文本后复制。`;
+  label.textContent = copied ? (uiEn ? "Copied" : "已复制") : (uiEn ? "Retry" : "重试");
+  if (uiEn) {
+    button.setAttribute("aria-label", copied ? `Copied Move ${number} in ${languageName}` : `Failed to copy Move ${number} in ${languageName}; click to retry`);
+    copyStatus.textContent = copied ? `Copied ${languageName} prompt.` : `Could not copy ${languageName} prompt. Select text manually.`;
+  } else {
+    button.setAttribute("aria-label", copied ? `已复制招式 ${number} 的${languageName} prompt` : `复制招式 ${number} 的${languageName} prompt 失败，点击重试`);
+    copyStatus.textContent = copied ? `已复制${languageName} prompt。` : `${languageName} prompt 复制失败，请手动选择文本后复制。`;
+  }
   button.focus({ preventScroll: true });
   button._copyReset = window.setTimeout(() => resetFeedback(button), 1800);
 }
@@ -222,4 +230,8 @@ leavesEl.addEventListener("scroll", (event) => {
 
 document.addEventListener("pointerdown", (event) => {
   if (openControl && !openControl.wrap.contains(event.target)) closeMenu(false);
+});
+
+window.addEventListener("kuihua:lang", () => {
+  document.querySelectorAll(".copy-btn.is-copied, .copy-btn.is-error").forEach(resetFeedback);
 });
