@@ -82,8 +82,8 @@
 .directory-group { min-width: 0; }
 .directory-group-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 5px 16px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
 .directory-group-head > div { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 12px; }
-.directory-volume { padding-top: 1px; color: var(--cinnabar); font-family: var(--font-serif); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; }
-.book[data-lang="en"] .directory-volume { padding-top: 0; letter-spacing: 0.08em; text-transform: uppercase; }
+.directory-volume { color: var(--cinnabar); font-family: var(--font-serif); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; }
+.book[data-lang="en"] .directory-volume { padding-top: 1.5px; letter-spacing: 0.08em; text-transform: uppercase; }
 .directory-group-head h3 { margin: 0; color: #302017; font-family: var(--font-serif); font-size: 1.28rem; font-weight: 700; line-height: 1.4; letter-spacing: -0.015em; }
 .directory-group-count { color: #80664f; font-family: var(--font-serif); font-size: 0.76rem; line-height: 1.6; font-variant-numeric: tabular-nums; }
 .directory-blurb { margin: 8px 0 11px; color: #735b46; font-family: var(--font-serif); font-size: 0.83rem; line-height: 1.72; }

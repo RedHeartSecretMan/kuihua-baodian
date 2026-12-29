@@ -24,8 +24,6 @@
 .copy-btn:active { transform: translateY(0); }
 .copy-btn:disabled { cursor: default; }
 .copy-btn .icon { width: 15px; height: 15px; }
-.copy-btn .copy-label { padding-top: 1px; }
-.book[data-lang="en"] .copy-btn .copy-label { padding-top: 0; }
 .copy-btn .icon-check { display: none; }
 .copy-btn .icon-chevron { width: 12px; height: 12px; margin-left: -1px; color: #91775e; stroke-width: 2; transition: transform 160ms ease, color 150ms ease; }
 .copy-btn[aria-expanded="true"] .icon-chevron { transform: rotate(180deg); }
@@ -64,8 +62,8 @@
   border: 1px solid var(--line-soft);
   border-radius: 7px;
 }
-.moves-nav-label { flex: none; padding-top: 1px; color: var(--cinnabar-deep); font-family: var(--font-serif); font-size: 0.76rem; font-weight: 700; line-height: 1.2; letter-spacing: 0.12em; white-space: nowrap; }
-.book[data-lang="en"] .moves-nav-label { padding-top: 0; letter-spacing: 0.06em; text-transform: uppercase; }
+.moves-nav-label { flex: none; color: var(--cinnabar-deep); font-family: var(--font-serif); font-size: 0.76rem; font-weight: 700; line-height: 1.2; letter-spacing: 0.12em; white-space: nowrap; }
+.book[data-lang="en"] .moves-nav-label { padding-top: 1.5px; letter-spacing: 0.06em; text-transform: uppercase; }
 .moves-nav-rail { position: relative; display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1 1 auto; }
 .moves-nav-arrow {
   flex: none;
@@ -105,7 +103,7 @@
   align-items: center;
   max-width: min(270px, 68vw);
   min-height: 32px;
-  padding: 1px 10px 0;
+  padding: 0 10px;
   overflow: hidden;
   color: #4b3527;
   background: #fffaf0;
@@ -117,7 +115,6 @@
   text-align: left;
   cursor: pointer;
 }
-.book[data-lang="en"] .move-jump { padding: 0 10px; }
 .move-jump-text {
   display: block;
   min-width: 0;
@@ -187,7 +184,7 @@
   justify-content: center;
   min-width: 32px;
   height: 100%;
-  padding: 1px 8px 0;
+  padding: 0 8px;
   color: #bfa374;
   background: transparent;
   border: 0;
@@ -201,7 +198,7 @@
   transition: color 150ms ease, background-color 150ms ease;
 }
 .lang-opt[lang="en"] {
-  padding-top: 0;
+  padding-top: 1.5px;
   font-family: var(--font-english);
   font-size: 0.75rem;
   font-weight: 700;
