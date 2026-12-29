@@ -30,10 +30,10 @@ test('the book is one cover, one directory and 25 one-master leaves', () => {
   assert.equal(count(/class="page-scroll[^"]*" tabindex="-1"/g), 27);
 });
 
-test('the cover keeps its approved copy, volume guide and aligned actions', () => {
-  assert.match(html, /<p class="cover-sub">群侠 · 心法录<\/p>/);
-  assert.match(html, /<p class="cover-meta">收录 贰拾伍 位宗师 · 捌拾壹 式秘技 · 中英对照<\/p>/);
-  assert.match(html, /<h1 id="book-title">葵花宝典<\/h1>/);
+test('the cover keeps its streamlined copy, volume guide and centered primary CTA', () => {
+  assert.match(html, /<h1 id="book-title" data-en="Kuihua Baodian">葵花宝典<\/h1>/);
+  assert.match(html, /<p class="cover-meta" data-en="25 Masters · 81 Prompts · Bilingual">25 位宗师 · 81 式秘技 · 中英对照<\/p>/);
+  assert.doesNotMatch(html, /class="cover-sub"/);
   const cards = [...html.matchAll(/class="volume-card"[^>]*>([\s\S]*?)<\/a>/g)].map((match) => match[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim());
   assert.equal(cards.length, 4);
   assert.match(cards[0], /工程交付/);
@@ -45,21 +45,20 @@ test('the cover keeps its approved copy, volume guide and aligned actions', () =
   assert.match(cards[3], /知识与表达/);
   assert.match(cards[3], /7 位 · 23 式/);
   const tools = html.match(/<div class="cover-tools">[\s\S]*?<\/div>/)[0];
-  assert.deepEqual([...tools.matchAll(/<button[^>]*>([\s\S]*?)<\/button>/g)].map((match) => match[1].trim()), ['开卷研读', '宗师名录', '检索全书']);
-  assert.match(html, /<button class="open-book" type="button" data-goto="theo">开卷研读<\/button>/);
-  assert.match(html, /<button class="front-link" type="button" data-goto="directory">宗师名录<\/button>/);
-  assert.match(html, /<button class="search-link" id="open-search" type="button" data-open-search>检索全书<\/button>/);
-  assert.match(html, /Equal outer widths keep the middle directory action on the page axis/);
-  assert.match(html, /\.cover-tools \.open-book, \.cover-tools \.search-link \{ min-width: 124px; \}/);
-  assert.match(html, /\.cover-tools \.open-book, \.cover-tools \.search-link \{ min-width: 102px;/);
-  assert.match(html, /\.cover-tools \.open-book, \.cover-tools \.search-link \{ min-width: 90px;/);
+  assert.deepEqual([...tools.matchAll(/<button[^>]*>([\s\S]*?)<\/button>/g)].map((match) => match[1].trim()), ['宗师名录', '开卷研读', '检索全书']);
+  assert.match(html, /<button class="front-link" type="button" data-goto="directory" data-en="Directory">宗师名录<\/button>/);
+  assert.match(html, /<button class="open-book" type="button" data-goto="theo" data-en="Open Book">开卷研读<\/button>/);
+  assert.match(html, /<button class="search-link" id="open-search" type="button" data-open-search data-en="Search">检索全书<\/button>/);
+  assert.match(html, /Equal outer widths keep the centered Open Book CTA on the page axis/);
+  assert.match(html, /\.cover-tools \.front-link, \.cover-tools \.search-link \{ min-width: 124px; \}/);
+  assert.match(html, /\.book\[data-lang="en"\] \.cover-tools \.front-link,\s*\.book\[data-lang="en"\] \.cover-tools \.search-link \{ min-width: 132px; \}/);
 });
 
 test('every prompt has both languages, original tags, copy choices, date, source and unified footer signal', () => {
   assert.equal(count(/<article class="prompt(?:\s+is-folded)?"/g), 81);
   assert.equal(count(/class="body zh"/g), 81);
   assert.equal(count(/class="body en"/g), 81);
-  assert.equal(count(/class="lang-tag is-orig">原文<\/span>/g), 81);
+  assert.equal(count(/class="lang-tag is-orig"[^>]*>原文<\/span>/g), 81);
   assert.equal(count(/class="copy-btn"/g), 81);
   assert.equal(count(/class="copy-menu"/g), 81);
   assert.equal(count(/class="copy-option"/g), 162);
@@ -72,22 +71,28 @@ test('every prompt has both languages, original tags, copy choices, date, source
   assert.equal(count(/class="prompt-fold-btn"/g), 5);
   assert.equal(count(/data-copy-lang="zh"/g), 81);
   assert.equal(count(/data-copy-lang="en"/g), 81);
+  assert.doesNotMatch(html, /发布于 <time/);
   assert.equal(new Set([...html.matchAll(/id="(prompt-[^"]+)"/g)].map((match) => match[1])).size, 81);
   assert.equal(new Set([...html.matchAll(/id="(copy-btn-[^"]+)"/g)].map((match) => match[1])).size, 81);
 });
 
-test('dossiers, in-page nav, directory, trends and authority voices are present', () => {
+test('dossiers, in-page nav, directory, trends and authority voices are streamlined and intact', () => {
   assert.equal(count(/class="master-dossier"/g), 25);
   assert.equal(count(/class="dossier-principles"/g), 25);
   assert.equal(count(/class="dossier-bio"/g), 25);
+  assert.equal(count(/class="dossier-school"/g), 25);
+  assert.equal(count(/class="dossier-count"/g), 25);
+  assert.doesNotMatch(html, /class="origin-note"|class="dossier-label"|class="dossier-recent"/);
+  assert.doesNotMatch(html, /class="directory-kicker"|class="directory-lead"|class="trend-kicker"|class="search-kicker"/);
   assert.equal(count(/class="moves-nav"/g), 16);
   assert.equal(count(/class="move-jump"/g), 72);
-  assert.match(html, /class="moves-nav-label">招式目录</);
+  assert.match(html, /class="moves-nav-label" data-en="Moves">招式目录</);
   assert.doesNotMatch(html, /本页招式/);
   assert.equal(count(/class="directory-item"/g), 25);
   assert.equal(count(/class="trend-card"/g), 5);
   assert.equal(count(/class="voice-item"/g), 6);
   assert.equal(count(/class="leaf editorial-leaf" id="directory"/g), 1);
+  assert.equal(count(/id="home-page"/g), 1);
   assert.equal(count(/id="back-top"/g), 1);
   assert.ok(html.indexOf('class="directory-groups"') < html.indexOf('class="trend-board"'), 'directory names precede the trend board');
   assert.match(html, /Anthropic 官方文档/);
@@ -96,31 +101,68 @@ test('dossiers, in-page nav, directory, trends and authority voices are present'
   assert.match(html, /Microsoft Research/);
 });
 
-test('browser tab titles put the book name first', () => {
-  assert.match(html, /document\.title = isCover \? coverTitle : `葵花宝典 · \$\{page\.dataset\.title\}`;/);
-  assert.doesNotMatch(html, /\$\{page\.dataset\.title\} · 葵花宝典/);
-  assert.match(html, /<title>葵花宝典 · 群侠心法录<\/title>/);
-  assert.match(html, /const coverTitle = "葵花宝典 · 群侠心法录";/);
-  assert.match(html, /data-title="Thibault Sottiaux"/);
+test('English locale has 100% parity and no leaked CJK text in data-en attributes', () => {
+  const book = JSON.parse(read('src/data/book.json'));
+  const enBook = JSON.parse(read('src/data/en/book.json'));
+  assert.equal(Object.keys(enBook.volumes).length, book.volumes.length);
+  assert.equal(Object.keys(enBook.trends).length, book.trends.length);
+  assert.equal(enBook.voices.length, book.voices.length);
+
+  for (const vol of book.volumes) {
+    const masters = JSON.parse(read(`src/data/masters/${vol.file}`));
+    const enMasters = JSON.parse(read(`src/data/en/${vol.file}`));
+    assert.equal(Object.keys(enMasters).length, masters.length);
+    for (const m of masters) {
+      const em = enMasters[m.id];
+      assert.ok(em, `missing en master ${m.id}`);
+      assert.equal(em.bio.length, m.bio.length);
+      assert.equal(em.principles.length, m.principles.length);
+      assert.equal(Boolean(em.quote), Boolean(m.quote));
+      assert.equal(Object.keys(em.moves).length, m.moves.length);
+      for (const mv of m.moves) {
+        assert.ok(em.moves[mv.id]?.title, `missing en title for ${mv.id}`);
+        if (mv.note) assert.ok(em.moves[mv.id]?.note, `missing en note for ${mv.id}`);
+      }
+    }
+  }
+
+  const allowedNames = /数字生命卡兹克|宝玉的分享|宝玉|歸藏|AIZ小朱/g;
+  const attrRe = /\bdata-en(?:-(?:aria|placeholder|title))?="([^"]*)"/g;
+  const leaked = [];
+  for (const match of html.matchAll(attrRe)) {
+    const cleaned = match[1].replace(allowedNames, '');
+    if (/[\u4e00-\u9fff]/.test(cleaned)) leaked.push(match[1].slice(0, 80));
+  }
+  assert.deepEqual(leaked, [], `unexpected CJK in data-en attributes: ${JSON.stringify(leaked)}`);
 });
 
-test('the approved silent UI, grid axis geometry and clean CSS are preserved', () => {
+test('browser tab titles put the book name first in both languages', () => {
+  assert.match(html, /isEn \? `Kuihua Baodian · \$\{page\.dataset\.titleEn \|\| page\.dataset\.title\}` : `葵花宝典 · \$\{page\.dataset\.title\}`/);
+  assert.match(html, /<title>葵花宝典 · 群侠心法录<\/title>/);
+  assert.match(html, /const coverTitleZh = "葵花宝典 · 群侠心法录";/);
+  assert.match(html, /const coverTitleEn = "Kuihua Baodian · The Sunflower Manual";/);
+  assert.match(html, /data-title="Thibault Sottiaux"/);
+  assert.match(html, /data-title-en="Kazik"/);
+});
+
+test('the approved silent UI, token-based language fonts, and clean CSS are preserved', () => {
   assert.equal(count(/<use href="#i-arrow-(?:left|right)"/g), 0);
   assert.equal(count(/<symbol id="i-arrow-(?:left|right)"/g), 0);
-  assert.equal(count(/class="creed-tag">心法</g), 25);
+  assert.equal(count(/class="creed-tag" data-en="Creed">心法</g), 25);
   assert.doesNotMatch(html, /\.cover-roster\b/);
+  assert.match(html, /html\[lang="en"\] \{\s*--font-serif: var\(--font-english\);\s*\}/);
   assert.match(html, /id="book" data-page="cover" data-lang="zh"/);
   assert.match(html, /id="lang-switch"/);
   assert.match(html, /data-lang-choice="zh" aria-pressed="true"/);
   assert.match(html, /data-lang-choice="en" lang="en" aria-pressed="false"/);
-  assert.match(html, /\.book\[data-page="cover"\] \.book-bar \{[^}]*justify-content: center;/);
-  assert.match(html, /\.book\[data-page="cover"\] \.book-bar \.page-btn \{ display: none; \}/);
+  assert.match(html, /\.book\[data-page="cover"\] \.book-bar \.bar-start,\s*\.book\[data-page="cover"\] \.book-bar \.page-btn \{ display: none; \}/);
   assert.match(html, /scrollbar-width: none !important/);
   assert.match(html, /\.page-scroll::-webkit-scrollbar/);
   assert.match(html, /\.moves-nav-list::-webkit-scrollbar/);
   assert.match(html, /\.search-results::-webkit-scrollbar/);
   assert.match(html, /id="bar-search"[^>]*data-open-search/);
-  assert.match(html, /@media \(min-width: 641px\)[\s\S]*?min-width: 124px/);
+  assert.doesNotMatch(html, /text-decoration-style:\s*dotted/);
+  assert.doesNotMatch(html, /dataset\.enHtml|innerHTML/);
 });
 
 test('attribution corrections, clipboard hygiene and editorial cleanup are not lost', () => {
@@ -141,7 +183,7 @@ test('attribution corrections, clipboard hygiene and editorial cleanup are not l
 test('the book is self-contained and has a centered branded favicon', () => {
   const favicon = read('favicon.svg');
   assert.match(html, /<link rel="icon" href="\.\/favicon\.svg" type="image\/svg\+xml">/);
-  assert.match(html, /<meta name="version" content="0\.1\.0">/);
+  assert.match(html, /<meta name="version" content="0\.1\.1">/);
   assert.match(html, /<link rel="canonical" href="https:\/\/redheartsecretman\.github\.io\/kuihua-baodian\/">/);
   assert.match(html, /property="og:title" content="葵花宝典 · 群侠心法录"/);
   assert.match(html, /property="og:image" content="https:\/\/redheartsecretman\.github\.io\/kuihua-baodian\/docs\/preview\.jpg"/);

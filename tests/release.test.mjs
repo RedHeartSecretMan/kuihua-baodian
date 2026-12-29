@@ -17,11 +17,11 @@ const notice = read('NOTICE');
 const favicon = read('favicon.svg');
 
 test('release version matches VERSION, page metadata, changelog and both READMEs', () => {
-  assert.equal(version, '0.1.0');
+  assert.equal(version, '0.1.1');
   assert.match(html, new RegExp(`<meta name="version" content="${version.replace(/\./g, '\\.')}">`));
   assert.match(changelog, new RegExp(`^## ${version.replace(/\./g, '\\.')} —`, 'm'));
-  assert.match(readme, /当前版本是 \*\*0\.1\.0\*\*/);
-  assert.match(readmeEn, /current release is \*\*0\.1\.0\*\*/i);
+  assert.match(readme, /当前版本是 \*\*0\.1\.1\*\*/);
+  assert.match(readmeEn, /current release is \*\*0\.1\.1\*\*/i);
   assert.match(readme, /\[`CHANGELOG\.md`\]\(CHANGELOG\.md\)/);
   assert.match(readmeEn, /\[`CHANGELOG\.md`\]\(CHANGELOG\.md\)/);
   assert.doesNotMatch(changelog, /发布于|2026-12-\d{2}/);

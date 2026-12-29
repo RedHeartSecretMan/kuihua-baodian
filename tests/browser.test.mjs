@@ -13,7 +13,7 @@ const MASTER_KEYS = [
   'karpathy', 'kazik', 'emollick', 'baoyu', 'guizang', 'janestreet', 'alexalbert',
 ];
 
-test('real-browser regression', { timeout: 180000 }, async (t) => {
+test('real-browser regression', { timeout: 240000 }, async (t) => {
   const chrome = findChrome();
   if (!chrome) {
     t.skip('No system Chrome found; set CHROME_PATH to run the browser regression.');
@@ -72,52 +72,83 @@ test('real-browser regression', { timeout: 180000 }, async (t) => {
       await sleep(80);
     });
 
-    await t.test('cover axis, 3-col book bar, optical alignment, single-line footers and touch targets', async () => {
+    await t.test('cover axis, home button, 3-col book bar, optical alignment, single-line footers and touch targets', async () => {
       const cover = await evaluate(`(() => {
-        const rect = (el) => { const r = el.getBoundingClientRect(); return { left: r.left, right: r.right, top: r.top, width: r.width, height: r.height, center: r.left + r.width / 2, cy: r.top + r.height / 2 }; };
-        const range = document.createRange(); range.selectNodeContents(document.getElementById('page-progress'));
-        const tr = range.getBoundingClientRect();
-        const buttons = [...document.querySelectorAll('.cover-tools button')].map((b) => ({ text: b.textContent.trim(), ...rect(b) }));
+        const rect = (el) => { const r = el.getBoundingClientRect(); return { left: r.left, right: r.right, top: r.top, width: r.width, height: r.height, center: r.left + r.width / 2 }; };
+        const buttons = [...document.querySelectorAll('.cover-tools button')].map((b) => ({ text: b.textContent.trim(), cls: b.className, ...rect(b) }));
         const ps = document.querySelector('#cover .page-scroll');
         return {
           bookCenter: rect(document.getElementById('book')).center,
-          labelCenter: tr.left + tr.width / 2,
           middleCenter: buttons[1].center,
           buttons,
-          progressDisplay: getComputedStyle(document.getElementById('page-progress')).display,
-          progressText: document.getElementById('page-progress').textContent,
-          visibleNavButtons: [...document.querySelectorAll('.book-bar .page-btn, #index-link, #bar-search')].filter((b) => getComputedStyle(b).display !== 'none').length,
+          visibleNavControls: [...document.querySelectorAll('.book-bar .page-btn, #page-progress, #index-link, #bar-search')].filter((b) => getComputedStyle(b).display !== 'none').length,
           visibleLangOpts: [...document.querySelectorAll('#lang-switch .lang-opt')].filter((b) => getComputedStyle(b).display !== 'none').length,
           pageScrollGap: ps.offsetWidth - ps.clientWidth,
           docGap: document.documentElement.offsetWidth - document.documentElement.clientWidth,
         };
       })()`);
-      assert.ok(Math.abs(cover.middleCenter - cover.labelCenter) < 0.6, JSON.stringify(cover));
-      assert.ok(Math.abs(cover.middleCenter - cover.bookCenter) < 0.6);
-      assert.ok(Math.abs(cover.buttons[0].width - cover.buttons[2].width) < 0.6);
+      assert.deepEqual(cover.buttons.map((b) => b.text), ['宗师名录', '开卷研读', '检索全书']);
+      assert.equal(cover.buttons[1].cls, 'open-book');
+      assert.ok(Math.abs(cover.middleCenter - cover.bookCenter) < 0.6, JSON.stringify(cover));
+      assert.ok(Math.abs(cover.buttons[0].width - cover.buttons[2].width) < 0.6, JSON.stringify(cover));
       assert.ok(cover.buttons.every((button) => Math.abs(button.top - cover.buttons[0].top) < 0.6));
-      assert.equal(cover.progressDisplay, 'block');
-      assert.equal(cover.progressText, '卷首 · 群侠名录');
-      assert.equal(cover.visibleNavButtons, 0);
+      assert.equal(cover.visibleNavControls, 0);
       assert.equal(cover.visibleLangOpts, 2);
       assert.equal(cover.pageScrollGap, 0);
       assert.equal(cover.docGap, 0);
 
-      // Check 3-col book-bar exact center across directory, theo, and alexalbert
-      const barDeltas = [];
+      // Check Home button visibility, far-edge coordinate stability and .bar-end order across cover, directory, theo & alexalbert
+      const coverLangRect = await evaluate(`(() => { const r = document.getElementById('lang-switch').getBoundingClientRect(); return { left: r.left, right: r.right }; })()`);
+      const barStates = [];
       for (const id of ['directory', 'theo', 'alexalbert']) {
         await evaluate(`window.Kuihua.showPage(${JSON.stringify(id)}, { push: false, direction: 0, animate: false }); true`);
         await sleep(30);
-        const delta = await evaluate(`(() => {
+        const st = await evaluate(`(() => {
           const b = document.getElementById('book').getBoundingClientRect();
           const p = document.querySelector('.book-position').getBoundingClientRect();
-          return Math.abs((p.left + p.width / 2) - (b.left + b.width / 2));
+          const home = document.getElementById('home-page').getBoundingClientRect();
+          const next = document.getElementById('next-page').getBoundingClientRect();
+          const lang = document.getElementById('lang-switch').getBoundingClientRect();
+          return {
+            delta: Math.abs((p.left + p.width / 2) - (b.left + b.width / 2)),
+            homeHidden: document.getElementById('home-page').hidden,
+            prevHidden: document.getElementById('prev-page').hidden,
+            indexHidden: document.getElementById('index-link').hidden,
+            searchHidden: document.getElementById('bar-search').hidden,
+            homeLeft: home.left,
+            nextRight: next.right,
+            langLeft: lang.left,
+            langRight: lang.right,
+          };
         })()`);
-        barDeltas.push({ id, delta });
+        barStates.push({ id, ...st });
       }
-      assert.ok(barDeltas.every((item) => item.delta < 0.6), JSON.stringify(barDeltas));
+      assert.ok(barStates.every((item) => item.delta < 0.6), JSON.stringify(barStates));
+      assert.ok(barStates.every((item) => item.nextRight < item.langLeft), JSON.stringify(barStates));
+      assert.ok(barStates.every((item) => Math.abs(item.langLeft - coverLangRect.left) < 0.6 && Math.abs(item.langRight - coverLangRect.right) < 0.6), JSON.stringify({ coverLangRect, barStates }));
+      assert.ok(barStates.every((item) => Math.abs(item.homeLeft - barStates[0].homeLeft) < 0.6), JSON.stringify(barStates));
+      assert.equal(barStates[0].homeHidden, false);
+      assert.equal(barStates[0].prevHidden, true);
+      assert.equal(barStates[0].indexHidden, true);
+      assert.equal(barStates[0].searchHidden, false);
+      assert.equal(barStates[1].homeHidden, false);
+      assert.equal(barStates[1].prevHidden, false);
+      assert.equal(barStates[1].indexHidden, false);
 
-      // Check optical vertical alignment inside prompt-head, moves-nav, search-head, master-creed, prompt-foot, directory-tools and ellipsis
+      // Clicking #home-page returns to #cover from any master page
+      await evaluate(`document.getElementById('home-page').click(); true`);
+      await sleep(60);
+      assert.equal(await evaluate(`document.getElementById('book').dataset.page`), 'cover');
+
+      // ArrowLeft on #directory still returns to #cover even though #prev-page is hidden
+      await evaluate(`window.Kuihua.showPage('directory', { push: false, direction: 0, animate: false }); true`);
+      await sleep(40);
+      await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'ArrowLeft', code: 'ArrowLeft', windowsVirtualKeyCode: 37 });
+      await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'ArrowLeft', code: 'ArrowLeft', windowsVirtualKeyCode: 37 });
+      await sleep(60);
+      assert.equal(await evaluate(`document.getElementById('book').dataset.page`), 'cover');
+
+      // Optical vertical alignment checks inside emilkowalski, directory, theo & search-bar
       await evaluate(`window.Kuihua.showPage('emilkowalski', { push: false, direction: 0, animate: false }); true`);
       await sleep(40);
       const emilAlign = await evaluate(`(() => {
@@ -135,7 +166,7 @@ test('real-browser regression', { timeout: 180000 }, async (t) => {
         const foot = document.querySelector('#prompt-emilkowalski-01 .prompt-foot');
         const footItems = [
           foot.querySelector('.prompt-recent'),
-          foot.querySelector('span:not(.prompt-recent):not(.foot-dot):not(.prompt-signal)'),
+          foot.querySelector('time'),
           foot.querySelector('.foot-dot'),
           foot.querySelector('a'),
           foot.querySelector('a .icon'),
@@ -153,19 +184,15 @@ test('real-browser regression', { timeout: 180000 }, async (t) => {
       await sleep(40);
       const dirAlign = await evaluate(`(() => {
         const cy = (el) => { const r = el.getBoundingClientRect(); return r.top + r.height / 2; };
-        const ts = document.querySelector('.directory-tools > span');
-        const kbd = ts.querySelector('kbd');
-        const rg = document.createRange();
-        rg.setStart(ts.firstChild, 0);
-        rg.setEnd(ts.firstChild, ts.firstChild.length);
-        const tr = rg.getBoundingClientRect();
+        const btn = document.querySelector('.directory-search-btn');
+        const kbd = btn.querySelector('kbd');
         return {
-          kbdDisplay: getComputedStyle(kbd).display,
-          kbdDy: Math.abs(cy(kbd) - (tr.top + tr.height / 2)),
+          headDy: Math.abs(cy(document.getElementById('directory-title')) - cy(btn)),
+          kbdDy: Math.abs(cy(kbd) - cy(btn)),
         };
       })()`);
-      assert.equal(dirAlign.kbdDisplay, 'inline-flex', JSON.stringify(dirAlign));
-      assert.ok(dirAlign.kbdDy < 1.2, JSON.stringify(dirAlign));
+      assert.ok(dirAlign.headDy < 1.0, JSON.stringify(dirAlign));
+      assert.ok(dirAlign.kbdDy < 1.0, JSON.stringify(dirAlign));
 
       await evaluate(`window.Kuihua.showPage('theo', { push: false, direction: 0, animate: false }); true`);
       await sleep(40);
@@ -178,13 +205,13 @@ test('real-browser regression', { timeout: 180000 }, async (t) => {
         const ellipsisStyleOk = jumpTexts.length > 0 && jumpTexts.every((el) => getComputedStyle(el).textOverflow === 'ellipsis');
         const ellipsisTruncated = jumpTexts.some((el) => el.scrollWidth > el.clientWidth);
         document.getElementById('bar-search').click();
-        const closeDy = Math.abs(cy(document.getElementById('search-close')) - cy(document.querySelector('.search-head')));
+        const searchDy = Math.abs(cy(document.getElementById('search-close')) - cy(document.getElementById('search-input')));
         document.getElementById('search-close').click();
-        return { noDy, navDy, closeDy, ellipsisStyleOk, ellipsisTruncated };
+        return { noDy, navDy, searchDy, ellipsisStyleOk, ellipsisTruncated };
       })()`);
       assert.ok(align.noDy < 1.0, JSON.stringify(align));
       assert.ok(align.navDy < 1.0, JSON.stringify(align));
-      assert.ok(align.closeDy < 1.0, JSON.stringify(align));
+      assert.ok(align.searchDy < 1.0, JSON.stringify(align));
       assert.equal(align.ellipsisStyleOk, true, JSON.stringify(align));
       assert.equal(align.ellipsisTruncated, true, JSON.stringify(align));
 
@@ -208,17 +235,21 @@ test('real-browser regression', { timeout: 180000 }, async (t) => {
       assert.ok(navSlide.afterNext.scrollLeft > 100 && !navSlide.afterNext.prevHidden, JSON.stringify(navSlide));
       assert.ok(navSlide.afterPrev.scrollLeft < navSlide.afterNext.scrollLeft, JSON.stringify(navSlide));
 
-      // Verify ALL 81 prompt-foot rows stay single-line at 1440px and 1024px
-      for (const width of [1440, 1024]) {
-        await setViewport(width, 900, { mobile: false });
-        const wrapped = [];
-        for (const key of MASTER_KEYS) {
-          await evaluate(`window.Kuihua.showPage(${JSON.stringify(key)}, { push: false, direction: 0, animate: false }); true`);
-          const rows = await evaluate(`[...document.querySelectorAll('#${key} footer.prompt-foot')].map((f) => ({ id: f.closest('.prompt').id, h: Math.round(f.getBoundingClientRect().height * 10) / 10 }))`);
-          rows.forEach((row) => { if (row.h > 46) wrapped.push({ width, ...row }); });
+      // Verify ALL 81 prompt-foot rows stay single-line at 1440px and 1024px in BOTH zh and en
+      for (const lang of ['zh', 'en']) {
+        await evaluate(`window.Kuihua.setLang(${JSON.stringify(lang)}, { persist: false, announce: false }); true`);
+        for (const width of [1440, 1024]) {
+          await setViewport(width, 900, { mobile: false });
+          const wrapped = [];
+          for (const key of MASTER_KEYS) {
+            await evaluate(`window.Kuihua.showPage(${JSON.stringify(key)}, { push: false, direction: 0, animate: false }); true`);
+            const rows = await evaluate(`[...document.querySelectorAll('#${key} footer.prompt-foot')].map((f) => ({ id: f.closest('.prompt').id, h: Math.round(f.getBoundingClientRect().height * 10) / 10 }))`);
+            rows.forEach((row) => { if (row.h > 46) wrapped.push({ lang, width, ...row }); });
+          }
+          assert.deepEqual(wrapped, [], `prompt-foot wrapped (${lang}, ${width}px): ${JSON.stringify(wrapped)}`);
         }
-        assert.deepEqual(wrapped, [], `prompt-foot wrapped at ${width}px: ${JSON.stringify(wrapped)}`);
       }
+      await evaluate(`window.Kuihua.setLang('zh', { persist: false, announce: false }); true`);
       await setViewport(1440, 900, { mobile: false });
 
       // Mobile touch targets at 390x844
@@ -246,15 +277,22 @@ test('real-browser regression', { timeout: 180000 }, async (t) => {
         button.click();
         const option = document.querySelector('#kazik .copy-option');
         const optionHeight = h(option);
-        const menuUp = option.closest('.copy-menu').classList.contains('is-up');
         button.click();
-        const heights = { copy: h(button), option: optionHeight, index: h(document.getElementById('index-link')), search: h(document.getElementById('bar-search')), next: h(document.getElementById('next-page')) };
-        return { heights, psGap: ps.offsetWidth - ps.clientWidth, navGap: nav.offsetWidth - nav.clientWidth, progress: document.getElementById('page-progress').textContent, menuUp };
+        const heights = {
+          copy: h(button),
+          option: optionHeight,
+          home: h(document.getElementById('home-page')),
+          prev: h(document.getElementById('prev-page')),
+          index: h(document.getElementById('index-link')),
+          search: h(document.getElementById('bar-search')),
+          next: h(document.getElementById('next-page')),
+        };
+        return { heights, psGap: ps.offsetWidth - ps.clientWidth, navGap: nav.offsetWidth - nav.clientWidth, progress: document.getElementById('page-progress').textContent };
       })()`);
       assert.ok(Object.values(touch.heights).every((height) => height >= 44), JSON.stringify(touch));
       assert.equal(touch.psGap, 0);
       assert.equal(touch.navGap, 0);
-      assert.match(touch.progress, /20 \/ 25/);
+      assert.equal(touch.progress, '20 / 25');
       await setViewport(1440, 900, { mobile: false });
       await evaluate(`window.Kuihua.showPage('cover', { push: false, direction: 0, animate: false }); true`);
       await sleep(80);
@@ -359,7 +397,7 @@ test('real-browser regression', { timeout: 180000 }, async (t) => {
       assert.equal(state.hidden, false);
       assert.equal(state.focus, 'search-input');
       assert.equal(state.results, 81);
-      assert.match(state.meta, /全书 81 式/);
+      assert.match(state.meta, /81 式/);
       assert.equal(state.inert, true);
 
       // Expanded index hits directory aliases, handles and roles
@@ -471,7 +509,6 @@ test('real-browser regression', { timeout: 180000 }, async (t) => {
 
     await t.test('keyboard scroll after flip, deep link, directory back-to-top and history', async () => {
       await navigate(`${target}#cover`);
-      // Flip with ArrowRight twice to #theo, then PageDown must scroll immediately!
       await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'ArrowRight', code: 'ArrowRight', windowsVirtualKeyCode: 39 });
       await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'ArrowRight', code: 'ArrowRight', windowsVirtualKeyCode: 39 });
       await sleep(80);
@@ -489,7 +526,7 @@ test('real-browser regression', { timeout: 180000 }, async (t) => {
       await evaluate(`document.querySelector('.open-book').click(); true`);
       await sleep(120);
       let state = await evaluate(`({ page: document.getElementById('book').dataset.page, progress: document.getElementById('page-progress').textContent, next: document.getElementById('next-label').textContent })`);
-      assert.deepEqual(state, { page: 'theo', progress: '宗师谱 · 1 / 25', next: '下一页' });
+      assert.deepEqual(state, { page: 'theo', progress: '1 / 25', next: '下一页' });
 
       await evaluate(`document.getElementById('next-page').click(); true`);
       await sleep(80);
@@ -499,7 +536,7 @@ test('real-browser regression', { timeout: 180000 }, async (t) => {
       await evaluate(`document.getElementById('prev-page').click(); true`);
       await sleep(80);
       state = await evaluate(`({ page: document.getElementById('book').dataset.page, progress: document.getElementById('page-progress').textContent, next: document.getElementById('next-label').textContent, indexHidden: document.getElementById('index-link').hidden, listBeforeTrend: Boolean(document.querySelector('.directory-groups').compareDocumentPosition(document.querySelector('.trend-board')) & Node.DOCUMENT_POSITION_FOLLOWING) })`);
-      assert.deepEqual(state, { page: 'directory', progress: '目录 · 25 位宗师 · 81 式', next: '开始研读', indexHidden: true, listBeforeTrend: true });
+      assert.deepEqual(state, { page: 'directory', progress: '目录', next: '开始研读', indexHidden: true, listBeforeTrend: true });
 
       // Directory back-to-top appears after scrolling > 520px
       const dirBt = await evaluate(`(() => {
@@ -534,7 +571,7 @@ test('real-browser regression', { timeout: 180000 }, async (t) => {
       await sleep(150);
       assert.equal(await evaluate(`document.getElementById('book').dataset.page`), 'directory');
 
-      await evaluate(`document.getElementById('prev-page').click(); true`);
+      await evaluate(`document.getElementById('home-page').click(); true`);
       await sleep(80);
       await evaluate(`document.querySelector('.volume-card[data-volume="expression"]').click(); true`);
       await sleep(120);
@@ -551,43 +588,58 @@ test('real-browser regression', { timeout: 180000 }, async (t) => {
       assert.equal(deep.target, 1);
     });
 
-    await t.test('default reading language switch (zh/en) updates order, borders, copy focus, search and persistence', async () => {
-      await navigate(`${target}#theo`);
+    await t.test('full-site English switch updates cover, directory, masters, copy, fold, search and persistence', async () => {
+      await navigate(`${target}#cover`);
       await sleep(80);
-      const initial = await evaluate(`(() => {
-        const card = document.getElementById('prompt-theo-01');
-        const zh = card.querySelector('.version.zh');
-        const en = card.querySelector('.version.en');
-        const btn = document.getElementById('copy-btn-theo-01');
-        btn.click();
-        const menu = document.getElementById('copy-menu-theo-01');
-        const firstOpt = menu.querySelector('.copy-option').dataset.copyLang;
-        const focusedOpt = document.activeElement.dataset.copyLang;
-        btn.click();
-        document.getElementById('bar-search').click();
-        const input = document.getElementById('search-input');
-        input.value = 'Claude Code';
-        input.dispatchEvent(new Event('input', { bubbles: true }));
-        const snippet = document.querySelector('.search-result .search-result-snippet')?.textContent || '';
-        document.getElementById('search-close').click();
-        return {
-          lang: document.getElementById('book').dataset.lang,
-          zhLeft: zh.getBoundingClientRect().left,
-          enLeft: en.getBoundingClientRect().left,
-          firstOpt,
-          focusedOpt,
-          hasZhSnippet: /[\u4e00-\u9fff]/.test(snippet),
-        };
-      })()`);
-      assert.equal(initial.lang, 'zh');
-      assert.ok(initial.zhLeft < initial.enLeft, JSON.stringify(initial));
-      assert.equal(initial.firstOpt, 'zh');
-      assert.equal(initial.focusedOpt, 'zh');
-      assert.equal(initial.hasZhSnippet, true, JSON.stringify(initial));
-
       await evaluate(`document.querySelector('#lang-switch .lang-opt[data-lang-choice="en"]').click(); true`);
+      await sleep(80);
+      const enCover = await evaluate(`(() => ({
+        htmlLang: document.documentElement.lang,
+        bookLang: document.getElementById('book').dataset.lang,
+        title: document.title,
+        h1: document.getElementById('book-title').textContent,
+        meta: document.querySelector('.cover-meta').textContent,
+        buttons: [...document.querySelectorAll('.cover-tools button')].map((b) => b.textContent.trim()),
+        vol0: document.querySelector('.volume-card-title').textContent,
+        stored: localStorage.getItem('kuihua:lang'),
+      }))()`);
+      assert.deepEqual(enCover, {
+        htmlLang: 'en',
+        bookLang: 'en',
+        title: 'Kuihua Baodian · The Sunflower Manual',
+        h1: 'Kuihua Baodian',
+        meta: '25 Masters · 81 Prompts · Bilingual',
+        buttons: ['Directory', 'Open Book', 'Search'],
+        vol0: 'Engineering Delivery',
+        stored: 'en',
+      });
+
+      // Directory switches cleanly to English
+      await evaluate(`window.Kuihua.showPage('directory', { push: false, direction: 0, animate: false }); true`);
+      await sleep(50);
+      const enDir = await evaluate(`(() => ({
+        title: document.title,
+        h2: document.getElementById('directory-title').textContent,
+        progress: document.getElementById('page-progress').textContent,
+        home: document.getElementById('home-page').textContent.trim(),
+        kazik: document.querySelector('#directory a[data-goto="kazik"] .directory-name-text').textContent,
+        trendTitle: document.getElementById('trend-title').textContent,
+        voicesTitle: document.getElementById('voices-title').textContent,
+      }))()`);
+      assert.deepEqual(enDir, {
+        title: 'Kuihua Baodian · Master Directory',
+        h2: 'Master Directory',
+        progress: 'Directory',
+        home: 'Home',
+        kazik: 'Kazik',
+        trendTitle: 'Recent Currents',
+        voicesTitle: 'Field Notes',
+      });
+
+      // Master leaf switches fully: columns, borders, copy feedback, menu order, tab title
+      await evaluate(`window.Kuihua.showPage('theo', { push: false, direction: 0, animate: false }); true`);
       await sleep(60);
-      const switched = await evaluate(`(() => {
+      const enMaster = await evaluate(`(async () => {
         const card = document.getElementById('prompt-theo-01');
         const zh = card.querySelector('.version.zh');
         const en = card.querySelector('.version.en');
@@ -596,159 +648,162 @@ test('real-browser regression', { timeout: 180000 }, async (t) => {
         const menu = document.getElementById('copy-menu-theo-01');
         const firstOpt = menu.querySelector('.copy-option').dataset.copyLang;
         const focusedOpt = document.activeElement.dataset.copyLang;
-        btn.click();
-        document.getElementById('bar-search').click();
-        const input = document.getElementById('search-input');
-        input.value = '6 months';
-        input.dispatchEvent(new Event('input', { bubbles: true }));
-        const snippet = document.querySelector('.search-result .search-result-snippet')?.textContent || '';
-        document.getElementById('search-close').click();
+        menu.querySelector('.copy-option[data-copy-lang="en"]').click();
+        await new Promise((r) => setTimeout(r, 30));
         return {
-          lang: document.getElementById('book').dataset.lang,
-          zhPressed: document.querySelector('#lang-switch .lang-opt[data-lang-choice="zh"]').getAttribute('aria-pressed'),
-          enPressed: document.querySelector('#lang-switch .lang-opt[data-lang-choice="en"]').getAttribute('aria-pressed'),
+          title: document.title,
+          creedTag: document.querySelector('#theo .creed-tag').textContent,
+          movesLabel: document.querySelector('#theo .moves-nav-label').textContent,
+          moveNo: card.querySelector('.prompt-no').textContent,
+          moveTitle: card.querySelector('.prompt-title').textContent,
           zhLeft: zh.getBoundingClientRect().left,
           enLeft: en.getBoundingClientRect().left,
           enBorderLeft: getComputedStyle(en).borderLeftWidth,
           zhBorderLeft: getComputedStyle(zh).borderLeftWidth,
           firstOpt,
           focusedOpt,
-          snippet,
-          stored: localStorage.getItem('kuihua:lang'),
+          copiedLabel: btn.querySelector('.copy-label').textContent,
+          status: document.getElementById('copy-feedback').textContent,
+          sourceLabel: card.querySelector('.prompt-foot a span').textContent,
+          signalText: card.querySelector('.prompt-signal').textContent,
         };
       })()`);
-      assert.equal(switched.lang, 'en');
-      assert.equal(switched.zhPressed, 'false');
-      assert.equal(switched.enPressed, 'true');
-      assert.ok(switched.enLeft < switched.zhLeft, JSON.stringify(switched));
-      assert.equal(switched.enBorderLeft, '0px');
-      assert.equal(switched.zhBorderLeft, '1px');
-      assert.equal(switched.firstOpt, 'en');
-      assert.equal(switched.focusedOpt, 'en');
-      assert.match(switched.snippet, /6 months/i);
-      assert.equal(switched.stored, 'en');
+      assert.equal(enMaster.title, 'Kuihua Baodian · Theo');
+      assert.equal(enMaster.creedTag, 'Creed');
+      assert.equal(enMaster.movesLabel, 'Moves');
+      assert.equal(enMaster.moveNo, 'Move 01');
+      assert.match(enMaster.moveTitle, /retention/i);
+      assert.ok(enMaster.enLeft < enMaster.zhLeft, JSON.stringify(enMaster));
+      assert.equal(enMaster.enBorderLeft, '0px');
+      assert.equal(enMaster.zhBorderLeft, '1px');
+      assert.equal(enMaster.firstOpt, 'en');
+      assert.equal(enMaster.focusedOpt, 'en');
+      assert.equal(enMaster.copiedLabel, 'Copied');
+      assert.match(enMaster.status, /Copied English prompt/i);
+      assert.equal(enMaster.sourceLabel, 'Original Post');
+      assert.match(enMaster.signalText, /views.*likes.*bookmarks/i);
 
-      // Mobile 390x844 stacked order and border-top in English-primary mode
-      await setViewport(390, 844, { mobile: true });
-      await sleep(60);
-      const mobileEn = await evaluate(`(() => {
-        const card = document.getElementById('prompt-theo-01');
-        const zh = card.querySelector('.version.zh');
-        const en = card.querySelector('.version.en');
-        const opts = [...document.querySelectorAll('#lang-switch .lang-opt')].map((el) => el.getBoundingClientRect().height);
-        return {
-          enTop: en.getBoundingClientRect().top,
-          zhTop: zh.getBoundingClientRect().top,
-          enBorderTop: getComputedStyle(en).borderTopWidth,
-          zhBorderTop: getComputedStyle(zh).borderTopWidth,
-          optHeights: opts,
-        };
+      // Foldable long card toggle labels in English
+      await evaluate(`window.Kuihua.showPage('baoyu', { push: false, direction: 0, animate: false }); true`);
+      const foldEn = await evaluate(`(() => {
+        const btn = document.querySelector('#prompt-baoyu-02 .prompt-fold-btn');
+        const closed = btn.textContent;
+        btn.click();
+        const open = btn.textContent;
+        btn.click();
+        return { closed, open, title: document.title };
       })()`);
-      assert.ok(mobileEn.enTop < mobileEn.zhTop, JSON.stringify(mobileEn));
-      assert.equal(mobileEn.enBorderTop, '0px');
-      assert.equal(mobileEn.zhBorderTop, '1px');
-      assert.ok(mobileEn.optHeights.every((h) => h >= 44), JSON.stringify(mobileEn));
-      await setViewport(1440, 900, { mobile: false });
+      assert.deepEqual(foldEn, { closed: 'Expand full prompt', open: 'Collapse', title: 'Kuihua Baodian · Baoyu' });
 
-      // Reload persists English primary mode
+      // Reload directly into persisted English mode and verify BOTH en & zh searches work!
       await navigate(`${target}#theo`);
       await sleep(80);
-      assert.equal(await evaluate(`document.getElementById('book').dataset.lang`), 'en');
+      const reloadedEn = await evaluate(`(() => {
+        document.getElementById('bar-search').click();
+        const input = document.getElementById('search-input');
+        input.value = 'retention';
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+        const enCount = document.querySelectorAll('.search-result').length;
+        const enTitle = document.querySelector('.search-result .search-result-title')?.textContent || '';
+        const enMeta = document.getElementById('search-meta').textContent;
+        input.value = '人生意义';
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+        const zhCount = document.querySelectorAll('.search-result').length;
+        document.getElementById('search-close').click();
+        return {
+          bookLang: document.getElementById('book').dataset.lang,
+          enCount,
+          enTitle,
+          enMeta,
+          zhCount,
+        };
+      })()`);
+      assert.equal(reloadedEn.bookLang, 'en');
+      assert.ok(reloadedEn.enCount >= 1 && /retention/i.test(reloadedEn.enTitle), JSON.stringify(reloadedEn));
+      assert.match(reloadedEn.enMeta, /result/i);
+      assert.ok(reloadedEn.zhCount >= 1, JSON.stringify(reloadedEn));
 
-      // Switch back to default Chinese primary mode
+      // Switch back to default Chinese mode
       await evaluate(`document.querySelector('#lang-switch .lang-opt[data-lang-choice="zh"]').click(); true`);
-      await sleep(40);
-      assert.equal(await evaluate(`document.getElementById('book').dataset.lang`), 'zh');
-      assert.equal(await evaluate(`localStorage.getItem('kuihua:lang')`), 'zh');
+      await sleep(60);
+      const restored = await evaluate(`({ htmlLang: document.documentElement.lang, bookLang: document.getElementById('book').dataset.lang, title: document.title, home: document.getElementById('home-page').textContent.trim(), stored: localStorage.getItem('kuihua:lang') })`);
+      assert.deepEqual(restored, { htmlLang: 'zh-CN', bookLang: 'zh', title: '葵花宝典 · Theo', home: '首页', stored: 'zh' });
     });
 
-    await t.test('seven viewports, touch targets, print and invalid hashes', async () => {
+    await t.test('seven viewports in zh and en, 320px bar fit, touch targets, print and invalid hashes', async () => {
       const widths = [[1440, 900], [1366, 768], [1024, 1000], [768, 1024], [390, 844], [360, 800], [320, 700]];
-      for (const [width, height] of widths) {
-        await setViewport(width, height, { mobile: width <= 768 });
-        await evaluate(`window.Kuihua.showPage('cover', { push: false, direction: 0, animate: false }); true`);
-        await sleep(90);
-        const metrics = await evaluate(`(() => {
-          const rect = (sel) => document.querySelector(sel).getBoundingClientRect();
-          const book = rect('#book');
-          const bar = rect('.book-bar');
-          const btns = [...document.querySelectorAll('.cover-tools button')].map((b) => b.getBoundingClientRect());
-          const cards = [...document.querySelectorAll('.volume-card')].map((c) => ({ clipped: c.scrollWidth > c.clientWidth + 1 || c.scrollHeight > c.clientHeight + 1, right: c.getBoundingClientRect().right }));
-          const ps = document.querySelector('#cover .page-scroll');
-          return {
-            sw: document.documentElement.scrollWidth,
-            bookBottom: book.bottom,
-            barBottom: bar.bottom,
-            cards: cards.length,
-            clipped: cards.filter((c) => c.clipped || c.right > innerWidth + 1).length,
-            sameRow: btns.every((b) => Math.abs(b.top - btns[0].top) < 0.6),
-            outerEqual: Math.abs(btns[0].width - btns[2].width) < 0.6,
-            middleDelta: Math.abs((btns[1].left + btns[1].width / 2) - innerWidth / 2),
-            labelDelta: Math.abs((() => { const r = document.createRange(); r.selectNodeContents(document.getElementById('page-progress')); const t = r.getBoundingClientRect(); return t.left + t.width / 2; })() - innerWidth / 2),
-            progressVisible: getComputedStyle(document.getElementById('page-progress')).display !== 'none',
-            pageScrollGap: ps.offsetWidth - ps.clientWidth,
-          };
-        })()`);
-        assert.ok(metrics.sw === width, `${width}: horizontal overflow ${JSON.stringify(metrics)}`);
-        assert.ok(metrics.bookBottom <= height + 1 && metrics.barBottom <= height + 1, `${width}: book fits`);
-        assert.equal(metrics.cards, 4);
-        assert.equal(metrics.clipped, 0);
-        assert.equal(metrics.sameRow, true);
-        assert.equal(metrics.outerEqual, true);
-        assert.ok(metrics.middleDelta < 0.6 && metrics.labelDelta < 0.6, `${width}: axis ${JSON.stringify(metrics)}`);
-        assert.equal(metrics.progressVisible, true);
-        assert.equal(metrics.pageScrollGap, 0);
-        await evaluate(`window.Kuihua.showPage('directory', { push: false, direction: 0, animate: false }); true`);
-        await sleep(70);
-        const dir = await evaluate(`(() => ({ sw: document.documentElement.scrollWidth, count: document.querySelectorAll('.directory-item').length, clipped: [...document.querySelectorAll('.directory-item')].filter((a) => a.scrollWidth > a.clientWidth + 1 || a.getBoundingClientRect().right > innerWidth + 1).length }))()`);
-        assert.deepEqual(dir, { sw: width, count: 25, clipped: 0 }, `${width}: directory ${JSON.stringify(dir)}`);
-        if (width === 320) {
-          await evaluate(`window.Kuihua.showPage('kazik', { push: false, direction: 0, animate: false }); true`);
-          await sleep(70);
-          const bar320 = await evaluate(`(() => {
-            const bar = document.querySelector('.book-bar').getBoundingClientRect();
-            const items = [...document.querySelectorAll('.book-bar > *, .bar-end > *')].map((el) => ({ id: el.id || el.className, right: el.getBoundingClientRect().right, h: el.getBoundingClientRect().height }));
+      for (const lang of ['zh', 'en']) {
+        await evaluate(`window.Kuihua.setLang(${JSON.stringify(lang)}, { persist: false, announce: false }); true`);
+        for (const [width, height] of widths) {
+          await setViewport(width, height, { mobile: width <= 768 });
+          await evaluate(`window.Kuihua.showPage('cover', { push: false, direction: 0, animate: false }); true`);
+          await sleep(60);
+          const metrics = await evaluate(`(() => {
+            const rect = (sel) => document.querySelector(sel).getBoundingClientRect();
+            const book = rect('#book');
+            const bar = rect('.book-bar');
+            const btns = [...document.querySelectorAll('.cover-tools button')].map((b) => b.getBoundingClientRect());
+            const cards = [...document.querySelectorAll('.volume-card')].map((c) => ({ clipped: c.scrollWidth > c.clientWidth + 1 || c.scrollHeight > c.clientHeight + 1, right: c.getBoundingClientRect().right }));
+            const ps = document.querySelector('#cover .page-scroll');
             return {
               sw: document.documentElement.scrollWidth,
-              barRight: bar.right,
-              overflow: items.filter((i) => i.right > bar.right + 1),
-              barScrollOverflow: document.querySelector('.book-bar').scrollWidth > document.querySelector('.book-bar').clientWidth + 1,
+              bookBottom: book.bottom,
+              barBottom: bar.bottom,
+              cards: cards.length,
+              clipped: cards.filter((c) => c.clipped || c.right > innerWidth + 1).length,
+              sameRow: btns.every((b) => Math.abs(b.top - btns[0].top) < 0.6),
+              outerEqual: Math.abs(btns[0].width - btns[2].width) < 0.6,
+              middleDelta: Math.abs((btns[1].left + btns[1].width / 2) - innerWidth / 2),
+              pageScrollGap: ps.offsetWidth - ps.clientWidth,
             };
           })()`);
-          assert.equal(bar320.sw, 320, JSON.stringify(bar320));
-          assert.deepEqual(bar320.overflow, [], JSON.stringify(bar320));
-          assert.equal(bar320.barScrollOverflow, false, JSON.stringify(bar320));
-        }
-        if (width === 390) {
-          await evaluate(`window.Kuihua.showPage('kazik', { push: false, direction: 0, animate: false }); true`);
-          await sleep(70);
-          const touch = await evaluate(`(() => {
-            const h = (el) => Math.round(el.getBoundingClientRect().height * 10) / 10;
-            const ps = document.querySelector('#kazik .page-scroll');
-            const nav = document.querySelector('#kazik .moves-nav-list');
-            const button = document.querySelector('#kazik .copy-btn');
-            button.click();
-            const heights = { copy: h(button), option: h(document.querySelector('#kazik .copy-option')), index: h(document.getElementById('index-link')), search: h(document.getElementById('bar-search')), next: h(document.getElementById('next-page')) };
-            button.click();
-            document.getElementById('bar-search').click();
-            heights.close = h(document.getElementById('search-close'));
-            document.getElementById('search-close').click();
-            return { heights, ps: ps.offsetWidth - ps.clientWidth, nav: nav.offsetWidth - nav.clientWidth };
-          })()`);
-          assert.ok(Object.values(touch.heights).every((h) => h >= 44), JSON.stringify(touch));
-          assert.equal(touch.ps, 0);
-          assert.equal(touch.nav, 0);
+          assert.equal(metrics.sw, width, `${lang} ${width}: horizontal overflow ${JSON.stringify(metrics)}`);
+          assert.ok(metrics.bookBottom <= height + 1 && metrics.barBottom <= height + 1, `${lang} ${width}: book fits`);
+          assert.equal(metrics.cards, 4);
+          assert.equal(metrics.clipped, 0, `${lang} ${width}: clipped cards ${JSON.stringify(metrics)}`);
+          assert.equal(metrics.sameRow, true, `${lang} ${width}: buttons row ${JSON.stringify(metrics)}`);
+          assert.equal(metrics.outerEqual, true, `${lang} ${width}: outer equal ${JSON.stringify(metrics)}`);
+          assert.ok(metrics.middleDelta < 0.6, `${lang} ${width}: cover axis ${JSON.stringify(metrics)}`);
+          assert.equal(metrics.pageScrollGap, 0);
+
+          await evaluate(`window.Kuihua.showPage('directory', { push: false, direction: 0, animate: false }); true`);
+          await sleep(50);
+          const dir = await evaluate(`(() => ({ sw: document.documentElement.scrollWidth, count: document.querySelectorAll('.directory-item').length, clipped: [...document.querySelectorAll('.directory-item')].filter((a) => a.scrollWidth > a.clientWidth + 1 || a.getBoundingClientRect().right > innerWidth + 1).length }))()`);
+          assert.deepEqual(dir, { sw: width, count: 25, clipped: 0 }, `${lang} ${width}: directory ${JSON.stringify(dir)}`);
+
+          if (width === 320) {
+            for (const id of ['directory', 'kazik', 'alexalbert']) {
+              await evaluate(`window.Kuihua.showPage(${JSON.stringify(id)}, { push: false, direction: 0, animate: false }); true`);
+              await sleep(40);
+              const bar320 = await evaluate(`(() => {
+                const bar = document.querySelector('.book-bar').getBoundingClientRect();
+                const items = [...document.querySelectorAll('.book-bar > *, .bar-start > *, .bar-end > *')]
+                  .filter((el) => getComputedStyle(el).display !== 'none')
+                  .map((el) => ({ id: el.id || el.className, right: el.getBoundingClientRect().right, h: el.getBoundingClientRect().height }));
+                return {
+                  sw: document.documentElement.scrollWidth,
+                  barRight: bar.right,
+                  overflow: items.filter((i) => i.right > bar.right + 1),
+                  barScrollOverflow: document.querySelector('.book-bar').scrollWidth > document.querySelector('.book-bar').clientWidth + 1,
+                };
+              })()`);
+              assert.equal(bar320.sw, 320, `${lang} ${id}: ${JSON.stringify(bar320)}`);
+              assert.deepEqual(bar320.overflow, [], `${lang} ${id}: ${JSON.stringify(bar320)}`);
+              assert.equal(bar320.barScrollOverflow, false, `${lang} ${id}: ${JSON.stringify(bar320)}`);
+            }
+          }
         }
       }
+      await evaluate(`window.Kuihua.setLang('zh', { persist: false, announce: false }); true`);
 
       await setViewport(1440, 900, { mobile: false });
       await navigate(`${target}#cover`);
       await send('Emulation.setEmulatedMedia', { media: 'print' });
-      const printable = await evaluate(`({ leaves: [...document.querySelectorAll('.leaf')].filter((p) => getComputedStyle(p).display === 'block').length, bar: getComputedStyle(document.querySelector('.book-bar')).display, tools: [...document.querySelectorAll('.cover-tools button')].map((b) => getComputedStyle(b).display), search: getComputedStyle(document.querySelector('.search-layer')).display, baoyuUnfolded: getComputedStyle(document.querySelector('#prompt-baoyu-02 .pair')).maxHeight })`);
+      const printable = await evaluate(`({ leaves: [...document.querySelectorAll('.leaf')].filter((p) => getComputedStyle(p).display === 'block').length, bar: getComputedStyle(document.querySelector('.book-bar')).display, tools: getComputedStyle(document.querySelector('.cover-tools')).display, search: getComputedStyle(document.querySelector('.search-layer')).display, baoyuUnfolded: getComputedStyle(document.querySelector('#prompt-baoyu-02 .pair')).maxHeight })`);
       await send('Emulation.setEmulatedMedia', { media: '' });
       assert.equal(printable.leaves, 27);
       assert.equal(printable.bar, 'none');
-      assert.deepEqual(printable.tools, ['none', 'none', 'none']);
+      assert.equal(printable.tools, 'none');
       assert.equal(printable.search, 'none');
       assert.equal(printable.baoyuUnfolded, 'none');
 
@@ -757,7 +812,7 @@ test('real-browser regression', { timeout: 180000 }, async (t) => {
       assert.deepEqual(state, { visible: ['cover'], hash: '#cover', title: '葵花宝典 · 群侠心法录' });
       await navigate(`${target}#alexalbert`);
       state = await evaluate(`({ visible: [...document.querySelectorAll('.leaf')].filter((p) => !p.hidden).map((p) => p.id), label: document.getElementById('next-label').textContent, progress: document.getElementById('page-progress').textContent })`);
-      assert.deepEqual(state, { visible: ['alexalbert'], label: '合卷', progress: '宗师谱 · 25 / 25' });
+      assert.deepEqual(state, { visible: ['alexalbert'], label: '合卷', progress: '25 / 25' });
       await evaluate(`document.getElementById('next-page').click(); true`);
       await sleep(80);
       state = await evaluate(`({ page: document.getElementById('book').dataset.page, prev: getComputedStyle(document.getElementById('prev-page')).display, next: getComputedStyle(document.getElementById('next-page')).display })`);
