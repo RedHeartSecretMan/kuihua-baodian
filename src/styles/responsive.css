@@ -63,10 +63,10 @@
     font-size: 0.69rem;
     height: 20px;
     min-height: 20px;
-    margin-top: calc((var(--creed-size) * var(--creed-lh) - 20px) / 2 - 0.5px);
+    margin-top: calc((var(--creed-size) * var(--creed-lh) - 20px) / 2);
     padding: 0 6px 0 calc(6px + 0.1em);
   }
-  .book[data-lang="en"] .creed-tag { font-size: 0.64rem; padding: 1.5px 6px 0; margin-top: calc((var(--creed-size) * var(--creed-lh) - 20px) / 2); }
+  .book[data-lang="en"] .creed-tag { font-size: 0.64rem; padding: 0 6px; }
   .master-dossier { margin-bottom: 21px; padding: 16px 16px 17px; gap: 11px; }
   .dossier-bio p { font-size: 0.9rem; line-height: 1.84; }
   .dossier-principles { font-size: 0.85rem; }
@@ -83,7 +83,7 @@
   .prompt { border-radius: 8px; box-shadow: none; }
   .prompt-head { flex-wrap: wrap; gap: 7px 8px; padding: 14px 15px 12px; border-radius: 8px 8px 0 0; }
   .prompt-no { font-size: 0.68rem; min-height: 22px; padding: 0 6px 0 calc(6px + 0.06em); }
-  .book[data-lang="en"] .prompt-no { padding: 1.5px 6px 0; }
+  .book[data-lang="en"] .prompt-no { padding: 0 6px; }
   .prompt-title { flex: 1 1 calc(100% - 67px); font-size: 1.19rem; line-height: 1.48; }
   .copy-wrap { order: 3; margin-left: auto; }
   .copy-btn { min-height: 44px; gap: 5px; padding: 0 11px; font-size: 0.77rem; }
@@ -103,7 +103,8 @@
   .warning-en { font-size: 0.86rem; }
   .warning-zh { font-size: 0.82rem; }
   .prompt-foot { padding: 10px 16px 11px; border-radius: 0 0 8px 8px; }
-  .prompt-foot a, .voice-item figcaption a { padding: 4px 0; }
+  .prompt-foot a { padding: 4px 0; }
+  .voice-item figcaption a { padding: 4px 0; margin: -4px 0; }
 
   .directory-head { padding: 18px 3px 14px; gap: 10px; }
   .directory-head h2 { font-size: 1.75rem; }
@@ -129,9 +130,9 @@
   .bar-start, .bar-end { gap: 5px; }
   .lang-switch { height: 44px; padding: 0; border: 0; box-shadow: inset 0 0 0 1px rgba(218, 179, 107, 0.34); overflow: hidden; }
   .lang-opt { min-width: 28px; height: 44px; padding: 0 6px; border-radius: 0; font-size: 0.72rem; }
-  .lang-opt[lang="en"] { padding-top: 1.5px; font-size: 0.69rem; }
+  .lang-opt[lang="en"] { font-size: 0.69rem; }
   .page-btn { min-height: 44px; padding: 0 9px 0 calc(9px + 0.035em); font-size: 0.76rem; gap: 4px; letter-spacing: 0.02em; }
-  .book[data-lang="en"] .page-btn { padding: 1.5px 8px 0; font-size: 0.74rem; letter-spacing: 0.01em; }
+  .book[data-lang="en"] .page-btn { padding: 0 8px; font-size: 0.74rem; letter-spacing: 0.01em; }
   .page-btn .icon { width: 14px; height: 14px; }
   .book-position { gap: 6px; font-size: 0.69rem; letter-spacing: 0.02em; }
   .index-link, .bar-search-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; font-size: 0.69rem; letter-spacing: 0.02em; }
@@ -149,15 +150,14 @@
   .book-bar { gap: 4px; padding: 8px 5px; }
   .bar-start, .bar-end { gap: 3px; }
   .lang-opt { min-width: 22px; padding: 0 4px; font-size: 0.67rem; }
-  .lang-opt[lang="en"] { padding-top: 1.5px; font-size: 0.63rem; }
-  .book-position { gap: 4px; font-size: 0.64rem; letter-spacing: 0; }
-  .book[data-lang="en"] .book-position { gap: 3px; font-size: 0.6rem; }
-  .book-position .bar-dot { display: none; }
+  .lang-opt[lang="en"] { font-size: 0.63rem; }
+  .book-position { gap: 5px; font-size: 0.64rem; letter-spacing: 0; }
+  .book[data-lang="en"] .book-position { gap: 4px; font-size: 0.6rem; }
   .book-position #page-progress { display: inline; flex: none; max-width: none; overflow: visible; text-overflow: clip; }
   .index-link, .bar-search-btn { padding: 0 2px; font-size: 0.64rem; letter-spacing: 0; }
   .book[data-lang="en"] .index-link, .book[data-lang="en"] .bar-search-btn { padding: 0 1px; font-size: 0.6rem; }
   .page-btn { padding: 0 6px; font-size: 0.69rem; letter-spacing: 0; }
-  .book[data-lang="en"] .page-btn { padding: 1.5px 5px 0; font-size: 0.64rem; letter-spacing: 0; }
+  .book[data-lang="en"] .page-btn { padding: 0 5px; font-size: 0.64rem; letter-spacing: 0; }
 }
 
 /* Equal outer widths keep the centered Open Book CTA on the page axis. */
@@ -172,6 +172,9 @@
   .book[data-lang="en"] .cover-tools .search-link { min-width: 96px; padding-left: 8px; padding-right: 8px; }
 }
 @media (max-width: 360px) {
+  .book-position { gap: 4px; }
+  .book[data-lang="en"] .book-position { gap: 3px; }
+  .book-position .bar-dot { display: none; }
   .cover-tools { gap: 6px; }
   .cover-tools .front-link, .cover-tools .search-link { min-width: 88px; padding-left: 8px; padding-right: 8px; font-size: 0.8rem; }
   .cover-tools .open-book { padding-left: 14px; padding-right: 14px; font-size: 0.83rem; }

@@ -218,8 +218,7 @@
   white-space: nowrap;
 }
 .book[data-lang="en"] .creed-tag {
-  margin-top: calc((var(--creed-size) * var(--creed-lh) - 22px) / 2);
-  padding: 1.5px 7px 0;
+  padding: 0 7px;
   font-size: 0.67rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -312,7 +311,7 @@
   letter-spacing: 0.06em;
   white-space: nowrap;
 }
-.book[data-lang="en"] .prompt-no { padding: 1.5px 8px 0; letter-spacing: 0.04em; }
+.book[data-lang="en"] .prompt-no { padding: 0 8px; letter-spacing: 0.04em; }
 .prompt-title { margin: 0; color: #26160f; font-family: var(--font-serif); font-size: clamp(1.26rem, 1.85vw, 1.56rem); font-weight: 700; line-height: 1.44; letter-spacing: -0.026em; text-wrap: balance; }
 .book[data-lang="en"] .prompt-title { letter-spacing: -0.015em; }
 
@@ -342,7 +341,6 @@
   letter-spacing: 0.04em;
 }
 .book[data-lang="en"] .lang-tag { padding: 0 6px; letter-spacing: 0.03em; }
-.book[data-lang="en"] .version.zh .lang-tag { padding-top: 1.5px; }
 .lang-tag.is-orig {
   color: var(--cinnabar-deep);
   background: rgba(161, 49, 32, 0.07);
@@ -367,7 +365,7 @@
   background: rgba(196, 154, 82, 0.08);
   border: 1px solid rgba(180, 148, 95, 0.25);
   border-radius: 4px;
-  font-family: "SFMono-Regular", Consolas, "Liberation Mono", "Noto Serif SC", monospace;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", var(--font-cjk), monospace;
   font-size: 0.82em;
   line-height: 1.62;
   white-space: pre-wrap;
@@ -422,7 +420,7 @@
   font-size: 0.8rem;
   line-height: 1.5;
 }
-.prompt-foot time { position: relative; top: 0.75px; font-family: var(--font-english); font-size: 0.79rem; letter-spacing: 0.015em; }
+.prompt-foot time { font-family: var(--font-english); font-size: 0.79rem; letter-spacing: 0.015em; }
 .prompt-recent {
   flex: none;
   display: inline-flex;
@@ -441,7 +439,7 @@
   letter-spacing: 0.03em;
   white-space: nowrap;
 }
-.book[data-lang="en"] .prompt-recent { padding: 1.5px 7px 0; letter-spacing: 0.03em; }
+.book[data-lang="en"] .prompt-recent { padding: 0 7px; letter-spacing: 0.03em; }
 .prompt-signal {
   margin-left: auto;
   color: #715746;
@@ -505,7 +503,7 @@
   cursor: pointer;
   transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease, transform 150ms var(--ease-out);
 }
-.book[data-lang="en"] .page-btn { padding: 1.5px 14px 0; letter-spacing: 0.03em; }
+.book[data-lang="en"] .page-btn { padding: 0 14px; letter-spacing: 0.03em; }
 .page-btn:hover:not(:disabled) { color: #f7e2b5; background: rgba(222, 183, 110, 0.14); border-color: rgba(229, 192, 121, 0.76); transform: translateY(-1px); }
 .page-btn:active:not(:disabled) { transform: translateY(0); }
 .page-btn:disabled { opacity: 0.3; cursor: default; }

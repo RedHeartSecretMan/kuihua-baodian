@@ -63,7 +63,7 @@
   border-radius: 7px;
 }
 .moves-nav-label { flex: none; color: var(--cinnabar-deep); font-family: var(--font-serif); font-size: 0.76rem; font-weight: 700; line-height: 1.2; letter-spacing: 0.12em; white-space: nowrap; }
-.book[data-lang="en"] .moves-nav-label { padding-top: 1.5px; letter-spacing: 0.06em; text-transform: uppercase; }
+.book[data-lang="en"] .moves-nav-label { letter-spacing: 0.06em; text-transform: uppercase; }
 .moves-nav-rail { position: relative; display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1 1 auto; }
 .moves-nav-arrow {
   flex: none;
@@ -111,7 +111,7 @@
   border-radius: 4px;
   font-family: var(--font-serif);
   font-size: 0.78rem;
-  line-height: 1;
+  line-height: 1.4;
   text-align: left;
   cursor: pointer;
 }
@@ -198,7 +198,6 @@
   transition: color 150ms ease, background-color 150ms ease;
 }
 .lang-opt[lang="en"] {
-  padding-top: 1.5px;
   font-family: var(--font-english);
   font-size: 0.75rem;
   font-weight: 700;

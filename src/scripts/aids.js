@@ -85,3 +85,6 @@ backTop.addEventListener("click", () => {
 
 updateBackTop();
 updateAllMovesNavFades();
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(updateAllMovesNavFades).catch(() => {});
+}

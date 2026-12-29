@@ -11,8 +11,9 @@ const indexLink = document.getElementById("index-link");
 const barDotIndex = document.getElementById("bar-dot-index");
 const barDotSearch = document.getElementById("bar-dot-search");
 const barSearch = document.getElementById("bar-search");
-const coverTitleZh = "葵花宝典 · 群侠心法录";
-const coverTitleEn = "Kuihua Baodian · The Sunflower Manual";
+const coverPage = pageIds.has("cover") ? pages[pageIds.get("cover")] : pages[0];
+const coverTitleZh = coverPage?.dataset.tabTitle || document.title;
+const coverTitleEn = coverPage?.dataset.tabTitleEn || "Kuihua Baodian · The Sunflower Manual";
 const RETURN_STORAGE_KEY = "kuihua:return";
 let current = -1;
 
@@ -139,6 +140,7 @@ indexLink.addEventListener("click", () => showPage("directory", { push: true, di
 book.addEventListener("click", (event) => {
   const licenseLink = event.target.closest('a[href="./licenses.html"]');
   if (licenseLink) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
     try {
       const active = pages[current];
       const scroller = active ? active.querySelector(".page-scroll") : null;

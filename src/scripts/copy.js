@@ -24,9 +24,6 @@ function blockText(root) {
       }
     } else if (node.tagName === "OL" || node.tagName === "UL") {
       blocks.push(listText(node, 0));
-    } else if (node.classList.contains("prompt-code")) {
-      const text = node.textContent.trim();
-      if (text) blocks.push(text);
     }
   }
   return blocks.join("\n\n");

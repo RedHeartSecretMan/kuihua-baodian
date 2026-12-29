@@ -62,6 +62,7 @@ const items = [...document.querySelectorAll(".master-leaf")].flatMap((leaf) => {
       creedZh,
       creedEn,
       id: card.id,
+      isRecent: Boolean(card.querySelector(".prompt-recent")),
       titleZh: zhText(titleEl),
       titleEn: enText(titleEl),
       date: card.querySelector("time").textContent.trim(),
@@ -142,7 +143,7 @@ function renderSearch() {
     const haystack = `${masterZh} ${masterEn} ${dirNameZh} ${dirNameEn} ${handle} ${role} ${creed} ${titleZh} ${titleEn} ${item.date} ${zh} ${en} ${note}`;
     if (tokens.some((token) => !haystack.includes(token))) continue;
     let score = 0;
-    if (!query) score = item.date >= "2026-09-27" ? 20 : 0;
+    if (!query) score = item.isRecent ? 20 : 0;
     else {
       if (titleZh.includes(query) || titleEn.includes(query)) score += 12;
       if (masterZh.includes(query) || masterEn.includes(query) || dirNameZh.includes(query) || dirNameEn.includes(query) || handle.includes(query)) score += 9;
@@ -240,7 +241,7 @@ layer.addEventListener("pointerdown", (event) => {
 
 layer.addEventListener("keydown", (event) => {
   if (event.key === "Tab") {
-    const focusable = [closeButton, input, ...results.querySelectorAll(".search-result")];
+    const focusable = [input, closeButton, ...results.querySelectorAll(".search-result")];
     if (!focusable.length) return;
     const first = focusable[0];
     const last = focusable[focusable.length - 1];

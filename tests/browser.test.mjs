@@ -164,16 +164,14 @@ test('real-browser regression', { timeout: 240000 }, async (t) => {
         const noDy = Math.abs(cy(pHead.querySelector('.prompt-no')) - cy(pHead.querySelector('.prompt-title')));
         const copyDy = Math.abs(cy(pHead.querySelector('.copy-btn')) - cy(pHead.querySelector('.prompt-title')));
         const foot = document.querySelector('#prompt-emilkowalski-01 .prompt-foot');
-        const timeEl = foot.querySelector('time');
-        const timeOpticalTop = parseFloat(getComputedStyle(timeEl).top) || 0;
         const footItems = [
           foot.querySelector('.prompt-recent'),
-          timeEl,
+          foot.querySelector('time'),
           foot.querySelector('.foot-dot'),
           foot.querySelector('a'),
           foot.querySelector('a .icon'),
           foot.querySelector('.prompt-signal'),
-        ].map((el, index) => cy(el) - (index === 1 ? timeOpticalTop : 0));
+        ].map(cy);
         const footSpread = Math.max(...footItems) - Math.min(...footItems);
         return { creedDy, noDy, copyDy, footSpread };
       })()`);
@@ -181,6 +179,53 @@ test('real-browser regression', { timeout: 240000 }, async (t) => {
       assert.ok(emilAlign.noDy < 1.0, JSON.stringify(emilAlign));
       assert.ok(emilAlign.copyDy < 1.0, JSON.stringify(emilAlign));
       assert.ok(emilAlign.footSpread < 1.0, JSON.stringify(emilAlign));
+
+      // English optical alignment on emilkowalski and Chinese-original master kazik
+      await evaluate(`window.Kuihua.setLang('en', { persist: false, announce: false }); true`);
+      await sleep(40);
+      const emilEnAlign = await evaluate(`(() => {
+        const cy = (el) => { const r = el.getBoundingClientRect(); return r.top + r.height / 2; };
+        const creedTag = document.querySelector('#emilkowalski .creed-tag');
+        const creedText = document.querySelector('#emilkowalski .creed-text');
+        const creedRg = document.createRange();
+        creedRg.setStart(creedText.firstChild, 0);
+        creedRg.setEnd(creedText.firstChild, Math.min(8, creedText.firstChild.length));
+        const cr = creedRg.getBoundingClientRect();
+        const creedDy = Math.abs(cy(creedTag) - (cr.top + cr.height / 2));
+        const pHead = document.querySelector('#prompt-emilkowalski-01 .prompt-head');
+        const noDy = Math.abs(cy(pHead.querySelector('.prompt-no')) - cy(pHead.querySelector('.prompt-title')));
+        const copyDy = Math.abs(cy(pHead.querySelector('.copy-btn')) - cy(pHead.querySelector('.prompt-title')));
+        const foot = document.querySelector('#prompt-emilkowalski-01 .prompt-foot');
+        const footItems = [
+          foot.querySelector('.prompt-recent'),
+          foot.querySelector('time'),
+          foot.querySelector('.foot-dot'),
+          foot.querySelector('a'),
+          foot.querySelector('a .icon'),
+          foot.querySelector('.prompt-signal'),
+        ].map(cy);
+        const footSpread = Math.max(...footItems) - Math.min(...footItems);
+        return { creedDy, noDy, copyDy, footSpread };
+      })()`);
+      assert.ok(emilEnAlign.creedDy < 1.0, JSON.stringify(emilEnAlign));
+      assert.ok(emilEnAlign.noDy < 1.0, JSON.stringify(emilEnAlign));
+      assert.ok(emilEnAlign.copyDy < 1.0, JSON.stringify(emilEnAlign));
+      assert.ok(emilEnAlign.footSpread < 1.0, JSON.stringify(emilEnAlign));
+
+      await evaluate(`window.Kuihua.showPage('kazik', { push: false, direction: 0, animate: false }); true`);
+      await sleep(40);
+      const kazikEnLabels = await evaluate(`(() => {
+        const cy = (el) => { const r = el.getBoundingClientRect(); return r.top + r.height / 2; };
+        const card = document.querySelector('#prompt-kazik-01');
+        return ['zh', 'en'].map((lang) => {
+          const label = card.querySelector('.version.' + lang + ' .lang-label');
+          const tag = label.querySelector('.lang-tag');
+          return { lang, paddingTop: getComputedStyle(tag).paddingTop, dy: Math.abs(cy(label) - cy(tag)) };
+        });
+      })()`);
+      assert.ok(kazikEnLabels.every((x) => x.paddingTop === '0px' && x.dy < 1.0), JSON.stringify(kazikEnLabels));
+      await evaluate(`window.Kuihua.setLang('zh', { persist: false, announce: false }); true`);
+      await sleep(40);
 
       await evaluate(`window.Kuihua.showPage('directory', { push: false, direction: 0, animate: false }); true`);
       await sleep(40);
@@ -195,6 +240,31 @@ test('real-browser regression', { timeout: 240000 }, async (t) => {
       })()`);
       assert.ok(dirAlign.headDy < 1.0, JSON.stringify(dirAlign));
       assert.ok(dirAlign.kbdDy < 1.0, JSON.stringify(dirAlign));
+
+      // Verify voice figcaption 2-part flex footer alignment and no overflow at 1440px and 1280px (zh & en)
+      for (const width of [1440, 1280]) {
+        await setViewport(width, 900, { mobile: false });
+        for (const lang of ['zh', 'en']) {
+          await evaluate(`window.Kuihua.setLang(${JSON.stringify(lang)}, { persist: false, announce: false }); true`);
+          await sleep(25);
+          const badVoices = await evaluate(`[...document.querySelectorAll('.voice-item figcaption')].map((fc, i) => {
+            const fcRect = fc.getBoundingClientRect();
+            const spRects = [...fc.querySelector('span').getClientRects()];
+            const lastSpBottom = spRects[spRects.length - 1].bottom;
+            const a = fc.querySelector('a');
+            const aRect = a.getBoundingClientRect();
+            return {
+              i,
+              overflow: aRect.right > fcRect.right + 1,
+              wrappedLink: a.getClientRects().length !== 1,
+              bottomDy: +(Math.abs(aRect.bottom - lastSpBottom)).toFixed(2),
+            };
+          }).filter((x) => x.overflow || x.wrappedLink || x.bottomDy >= 2)`);
+          assert.deepEqual(badVoices, [], `voice figcaption issue at ${width}px ${lang}: ${JSON.stringify(badVoices)}`);
+        }
+      }
+      await evaluate(`window.Kuihua.setLang('zh', { persist: false, announce: false }); true`);
+      await setViewport(1440, 900, { mobile: false });
 
       await evaluate(`window.Kuihua.showPage('theo', { push: false, direction: 0, animate: false }); true`);
       await sleep(40);
@@ -340,7 +410,6 @@ test('real-browser regression', { timeout: 240000 }, async (t) => {
                 else blocks.push('## ' + t);
               } else blocks.push(t);
             } else if (node.tagName === 'OL' || node.tagName === 'UL') blocks.push(listText(node, 0));
-            else if (node.classList.contains('prompt-code')) { const t = node.textContent.trim(); if (t) blocks.push(t); }
           }
           return blocks.join('\\n\\n');
         };
@@ -436,7 +505,6 @@ test('real-browser regression', { timeout: 240000 }, async (t) => {
 
       const keyboard = await evaluate(`(() => {
         const input = document.getElementById('search-input');
-        const close = document.getElementById('search-close');
         input.value = 'ab'; input.setSelectionRange(2, 2);
         const left = new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true, cancelable: true });
         input.dispatchEvent(left);
@@ -445,10 +513,10 @@ test('real-browser regression', { timeout: 240000 }, async (t) => {
         last.focus();
         const tab = new KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true });
         last.dispatchEvent(tab);
-        const wrapForward = tab.defaultPrevented && document.activeElement === close;
-        close.focus();
+        const wrapForward = tab.defaultPrevented && document.activeElement === input;
+        input.focus();
         const back = new KeyboardEvent('keydown', { key: 'Tab', shiftKey: true, bubbles: true, cancelable: true });
-        close.dispatchEvent(back);
+        input.dispatchEvent(back);
         const wrapBackward = back.defaultPrevented && document.activeElement === last;
         input.value = ''; input.dispatchEvent(new Event('input', { bubbles: true }));
         return { caret, wrapForward, wrapBackward };
@@ -776,6 +844,21 @@ test('real-browser regression', { timeout: 240000 }, async (t) => {
           const dir = await evaluate(`(() => ({ sw: document.documentElement.scrollWidth, count: document.querySelectorAll('.directory-item').length, clipped: [...document.querySelectorAll('.directory-item')].filter((a) => a.scrollWidth > a.clientWidth + 1 || a.getBoundingClientRect().right > innerWidth + 1).length }))()`);
           assert.deepEqual(dir, { sw: width, count: 25, clipped: 0 }, `${lang} ${width}: directory ${JSON.stringify(dir)}`);
 
+          if (width === 390) {
+            await evaluate(`window.Kuihua.showPage('kazik', { push: false, direction: 0, animate: false }); true`);
+            await sleep(40);
+            const bar390 = await evaluate(`(() => {
+              const dotsVisible = [...document.querySelectorAll('.book-position .bar-dot')].every((d) => getComputedStyle(d).display !== 'none');
+              const bar = document.querySelector('.book-bar');
+              return {
+                sw: document.documentElement.scrollWidth,
+                dotsVisible,
+                barScrollOverflow: bar.scrollWidth > bar.clientWidth + 1,
+              };
+            })()`);
+            assert.deepEqual(bar390, { sw: 390, dotsVisible: true, barScrollOverflow: false }, `${lang} 390px: ${JSON.stringify(bar390)}`);
+          }
+
           if (width === 320) {
             for (const id of ['directory', 'kazik', 'alexalbert']) {
               await evaluate(`window.Kuihua.showPage(${JSON.stringify(id)}, { push: false, direction: 0, animate: false }); true`);
@@ -878,10 +961,22 @@ test('real-browser regression', { timeout: 240000 }, async (t) => {
       await sleep(150);
 
       const backInfo = await evaluate(`(() => {
+        const cy = (el) => { const r = el.getBoundingClientRect(); return r.top + r.height / 2; };
         const links = [...document.querySelectorAll('.back-link')];
-        return { count: links.length, text: links[0]?.textContent, en: links[0]?.dataset.en };
+        const opts = [...document.querySelectorAll('.lang-opt')];
+        return {
+          count: links.length,
+          text: links[0]?.textContent,
+          en: links[0]?.dataset.en,
+          optDisplays: opts.map((o) => getComputedStyle(o).display),
+          optDy: opts.length === 2 ? Math.abs(cy(opts[0]) - cy(opts[1])) : 99,
+        };
       })()`);
-      assert.deepEqual(backInfo, { count: 1, text: '返回', en: 'Back' });
+      assert.equal(backInfo.count, 1);
+      assert.equal(backInfo.text, '返回');
+      assert.equal(backInfo.en, 'Back');
+      assert.deepEqual(backInfo.optDisplays, ['flex', 'flex']);
+      assert.ok(backInfo.optDy < 0.6, JSON.stringify(backInfo));
 
       await evaluate(`document.querySelector('[data-lang-choice="en"]').click(); true`);
       assert.equal(await evaluate(`document.querySelector('.back-link').textContent`), 'Back');

@@ -717,7 +717,7 @@
           "text": "作者博客 · 无公开计数",
           "title": "作者博客无公开阅读/点赞计数"
         },
-        "note": "归属：Dex 本人博客示例，&lt;important if&gt; 标签与条件原样保留，配套 /improve-claude-md skill 与 npx 安装命令未收。依赖能读 CLAUDE.md 的 coding agent；风险：作者称无严格解释，条件要窄、勿把所有内容都包起来，跨模型效果未验证。",
+        "note": "归属：Dex 本人博客示例，<important if> 标签与条件原样保留，配套 /improve-claude-md skill 与 npx 安装命令未收。依赖能读 CLAUDE.md 的 coding agent；风险：作者称无严格解释，条件要窄、勿把所有内容都包起来，跨模型效果未验证。",
         "warning": null,
         "foldable": false,
         "zh": [

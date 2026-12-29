@@ -1944,7 +1944,7 @@
           "text": "网易号同步稿 · 无公开计数",
           "title": "来源平台无公开阅读/点赞计数"
         },
-        "note": "面向 Grok Bot / Muse / Dots 等“有云电脑的 Personal Agent”。依赖三个开源 skill、Node、Playwright + Chromium、FFmpeg、Python、edge-tts，以及 X 账号；会请求自动装依赖并创建每天 9 点定时任务。原始文章时间 2026-10-08 21:18（网易号）；作者强调先试跑验收、再建定时任务，并明确“不要替我发任何消息或帖子”。使用前替换 @&lt;你的用户名&gt;，“其他来源”用不上可删。 原文还列出安装依赖、定时任务与安全边界；照做前逐项审阅。",
+        "note": "面向 Grok Bot / Muse / Dots 等“有云电脑的 Personal Agent”。依赖三个开源 skill、Node、Playwright + Chromium、FFmpeg、Python、edge-tts，以及 X 账号；会请求自动装依赖并创建每天 9 点定时任务。原始文章时间 2026-10-08 21:18（网易号）；作者强调先试跑验收、再建定时任务，并明确“不要替我发任何消息或帖子”。使用前替换 @<你的用户名>，“其他来源”用不上可删。 原文还列出安装依赖、定时任务与安全边界；照做前逐项审阅。",
         "warning": null,
         "foldable": true,
         "zh": [

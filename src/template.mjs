@@ -186,7 +186,7 @@ function renderMove(master, enMaster, move, enMove, recentCutoff) {
     throw new Error(`Missing English note for ${move.id}`);
   }
   const noteHtml = move.note
-    ? `\n            <p class="prompt-note"><strong data-en="Editor's Note">编者注</strong><span class="note-sep" data-en=" — ">　</span><span class="note-body" data-en="${escapeHtml(enMove.note)}">${move.note}</span></p>`
+    ? `\n            <p class="prompt-note"><strong data-en="Editor's Note">编者注</strong><span class="note-sep" data-en=" — ">　</span><span class="note-body" data-en="${escapeHtml(enMove.note)}">${escapeHtml(move.note)}</span></p>`
     : '';
   const recentBadge = isRecent ? '<span class="prompt-recent" data-en="Recent">近三月</span>' : '';
   const enSourceLabel = translateSourceLabel(move.source.label);
@@ -406,8 +406,7 @@ ${itemsHtml}
     .map((v, idx) => {
       const enVoice = enBook.voices[idx];
       if (!enVoice?.quote || !enVoice?.attribution) throw new Error(`Missing English voice at index ${idx}`);
-      const dotCls = v.attribution.endsWith('）') ? 'voice-dot after-cjk-close' : 'voice-dot';
-      return `<figure class="voice-item"><blockquote data-en="${escapeHtml(enVoice.quote)}">${escapeHtml(v.quote)}</blockquote><figcaption><span data-en="${escapeHtml(enVoice.attribution)}">${escapeHtml(v.attribution)}</span><span class="${dotCls}" aria-hidden="true"></span><a href="${escapeHtml(v.sourceUrl)}" target="_blank" rel="noopener" data-en="Source">${escapeHtml(v.sourceLabel)}</a></figcaption></figure>`;
+      return `<figure class="voice-item"><blockquote data-en="${escapeHtml(enVoice.quote)}">${escapeHtml(v.quote)}</blockquote><figcaption><span data-en="${escapeHtml(enVoice.attribution)}">${escapeHtml(v.attribution)}</span><a href="${escapeHtml(v.sourceUrl)}" target="_blank" rel="noopener" data-en="Source">${escapeHtml(v.sourceLabel)}</a></figcaption></figure>`;
     })
     .join('');
 
@@ -482,7 +481,7 @@ ${styles}
 
   <div class="book" id="book" data-page="cover" data-lang="zh">
     <main class="leaves" id="leaves" aria-label="葵花宝典正文" data-en-aria="Kuihua Baodian content">
-      <section class="leaf cover-leaf" id="cover" data-page="cover" data-title="${escapeHtml(book.title)}" data-title-en="${escapeHtml(enBook.title)}" aria-labelledby="book-title" tabindex="-1">
+      <section class="leaf cover-leaf" id="cover" data-page="cover" data-title="${escapeHtml(book.title)}" data-title-en="${escapeHtml(enBook.title)}" data-tab-title="${escapeHtml(book.coverTitle)}" data-tab-title-en="${escapeHtml(enBook.coverTitle)}" aria-labelledby="book-title" tabindex="-1">
         <div class="page-scroll cover-scroll" tabindex="-1">
           <div class="cover-frame">
             <div class="cover-content">
@@ -529,7 +528,7 @@ ${directoryGroupsHtml}
               <h3 id="voices-title" data-en="Field Notes">名家按语</h3>
               <div class="voices-grid">${voicesHtml}</div>
             </section>
-            <p class="directory-foot"><span data-en="Verified ${escapeHtml(book.verifiedDate)} · Recent: ${escapeHtml(enBook.recentWindowLabel)} · Metrics are verification-day snapshots.">核验于 ${escapeHtml(book.verifiedDate)} · 近三月指 ${escapeHtml(book.recentWindowLabel)} · 热度为核验日公开快照</span><span class="voice-dot" aria-hidden="true"></span><a href="./licenses.html" data-en="Licences">许可</a></p>
+            <p class="directory-foot"><span data-en="Verified ${escapeHtml(book.verifiedDate)} · Recent: ${escapeHtml(enBook.recentWindowLabel)} · Metrics are verification-day snapshots.">核验于 ${escapeHtml(book.verifiedDate)} · 近三月指 ${escapeHtml(book.recentWindowLabel)} · 热度为核验日公开快照</span><span class="foot-dot" aria-hidden="true"></span><a href="./licenses.html" data-en="Licences">许可</a></p>
           </div>
         </div>
       </section>
