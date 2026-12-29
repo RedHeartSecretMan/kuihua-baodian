@@ -6552,6 +6552,7 @@ subskill C            [##........]  1/5
   const barSearch = document.getElementById("bar-search");
   const coverTitleZh = "葵花宝典 · 群侠心法录";
   const coverTitleEn = "Kuihua Baodian · The Sunflower Manual";
+  const RETURN_STORAGE_KEY = "kuihua:return";
   let current = -1;
 
   function syncFoldButtons() {
@@ -6675,6 +6676,20 @@ subskill C            [##........]  1/5
   indexLink.addEventListener("click", () => showPage("directory", { push: true, direction: -1 }));
 
   book.addEventListener("click", (event) => {
+    const licenseLink = event.target.closest('a[href="./licenses.html"]');
+    if (licenseLink) {
+      try {
+        const active = pages[current];
+        const scroller = active ? active.querySelector(".page-scroll") : null;
+        sessionStorage.setItem(RETURN_STORAGE_KEY, JSON.stringify({
+          page: active ? active.id : "cover",
+          hash: location.hash || (active ? "#" + active.id : "#cover"),
+          scrollTop: scroller ? Math.round(scroller.scrollTop) : 0,
+        }));
+      } catch (_) {}
+      return;
+    }
+
     const volumeCard = event.target.closest(".volume-card[data-volume]");
     if (volumeCard) {
       event.preventDefault();
@@ -6749,9 +6764,55 @@ subskill C            [##........]  1/5
     syncFoldButtons();
   });
 
+  function restoreReturnState() {
+    let saved = null;
+    try {
+      const raw = sessionStorage.getItem(RETURN_STORAGE_KEY);
+      if (!raw) return;
+      sessionStorage.removeItem(RETURN_STORAGE_KEY);
+      saved = JSON.parse(raw);
+    } catch (_) {
+      return;
+    }
+    const active = pages[current];
+    if (!saved || !active || saved.page !== active.id) return;
+    const scroller = active.querySelector(".page-scroll");
+    if (!scroller || typeof saved.scrollTop !== "number" || saved.scrollTop <= 0) return;
+    const apply = () => {
+      scroller.scrollTop = Math.min(saved.scrollTop, Math.max(0, scroller.scrollHeight - scroller.clientHeight));
+    };
+    apply();
+    let userScrolled = false;
+    const markUser = () => { userScrolled = true; };
+    scroller.addEventListener("wheel", markUser, { once: true, passive: true });
+    scroller.addEventListener("touchstart", markUser, { once: true, passive: true });
+    window.addEventListener("keydown", markUser, { once: true });
+    requestAnimationFrame(() => { if (!userScrolled) apply(); });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => { if (!userScrolled) apply(); }).catch(() => {});
+    }
+  }
+
+  window.addEventListener("pageshow", (event) => {
+    if (!event.persisted) return;
+    try {
+      sessionStorage.removeItem(RETURN_STORAGE_KEY);
+      if (window.localStorage.getItem("kuihua:font-source") === "ipa") {
+        document.documentElement.dataset.fontSource = "ipa";
+      } else {
+        delete document.documentElement.dataset.fontSource;
+      }
+    } catch (_) {}
+    const storedLang = readStoredLang() || "zh";
+    if (storedLang !== getLang()) {
+      setLang(storedLang, { persist: false, announce: false });
+    }
+  });
+
   window.Kuihua = { showPage, openPrompt, getLang, setLang };
   syncFoldButtons();
   resolveHash(location.hash, { replaceInvalid: !pageIds.has((location.hash || "#cover").slice(1)) });
+  restoreReturnState();
   // Full-text search overlay across masters, handles, roles, creeds, notes and bilingual bodies.
   const layer = document.getElementById("search-layer");
   const input = document.getElementById("search-input");

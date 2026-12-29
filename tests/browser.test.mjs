@@ -550,7 +550,10 @@ test('real-browser regression', { timeout: 240000 }, async (t) => {
       await evaluate(`document.querySelector('#directory a[data-goto="kazik"]').click(); true`);
       await sleep(100);
       await evaluate(`document.querySelector('#kazik [data-move-target="prompt-kazik-10"]').click(); true`);
-      await sleep(160);
+      for (let i = 0; i < 20; i++) {
+        await sleep(80);
+        if (await evaluate(`!document.getElementById('back-top').hidden`)) break;
+      }
       state = await evaluate(`({ scroll: document.querySelector('#kazik .page-scroll').scrollTop, target: document.querySelectorAll('#kazik .prompt.is-target').length, backTopVisible: !document.getElementById('back-top').hidden })`);
       assert.ok(state.scroll > 500);
       assert.equal(state.target, 1);
@@ -845,6 +848,80 @@ test('real-browser regression', { timeout: 240000 }, async (t) => {
       await sleep(300);
       assert.equal(await evaluate(`document.documentElement.dataset.fontSource`), 'ipa');
       await evaluate(`localStorage.removeItem('kuihua:font-source'); delete document.documentElement.dataset.fontSource; true`);
+    });
+
+    await t.test('licenses.html offers a single Back link that restores reading state and prefs', async () => {
+      const waitForPath = async (suffix) => {
+        for (let i = 0; i < 40; i++) {
+          try {
+            const ready = await evaluate(`location.pathname.endsWith(${JSON.stringify(suffix)}) && document.readyState === 'complete'`);
+            if (ready) return;
+          } catch {}
+          await sleep(100);
+        }
+        throw new Error(`timed out waiting for ${suffix}`);
+      };
+
+      await navigate(`${target}#directory`);
+      await sleep(150);
+      const savedScroll = await evaluate(`(() => {
+        const ps = document.querySelector('#directory .page-scroll');
+        ps.scrollTop = ps.scrollHeight;
+        return Math.round(ps.scrollTop);
+      })()`);
+      assert.ok(savedScroll > 800, `expected scrolled directory, got ${savedScroll}`);
+
+      await evaluate(`document.querySelector('.directory-foot a[href="./licenses.html"]').click(); true`);
+      await waitForPath('/licenses.html');
+      await sleep(150);
+
+      const backInfo = await evaluate(`(() => {
+        const links = [...document.querySelectorAll('.back-link')];
+        return { count: links.length, text: links[0]?.textContent, en: links[0]?.dataset.en };
+      })()`);
+      assert.deepEqual(backInfo, { count: 1, text: '返回', en: 'Back' });
+
+      await evaluate(`document.querySelector('[data-lang-choice="en"]').click(); true`);
+      assert.equal(await evaluate(`document.querySelector('.back-link').textContent`), 'Back');
+      await evaluate(`document.querySelector('[data-lang-choice="zh"]').click(); true`);
+      assert.equal(await evaluate(`document.querySelector('.back-link').textContent`), '返回');
+
+      await evaluate(`document.querySelector('[data-font-choice="ipa"]').click(); true`);
+      await evaluate(`document.querySelector('.back-link').click(); true`);
+      await waitForPath('/index.html');
+      await evaluate('document.fonts.ready');
+      await sleep(200);
+
+      const restored = await evaluate(`(() => ({
+        hash: location.hash,
+        page: document.getElementById('book')?.dataset.page,
+        scrollTop: Math.round(document.querySelector('#directory .page-scroll')?.scrollTop || 0),
+        maxScroll: (() => { const ps = document.querySelector('#directory .page-scroll'); return Math.round(ps.scrollHeight - ps.clientHeight); })(),
+        backTopHidden: document.getElementById('back-top')?.hidden,
+        fontSource: document.documentElement.dataset.fontSource,
+      }))()`);
+      assert.equal(restored.hash, '#directory', JSON.stringify(restored));
+      assert.equal(restored.page, 'directory', JSON.stringify(restored));
+      // The IPA font source may reflow the page on machines without IPA fonts, so compare against the clamped target.
+      const expectedScroll = Math.min(savedScroll, restored.maxScroll);
+      assert.ok(restored.scrollTop > 800 && Math.abs(restored.scrollTop - expectedScroll) <= 40, `expected ~${expectedScroll}, got ${JSON.stringify(restored)}`);
+      assert.equal(restored.backTopHidden, false, JSON.stringify(restored));
+      assert.equal(restored.fontSource, 'ipa', JSON.stringify(restored));
+
+      await evaluate(`localStorage.removeItem('kuihua:font-source'); localStorage.removeItem('kuihua:lang'); delete document.documentElement.dataset.fontSource; sessionStorage.removeItem('kuihua:return'); true`);
+
+      // Direct visit fallback (no sessionStorage return state, no referrer under file://) falls back to index.html cover.
+      const licensesUrl = target.replace(/index\.html$/, 'licenses.html');
+      await navigate(licensesUrl);
+      await waitForPath('/licenses.html');
+      await sleep(100);
+      await evaluate(`document.querySelector('.back-link').click(); true`);
+      await waitForPath('/index.html');
+      await sleep(200);
+      const fallback = await evaluate(`({ path: location.pathname, hash: location.hash, page: document.getElementById('book')?.dataset.page })`);
+      assert.ok(fallback.path.endsWith('/index.html'), JSON.stringify(fallback));
+      assert.ok(fallback.hash === '' || fallback.hash === '#cover', JSON.stringify(fallback));
+      assert.equal(fallback.page, 'cover', JSON.stringify(fallback));
     });
 
     await t.test('no runtime exceptions or console errors', () => {
