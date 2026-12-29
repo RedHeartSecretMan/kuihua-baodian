@@ -1,0 +1,17 @@
+{
+  "name": "kuihua-baodian",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:check": "node scripts/build.mjs --check",
+    "preview": "node scripts/preview.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:static": "node --test tests/book.test.mjs tests/release.test.mjs",
+    "test:browser": "node --test tests/browser.test.mjs"
+  }
+}
