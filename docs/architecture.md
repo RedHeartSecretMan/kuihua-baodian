@@ -8,9 +8,12 @@
 | --- | --- |
 | `src/data/book.json` | 书名、元数据、四卷定义、五张趋势卡与六条权威按语 |
 | `src/data/masters/*.json` | 四卷共 25 位宗师、81 式秘技的单一真源（SSOT） |
+| `src/data/en/` | 与主数据一一对应的英文编辑语料（封面、目录、趋势、名家按语、25 位宗师简介/原则/引语及 81 式标题与编者注） |
 | `src/styles/{tokens,base,directory,interactive,responsive}.css` | 令牌、纸本与封面、目录与趋势板、交互组件、响应式与打印 |
 | `src/scripts/{utils,lang,copy,router,search,aids}.js` | 坐标滚动工具、默认语言切换、事件委托复制、路由与深链、检索弹层、阅读辅助 |
 | `src/template.mjs` | 纯函数 `renderBook(rootDir)`，自动计算卷统计、中文大写印章、近三月标记与 `lang-tag` |
+| `fonts/`、`licenses.html` | 自托管 `STIX Two Text` 与 `LXGW Neo ZhiSong` 子集 WOFF2、`charset.txt`、协议全文及 IPA 原始字体切换页 |
+| `scripts/subset-fonts.mjs` | 基于 `uvx fonttools[woff]` 按本书实际用字重新生成 `lxgw-neo-zhisong-400.woff2` 与 `charset.txt` |
 | `scripts/build.mjs` | 生成 `index.html`；`--check` 校验成品与 `src/` 逐字节一致 |
 | `scripts/preview.mjs` | 复用 `tests/lib/cdp.mjs` 生成 1280×800 封面、名录页与人物页预览图 |
 | `tests/lib/cdp.mjs` | 零依赖 Chrome DevTools Protocol 公共会话封装 |
@@ -23,12 +26,12 @@
 - **25 位宗师、81 式秘技**。人物页以 `data-page`、`data-title`、`data-progress` 和 `aria-labelledby` 接入导航；路由支持封面、`#directory`、人物 ID 与 `#prompt-*` 单招深链。
 - **67 式属于近三月窗口**（构建时按发布日期 `>= 2026-09-27` 渲染 `.prompt-recent`）；**全部 81 张卡**在 `.prompt-foot` 右侧单行显示 `.prompt-signal`（64 张带 X/GitHub 公开快照，17 张标明来源平台无公开计数）；**54 条 `.prompt-note`** 写明归属、依赖与限制，另有 1 条 Tibo 额度警告。
 - **四卷映射**：工程交付（6 位 23 式）、上下文与验证（6 位 21 式）、产品与协作（6 位 14 式）、知识与表达（7 位 23 式）。
-- **人物页结构**：`.folio-line` → `.master-head`（印章、姓名、账号、身份、心法）→ `.master-dossier`（两段深描、三条原则、可选引语）→ 招式目录（≥2 式时出现，共 16 页 72 项，桌面带左右滑动按钮与滚轮横滑，移动端支持触控横滑）→ `.moves` 中的 `.prompt` 卡。卡内顺序为粘性 `.prompt-head`、双语正文（带 `.lang-tag` 原文/译文标识）、超长卡 `.prompt-fold-bar`、可选警告/编者注、单行 `.prompt-foot`。
+- **人物页结构**：`.folio-line` → `.master-head`（印章、姓名、账号、身份、心法）→ `.master-dossier`（流派与式数、两段深描、三条原则、可选引语）→ 招式目录（≥2 式时出现，共 16 页 72 项，桌面带左右滑动按钮与滚轮横滑，移动端支持触控横滑）→ `.moves` 中的 `.prompt` 卡。卡内顺序为粘性 `.prompt-head`、双语正文（带 `.lang-tag` 原文/译文标识）、超长卡 `.prompt-fold-bar`、可选警告/编者注、单行 `.prompt-foot`。
 
 ## 样式与视觉中心对齐
 
-- 根变量集中在 `src/styles/tokens.css`：`--lacquer`/`--lacquer-deep` 为封面深绛红漆面，`--gold` 系列为鎏金，`--paper`/`--sheet` 为宣纸，`--cinnabar` 为朱砂印章，`--ink` 为墨色。
-- `.book-bar` 使用三列 CSS Grid（`minmax(0, 1fr) auto minmax(0, 1fr)`）并显式固定各列，确保封面与所有内页的中间进度指示器精确位于页面水平中轴；右侧 `.bar-end` 放置常驻 `[ 中 | EN ]` 分段切换控件（`lang.js` 管理 `book.dataset.lang` 与 `localStorage` 键 `kuihua:lang`，联动双语栏次序、复制菜单首项、检索摘要优先级与打印布局）和翻页按钮。封面通过等宽外侧按钮（桌面 `124px`、中屏 `102px`、小屏 `90px`）保持“宗师名录”与底部卷名同轴。
+- 根变量集中在 `src/styles/tokens.css`：`--lacquer`/`--lacquer-deep` 为封面深绛红漆面，`--gold` 系列为鎏金，`--paper`/`--sheet` 为宣纸，`--cinnabar` 为朱砂印章，`--ink` 为墨色；字体采用同源 `./fonts/` 自托管 `STIX Two Text`（`size-adjust: 108%`）与 `LXGW Neo ZhiSong` 子集（`size-adjust: 95%`、`ascent-override: 93%`、`descent-override: 25%`），并预加载三份 WOFF2。`--font-cjk` 与 `--font-english` 分离，切换英文时在 `html[lang="en"]` 上覆盖 `--font-serif: var(--font-english)`，`html[data-font-source="ipa"]` 切回本机 `IPAexMincho` / `IPAmjMincho`。
+- `.book-bar` 使用三列 CSS Grid（`minmax(0, 1fr) auto minmax(0, 1fr)`）确保中间进度指示器与「目录 · 检索」链接精确位于页面水平中轴；左侧 `.bar-start` 固定将「首页」（`#home-page`）锚定在最外侧，内侧放「上一页」（目录页隐藏 `#prev-page` 避免双返封面按钮）；右侧 `.bar-end` 对称地将翻页按钮 `#next-page` 置于内侧，固定宽度的 `[ 中 | EN ]` 分段切换控件（`lang.js` 以纯文本/属性方式替换 `[data-en*]`，联动双语栏次序、复制菜单首项、检索摘要、标签页与打印布局）锚定在最右边缘，全书 27 页翻页时不发生横跳。封面底栏仅保留最右的语言切换。封面将主按钮「开卷研读」（`Open Book`）置于金色焦点中轴，左右外侧「宗师名录」与「检索全书」等宽对称（桌面中文 `124px` / 英文 `132px`）。
 - `.cover-frame` 采用上下对称内边距；带 `letter-spacing` 的封面标题、副题、说明行与按钮通过对称 `padding-left` 补偿末字字距，消除光学右偏或左偏。
 - `.prompt-head` 使用 `align-items: center` 与粘性吸顶（`position: sticky; top: 0`）；混排行统一使用 `font-weight: 700` 消除 macOS `Songti SC` `800` 字重的垂直度量上跳；`.master-creed` 采用 `flex` 悬挂排布将 `.creed-tag` 锁在第一行中轴；`.prompt-no`、`.prompt-recent`、`.creed-tag`、`.lang-tag`、`.warning-label` 统一使用 `inline-flex` 并补光学上内边距；`.move-jump-text` 承担省略号截断；`.moves-nav`、`.directory-group-head` 与 `.search-head` 均采用 `align-items: center`。
 - 手机端底栏链接使用 `text-decoration: underline; text-underline-offset: 3px;` 代替 `border-bottom`，保证 44px 触控热区下划线依然紧贴文字；`.prompt-foot a` 同样改用 `text-decoration: underline` 避免单边边框引发的垂直位移。
@@ -56,6 +59,6 @@
 
 ## 验证与发布
 
-- `.github/workflows/deploy.yml` 依次运行 `node scripts/build.mjs --check` 与 `node --test tests/*.test.mjs`，通过后将 `index.html`、`favicon.svg`、`LICENSE`、`NOTICE`、`.nojekyll`、`docs/preview*.jpg` 与 `docs/sources.md` 复制到 `_site/` 并发布至 GitHub Pages。
+- `.github/workflows/deploy.yml` 依次运行 `node scripts/build.mjs --check` 与 `node --test tests/*.test.mjs`，通过后将 `index.html`、`favicon.svg`、`licenses.html`、`fonts/*`、`LICENSE`、`NOTICE`、`.nojekyll`、`docs/preview*.jpg` 与 `docs/sources.md` 复制到 `_site/` 并发布至 GitHub Pages。
 - `tests/book.test.mjs` 校验 `renderBook()` 与提交的 `index.html` 逐字节一致、全部内容/样式/归属契约；`tests/release.test.mjs` 校验版本、双语 README、预览图、工作流与许可；`tests/browser.test.mjs` 基于 `tests/lib/cdp.mjs` 运行真实 Chromium 回归（含 162 次复制逐字比对、键盘滚动、居中精度、81 条单行页脚、深链、检索导航、折叠复制、七档视口与打印）。
 - 版本约束：`VERSION`、`package.json`、`index.html` 的 `<meta name="version">`、`CHANGELOG.md` 当前小节与两份 README 保持一致；`_site/` 仅在 CI 生成并被忽略。

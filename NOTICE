@@ -1,43 +1,30 @@
-# NOTICE
+# Notice
 
-The source code in this repository (HTML structure, CSS, JavaScript, templates,
-build scripts, tests and deployment configuration — including `src/styles/`,
-`src/scripts/`, `src/template.mjs` and `scripts/`) is licensed under the MIT
-License; see `LICENSE`.
+This repository contains two kinds of material:
 
-## Third-party prompt texts
+## Original code and site assets
 
-The prompts, author names, handles, dates, quoted words and linked source
-material remain the work of their respective authors. They are reproduced here
-for study, commentary and reference, with links to their public originals.
-They are not relicensed by this repository. Copyright in each prompt belongs
-to its author. If you plan to republish, redistribute commercially, or use
-these texts beyond personal study, check the author's terms and the source
-platform's rules first.
-
-This project is independent and is not affiliated with, sponsored by or
-endorsed by any included author, employer or platform.
+The HTML structure, CSS, JavaScript, templates, build scripts, tests, deployment workflow, brand mark (`favicon.svg`), and preview screenshots are copyright (c) 2026 Wang Hao. Code is licensed under the MIT License in `LICENSE`.
 
 ## Original editorial work
 
-The following are Wang Hao's original editorial work, (c) 2026 Wang Hao, all
-rights reserved, and are not licensed under MIT:
+The Chinese and English editorial writing — book structure, volume taxonomy, master biographies, guiding principles, trend board, editor's notes, reference translations, and layout choices — is curated and written for this anthology. Please credit the repository if you quote or adapt those notes.
 
-- Chinese dossiers, editorial notes, translations and reference English
-  translations in `index.html` and `src/data/`
-- The selection, ordering and compilation of the 25 masters and 81 prompts
-- `docs/sources.md` and `docs/architecture.md`
-- Preview images in `docs/preview.jpg`, `docs/preview-zh-CN.jpg` and
-  `docs/preview-master.jpg`
-- The sunflower brand mark and `favicon.svg`
+## Self-hosted fonts
 
-The two README files may be read, quoted and linked freely; no permission is
-granted to republish the complete book or its original editorial content under
-the MIT licence.
+All webfonts are served locally from `./fonts/` with zero third-party runtime requests:
 
-## Runtime assets
+- `fonts/stix-two-text-latin.woff2` and `fonts/stix-two-text-italic-latin.woff2`: **STIX Two Text**, licensed under the SIL Open Font License 1.1 (see `fonts/OFL-STIXTwoText.txt`).
+- `fonts/lxgw-neo-zhisong-400.woff2`: **LXGW Neo ZhiSong** subset (400 weight, generated from upstream `v1.071` via `scripts/subset-fonts.mjs`), licensed under the IPA Font License 1.0 (see `fonts/LICENSE-LXGWNeoZhiSong.txt`).
 
-The page uses no third-party fonts, scripts, styles, images or models at
-runtime. Chinese and Latin typography uses the operating system's installed
-serif fonts. The favicon, cover sigil, layout and interactions were authored
-for this project.
+Human-readable licence attributions and a local original-IPA-font switch (`IPAexMincho` / `IPAmjMincho`) are provided in `licenses.html`.
+
+## Third-party prompt texts and quotations
+
+The prompt texts, author names, social handles, source links, and quoted excerpts remain the work and property of their respective authors. They are included here with attribution and source links for reference and learning, and are not relicensed by this repository.
+
+No affiliation with or endorsement by any included author, company, or platform is implied. Before redistributing third-party prompt text or using it commercially, review the original author's terms and the source platform's terms.
+
+## External runtime resources
+
+The built book loads no third-party fonts, scripts, styles, images or models at runtime. All referenced source links open only when the reader clicks them.

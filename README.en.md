@@ -31,11 +31,11 @@
 </table>
 
 - **One master per page (25 leaves).** Cinnabar seal, handle and role, a one-line Xinfa (guiding principle), a two-paragraph biography, and three working principles introducing every move collected for that master.
-- **81 bilingual prompts, 162 clean copy actions, and default language switch.** Chinese and English each copy independently with headings, lists, and inline emphasis preserved — never dragging in titles, dates, metrics, or editor's notes. A persistent `[ 中 | EN ]` toggle in the bottom bar keeps Chinese primary by default and switches to English primary / Chinese secondary (updating card order, copy-menu default order, search snippets, and `localStorage`). The five longest prompts fold cleanly via CSS while staying 100% copyable and searchable.
+- **81 bilingual prompts, 162 clean copy actions, and full-site language switch.** Chinese and English each copy independently with headings, lists, and inline emphasis preserved — never dragging in titles, dates, metrics, or editor's notes. A persistent `[ 中 | EN ]` toggle in the bottom bar keeps Chinese primary by default and switches the entire interface and editorial content (cover, directory, dossiers, move titles, editor's notes, book bar, search command bar, copy feedback, and tab titles) into English primary / Chinese secondary, persisted in `localStorage`. The five longest prompts fold cleanly via CSS while staying 100% copyable and searchable.
 - **Four volumes and directory overview.** Organized into Engineering Delivery, Context & Verification, Product & Collaboration, and Knowledge & Expression. The Master Directory pairs the 25-entry index with five recent-practice currents and six sourced notes from Anthropic, OpenAI, Google DeepMind, Microsoft Research, Ethan Mollick, and Simon Willison.
 - **Traceable sources and boundaries.** 67 cards carry a recent-window badge, all 81 show their original date, source link, and a uniform single-line public metric or explicit "no public counter" label, and 54 editor's notes document adaptations, shared credits, tool dependencies, and caveats.
-- **Full-text search and deep links.** Accessible from the cover, directory, and bottom bar (or press `/`), searching names, aliases (such as `Tibo` and `steipete`), handles, roles, creeds, notes, and both prompt bodies with highlighted snippets. Multi-move pages (≥ 2 moves, 16 total) add a horizontal move directory rail, alongside `#prompt-*` deep links.
-- **Genuinely offline across devices and print.** Root `index.html` makes no external requests for fonts, scripts, or images and opens directly from `file://`. Primary mobile actions meet 44px touch targets, and printing reveals all 27 leaves unfolded.
+- **Full-text search and deep links.** Accessible from the cover, directory, and bottom bar (or press `/`) as a single-row command bar, searching bilingual names, aliases (such as `Tibo` and `steipete`), handles, roles, creeds, notes, and both prompt bodies with highlighted snippets. Multi-move pages (≥ 2 moves, 16 total) add a horizontal move directory rail, the bottom bar keeps a `Home` button on inner pages, and `#prompt-*` deep links jump straight to any card.
+- **Self-hosted offline fonts across devices and print.** Bundles `STIX Two Text` and a book-subsetted `LXGW Neo ZhiSong` WOFF2 set (~332 KB total) from the same origin with zero third-party runtime requests, keeping Latin/CJK baselines and lining numerals aligned across macOS, Windows, and Linux. The directory footer links to `licenses.html` with full licence texts and a local original-IPA-font toggle. Primary mobile actions meet 44px touch targets, and printing reveals all 27 leaves unfolded.
 
 ## The four volumes
 
@@ -63,8 +63,10 @@ Then open <http://localhost:4173/>.
 | Path | Responsibility |
 | --- | --- |
 | `index.html` | Generated single-file interactive book with inline styles, markup, scripts, and content |
-| `src/` | SSOT JSON data (`src/data/`), modular CSS (`src/styles/`), scripts (`src/scripts/`), and HTML template (`src/template.mjs`) |
-| `scripts/` | Zero-dependency build/freshness checker (`build.mjs`) and preview generator (`preview.mjs`) |
+| `src/` | SSOT JSON data (`src/data/`, including English locale `src/data/en/`), modular CSS (`src/styles/`), scripts (`src/scripts/`), and HTML template (`src/template.mjs`) |
+| `fonts/` | Self-hosted `STIX Two Text` and `LXGW Neo ZhiSong` subset WOFF2 files, `charset.txt`, and licence texts |
+| `licenses.html` | Font and code licence page with a toggle for local original IPA fonts (`IPAexMincho` / `IPAmjMincho`) |
+| `scripts/` | Build/freshness checker (`build.mjs`), preview generator (`preview.mjs`), and font subsetter (`subset-fonts.mjs`) |
 | `package.json` | Common Node 24 task scripts (`build`, `build:check`, `preview`, `test`) |
 | `favicon.svg` | Lacquer-red and gold sunflower favicon echoing the cover sigil |
 | `docs/architecture.md` | Source layout, leaf model, routing, search, copy logic, and publishing contracts |
@@ -104,14 +106,14 @@ gh workflow run deploy.yml --ref main -R RedHeartSecretMan/kuihua-baodian
 The workflow runs three stages:
 
 1. **test** — checks `index.html` matches `src/`, then runs static contract and browser tests;
-2. **build** — copies `index.html`, `favicon.svg`, `LICENSE`, `NOTICE`, `.nojekyll`, all three previews, and `docs/sources.md` into `_site/`;
+2. **build** — copies `index.html`, `favicon.svg`, `licenses.html`, `fonts/`, `LICENSE`, `NOTICE`, `.nojekyll`, all three previews, and `docs/sources.md` into `_site/`;
 3. **deploy** — publishes through the official GitHub Pages actions.
 
 ## Sources, attribution and licence
 
 - **Originals and translations.** English prompts are transcribed from authors' public posts, blogs, papers, or repositories with reference Chinese translations; Chinese prompts carry reference English translations. Original links and dates appear in each card footer and [`docs/sources.md`](docs/sources.md).
 - **Boundaries.** This project is independent of all included authors. Authors retain rights to their original prompts; translations, biographies, editor's notes, and layout are editorial work. Confirm each author's terms before republishing or commercial use.
-- **No external runtime assets.** The page makes no external requests for fonts, scripts, or images, relying solely on system serif fonts.
+- **No third-party runtime assets.** The page makes no external requests for fonts, scripts, or images, loading only same-origin webfonts from `./fonts/`.
 
 Licence scope:
 
@@ -121,4 +123,4 @@ Licence scope:
 
 ## Version
 
-The current release is **0.1.0**. See [`CHANGELOG.md`](CHANGELOG.md).
+The current release is **0.1.1**. See [`CHANGELOG.md`](CHANGELOG.md).
