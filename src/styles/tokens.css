@@ -1,0 +1,67 @@
+:root {
+  --ink: #2b1b14;
+  --ink-soft: #3d2a1e;
+  --paper: #f5ebd4;
+  --sheet: #fffaf0;
+  --sheet-bright: #fffcf4;
+  --line: #d2ba8d;
+  --line-soft: #e4d2ae;
+  --muted: #765d49;
+  --cinnabar: #a13120;
+  --cinnabar-deep: #7c2318;
+  --gold: #c49a52;
+  --gold-bright: #efd18a;
+  --gold-pale: #d9bd83;
+  --lacquer: #2b1212;
+  --lacquer-deep: #150a0a;
+  --font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+  --font-english: Georgia, "Noto Serif SC", "Times New Roman", serif;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { height: 100%; }
+body {
+  min-height: 100%;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(107, 56, 35, 0.42), transparent 56%),
+    #130b0a;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  line-height: 1.7;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4, p, ul, ol { margin-top: 0; }
+[hidden] { display: none !important; }
+a { color: inherit; }
+button { color: inherit; font: inherit; }
+::selection { background: #e7c66f; color: #28130c; }
+:focus-visible { outline: 3px solid #2456b3; outline-offset: 3px; }
+.cover-leaf :focus-visible, .book-bar :focus-visible { outline-color: #f6db9c; }
+.sr-only {
+  position: absolute !important; width: 1px !important; height: 1px !important;
+  padding: 0 !important; margin: -1px !important; overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important; white-space: nowrap !important; border: 0 !important;
+}
+.svg-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.icon { width: 1.1em; height: 1.1em; display: block; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Keep reading areas scrollable without exposing a scrollbar that shifts the visual center. */
+html, body, .page-scroll, .moves-nav-list, .search-results, .prompt-pre {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+html::-webkit-scrollbar, body::-webkit-scrollbar,
+.page-scroll::-webkit-scrollbar, .moves-nav-list::-webkit-scrollbar,
+.search-results::-webkit-scrollbar, .prompt-pre::-webkit-scrollbar {
+  width: 0 !important;
+  height: 0 !important;
+  display: none !important;
+}
