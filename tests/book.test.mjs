@@ -198,3 +198,32 @@ test('the book is self-contained and has a centered branded favicon', () => {
   assert.doesNotMatch(html, /fonts\.googleapis\.com|@import\s+url\(|url\(["']?https?:/i);
   assert.equal(count(/\{\{(?:PERSON|ACCOUNT|SECRET)_|@@[A-Z_]+@@/g), 0);
 });
+
+test('self-hosted fonts, licences page and 100% CJK charset coverage are present', () => {
+  for (const rel of [
+    'licenses.html',
+    'fonts/stix-two-text-latin.woff2',
+    'fonts/stix-two-text-italic-latin.woff2',
+    'fonts/lxgw-neo-zhisong-400.woff2',
+    'fonts/OFL-STIXTwoText.txt',
+    'fonts/LICENSE-LXGWNeoZhiSong.txt',
+    'fonts/charset.txt',
+  ]) {
+    assert.ok(statSync(new URL(`../${rel}`, import.meta.url)).size > 100, `missing or empty ${rel}`);
+  }
+  const charset = new Set([...read('fonts/charset.txt')]);
+  const missing = new Set();
+  for (const page of [html, read('licenses.html')]) {
+    const visible = page
+      .replace(/<style[\s\S]*?<\/style>/g, '')
+      .replace(/<script[\s\S]*?<\/script>/g, '')
+      .replace(/<[^>]+>/g, ' ');
+    for (const ch of visible) {
+      if (/[\u4e00-\u9fff]/.test(ch) && !charset.has(ch)) missing.add(ch);
+    }
+  }
+  assert.deepEqual([...missing], [], `CJK chars missing from fonts/charset.txt: ${[...missing].join('')}`);
+  assert.match(html, /rel="preload" as="font" type="font\/woff2" href="\.\/fonts\/lxgw-neo-zhisong-400\.woff2"/);
+  assert.match(html, /href="\.\/licenses\.html"/);
+  assert.match(html, /class="voice-dot after-cjk-close"/);
+});

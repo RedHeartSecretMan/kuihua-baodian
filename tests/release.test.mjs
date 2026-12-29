@@ -102,7 +102,8 @@ test('Pages workflow runs tests, publishes only the static book, and scopes perm
   assert.match(workflow, /actions\/setup-node@v6/);
   assert.match(workflow, /node-version: 24/);
   assert.match(workflow, /node --test tests\/\*\.test\.mjs/);
-  assert.match(workflow, /cp index\.html favicon\.svg LICENSE NOTICE \.nojekyll _site\//);
+  assert.match(workflow, /cp index\.html favicon\.svg licenses\.html LICENSE NOTICE \.nojekyll _site\//);
+  assert.match(workflow, /cp fonts\/\* _site\/fonts\//);
   assert.match(workflow, /cp docs\/preview\.jpg docs\/preview-zh-CN\.jpg docs\/preview-master\.jpg _site\/docs\//);
   assert.match(workflow, /cp docs\/sources\.md _site\/docs\//);
   assert.doesNotMatch(workflow, /sources-base|sources-kol/);
@@ -125,7 +126,13 @@ test('MIT code licence and third-party prompt boundaries are documented', () => 
   assert.match(notice, /not relicensed by this repository/i);
   assert.match(notice, /Original editorial work/);
   assert.match(notice, /favicon\.svg/);
+  assert.match(notice, /STIX Two Text/);
+  assert.match(notice, /LXGW Neo ZhiSong/);
   assert.match(notice, /no third-party fonts, scripts, styles, images or models at/i);
   assert.match(readme, /\[MIT\]\(LICENSE\)/);
   assert.match(readme, /\[`NOTICE`\]\(NOTICE\)/);
+  const licenses = read('licenses.html');
+  for (const m of licenses.matchAll(/href="\.\/([^"]+)"/g)) {
+    assert.ok(existsSync(path.resolve(root, m[1])), `licenses.html has missing local link: ${m[1]}`);
+  }
 });

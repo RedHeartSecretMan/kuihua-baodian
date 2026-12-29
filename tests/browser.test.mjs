@@ -819,6 +819,34 @@ test('real-browser regression', { timeout: 240000 }, async (t) => {
       assert.deepEqual(state, { page: 'cover', prev: 'none', next: 'none' });
     });
 
+    await t.test('self-hosted fonts load over file:// and support IPA font-source override', async () => {
+      await navigate(`${target}#directory`);
+      await sleep(250);
+      const fontInfo = await evaluate(`(async () => {
+        await document.fonts.ready;
+        return [...document.fonts].map((f) => ({ family: f.family.replace(/^"|"$/g, ''), status: f.status }));
+      })()`);
+      assert.ok(fontInfo.some((f) => f.family === 'STIX Two Text' && f.status === 'loaded'), JSON.stringify(fontInfo));
+      assert.ok(fontInfo.some((f) => f.family === 'LXGW Neo ZhiSong' && f.status === 'loaded'), JSON.stringify(fontInfo));
+
+      await send('DOM.enable');
+      await send('CSS.enable');
+      const doc = await send('DOM.getDocument');
+      const figSpan = await send('DOM.querySelector', { nodeId: doc.root.nodeId, selector: '.voice-item:nth-child(3) figcaption span' });
+      const pf = await send('CSS.getPlatformFontsForNode', { nodeId: figSpan.nodeId });
+      const families = pf.fonts.map((f) => f.familyName);
+      assert.ok(families.includes('STIX Two Text'), JSON.stringify(pf));
+      assert.ok(families.includes('LXGW Neo ZhiSong'), JSON.stringify(pf));
+      assert.ok(!families.includes('Songti SC'), JSON.stringify(pf));
+
+      // IPA font source override persisted in localStorage across full reload
+      await evaluate(`localStorage.setItem('kuihua:font-source', 'ipa'); true`);
+      await send('Page.reload');
+      await sleep(300);
+      assert.equal(await evaluate(`document.documentElement.dataset.fontSource`), 'ipa');
+      await evaluate(`localStorage.removeItem('kuihua:font-source'); delete document.documentElement.dataset.fontSource; true`);
+    });
+
     await t.test('no runtime exceptions or console errors', () => {
       assert.deepEqual(runtimeErrors, []);
       assert.deepEqual(consoleErrors, []);
