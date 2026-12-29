@@ -1,3 +1,30 @@
+@font-face {
+  font-family: "STIX Two Text";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  size-adjust: 108%;
+  src: url("./fonts/stix-two-text-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "STIX Two Text";
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+  size-adjust: 108%;
+  src: url("./fonts/stix-two-text-italic-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "LXGW Neo ZhiSong";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 95%;
+  ascent-override: 93%;
+  descent-override: 25%;
+  src: url("./fonts/lxgw-neo-zhisong-400.woff2") format("woff2");
+}
+
 :root {
   --ink: #2b1b14;
   --ink-soft: #3d2a1e;
@@ -14,14 +41,19 @@
   --gold-pale: #d9bd83;
   --lacquer: #2b1212;
   --lacquer-deep: #150a0a;
-  --font-cjk: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
-  --font-english: Georgia, "Noto Serif SC", "Times New Roman", serif;
+  --font-cjk: "STIX Two Text", "LXGW Neo ZhiSong", "Songti SC", "STSong", "Source Han Serif SC", Georgia, serif;
+  --font-english: "STIX Two Text", "LXGW Neo ZhiSong", Georgia, "Times New Roman", serif;
   --font-serif: var(--font-cjk);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 html[lang="en"] {
   --font-serif: var(--font-english);
+}
+
+html[data-font-source="ipa"] {
+  --font-cjk: "STIX Two Text", "IPAexMincho", "IPAmjMincho", "Songti SC", "STSong", Georgia, serif;
+  --font-english: "STIX Two Text", "IPAexMincho", "IPAmjMincho", Georgia, "Times New Roman", serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -38,6 +70,8 @@ body {
     radial-gradient(ellipse at 50% 0%, rgba(107, 56, 35, 0.42), transparent 56%),
     #130b0a;
   font-family: var(--font-serif);
+  font-feature-settings: "kern" 1, "liga" 1;
+  font-variant-numeric: lining-nums tabular-nums;
   font-size: 16px;
   line-height: 1.7;
   text-rendering: optimizeLegibility;

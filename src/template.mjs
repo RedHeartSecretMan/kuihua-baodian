@@ -406,7 +406,8 @@ ${itemsHtml}
     .map((v, idx) => {
       const enVoice = enBook.voices[idx];
       if (!enVoice?.quote || !enVoice?.attribution) throw new Error(`Missing English voice at index ${idx}`);
-      return `<figure class="voice-item"><blockquote data-en="${escapeHtml(enVoice.quote)}">${escapeHtml(v.quote)}</blockquote><figcaption><span data-en="${escapeHtml(enVoice.attribution)}">${escapeHtml(v.attribution)}</span> · <a href="${escapeHtml(v.sourceUrl)}" target="_blank" rel="noopener" data-en="Source">${escapeHtml(v.sourceLabel)}</a></figcaption></figure>`;
+      const dotCls = v.attribution.endsWith('）') ? 'voice-dot after-cjk-close' : 'voice-dot';
+      return `<figure class="voice-item"><blockquote data-en="${escapeHtml(enVoice.quote)}">${escapeHtml(v.quote)}</blockquote><figcaption><span data-en="${escapeHtml(enVoice.attribution)}">${escapeHtml(v.attribution)}</span><span class="${dotCls}" aria-hidden="true"></span><a href="${escapeHtml(v.sourceUrl)}" target="_blank" rel="noopener" data-en="Source">${escapeHtml(v.sourceLabel)}</a></figcaption></figure>`;
     })
     .join('');
 
@@ -425,6 +426,18 @@ ${itemsHtml}
   <meta name="description" content="${escapeHtml(book.description)}">
   <meta name="version" content="${escapeHtml(version)}">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="font" type="font/woff2" href="./fonts/stix-two-text-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="./fonts/stix-two-text-italic-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="./fonts/lxgw-neo-zhisong-400.woff2" crossorigin>
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('kuihua:font-source') === 'ipa') {
+          document.documentElement.dataset.fontSource = 'ipa';
+        }
+      } catch (e) {}
+    })();
+  </script>
   <link rel="canonical" href="${escapeHtml(book.canonicalUrl)}">
   <meta property="og:type" content="website">
   <meta property="og:title" content="${escapeHtml(book.coverTitle)}">
@@ -516,7 +529,7 @@ ${directoryGroupsHtml}
               <h3 id="voices-title" data-en="Field Notes">名家按语</h3>
               <div class="voices-grid">${voicesHtml}</div>
             </section>
-            <p class="directory-foot" data-en="Verified ${escapeHtml(book.verifiedDate)} · Recent: ${escapeHtml(enBook.recentWindowLabel)} · Metrics are verification-day snapshots.">核验于 ${escapeHtml(book.verifiedDate)} · 近三月指 ${escapeHtml(book.recentWindowLabel)} · 热度为核验日公开快照</p>
+            <p class="directory-foot"><span data-en="Verified ${escapeHtml(book.verifiedDate)} · Recent: ${escapeHtml(enBook.recentWindowLabel)} · Metrics are verification-day snapshots.">核验于 ${escapeHtml(book.verifiedDate)} · 近三月指 ${escapeHtml(book.recentWindowLabel)} · 热度为核验日公开快照</span><span class="voice-dot" aria-hidden="true"></span><a href="./licenses.html" data-en="Licences">许可</a></p>
           </div>
         </div>
       </section>

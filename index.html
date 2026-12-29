@@ -9,6 +9,18 @@
   <meta name="description" content="葵花宝典：贰拾伍 位 AI 宗师的 捌拾壹 式亲传 prompt，一页一人，含人物深描、来源与中英对照。">
   <meta name="version" content="0.1.1">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="font" type="font/woff2" href="./fonts/stix-two-text-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="./fonts/stix-two-text-italic-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="./fonts/lxgw-neo-zhisong-400.woff2" crossorigin>
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('kuihua:font-source') === 'ipa') {
+          document.documentElement.dataset.fontSource = 'ipa';
+        }
+      } catch (e) {}
+    })();
+  </script>
   <link rel="canonical" href="https://redheartsecretman.github.io/kuihua-baodian/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="葵花宝典 · 群侠心法录">
@@ -19,6 +31,33 @@
   <meta property="og:image:height" content="800">
   <meta name="twitter:card" content="summary_large_image">
   <style>
+@font-face {
+  font-family: "STIX Two Text";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  size-adjust: 108%;
+  src: url("./fonts/stix-two-text-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "STIX Two Text";
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+  size-adjust: 108%;
+  src: url("./fonts/stix-two-text-italic-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "LXGW Neo ZhiSong";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 95%;
+  ascent-override: 93%;
+  descent-override: 25%;
+  src: url("./fonts/lxgw-neo-zhisong-400.woff2") format("woff2");
+}
+
 :root {
   --ink: #2b1b14;
   --ink-soft: #3d2a1e;
@@ -35,14 +74,19 @@
   --gold-pale: #d9bd83;
   --lacquer: #2b1212;
   --lacquer-deep: #150a0a;
-  --font-cjk: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
-  --font-english: Georgia, "Noto Serif SC", "Times New Roman", serif;
+  --font-cjk: "STIX Two Text", "LXGW Neo ZhiSong", "Songti SC", "STSong", "Source Han Serif SC", Georgia, serif;
+  --font-english: "STIX Two Text", "LXGW Neo ZhiSong", Georgia, "Times New Roman", serif;
   --font-serif: var(--font-cjk);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 html[lang="en"] {
   --font-serif: var(--font-english);
+}
+
+html[data-font-source="ipa"] {
+  --font-cjk: "STIX Two Text", "IPAexMincho", "IPAmjMincho", "Songti SC", "STSong", Georgia, serif;
+  --font-english: "STIX Two Text", "IPAexMincho", "IPAmjMincho", Georgia, "Times New Roman", serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -59,6 +103,8 @@ body {
     radial-gradient(ellipse at 50% 0%, rgba(107, 56, 35, 0.42), transparent 56%),
     #130b0a;
   font-family: var(--font-serif);
+  font-feature-settings: "kern" 1, "liga" 1;
+  font-variant-numeric: lining-nums tabular-nums;
   font-size: 16px;
   line-height: 1.7;
   text-rendering: optimizeLegibility;
@@ -802,7 +848,31 @@ html::-webkit-scrollbar, body::-webkit-scrollbar,
 .voice-item { margin: 0; padding: 13px 16px 14px; background: rgba(255, 250, 238, 0.62); border: 1px solid var(--line-soft); border-left: 2px solid var(--cinnabar); border-radius: 3px 7px 7px 3px; }
 .voice-item blockquote { margin: 0; color: #493426; font-family: var(--font-serif); font-size: 0.86rem; line-height: 1.8; }
 .voice-item figcaption { margin-top: 6px; color: #7a5e47; font-family: var(--font-serif); font-size: 0.73rem; line-height: 1.6; }
-.voice-item figcaption a { color: #8b3523; text-decoration: underline; text-decoration-color: rgba(139, 53, 35, 0.4); text-underline-offset: 2px; }
+.voice-dot {
+  display: inline-block;
+  width: 3px;
+  height: 3px;
+  margin: 0 7px;
+  border-radius: 50%;
+  background: #a18b73;
+  vertical-align: middle;
+  transform: translateY(-1.5px);
+}
+.voice-dot.after-cjk-close { margin-left: 1px; }
+.book[data-lang="en"] .voice-dot.after-cjk-close { margin-left: 7px; }
+.voice-item figcaption a,
+.directory-foot a {
+  color: #8b3523;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  transition: text-decoration-color 150ms ease;
+}
+.voice-item figcaption a:hover,
+.voice-item figcaption a:focus-visible,
+.directory-foot a:hover,
+.directory-foot a:focus-visible { text-decoration-color: currentColor; }
 .directory-foot { margin: 30px 0 0; padding-top: 13px; border-top: 1px solid var(--line-soft); color: #715a45; font-family: var(--font-serif); font-size: 0.74rem; line-height: 1.7; text-align: center; }
 
 /* Copy menu */
@@ -1633,9 +1703,9 @@ html::-webkit-scrollbar, body::-webkit-scrollbar,
             </section>
             <section class="editorial-voices" aria-labelledby="voices-title">
               <h3 id="voices-title" data-en="Field Notes">名家按语</h3>
-              <div class="voices-grid"><figure class="voice-item"><blockquote data-en="“Some instructions and interventions designed for earlier models add cost, cause side effects, or no longer work.”">“一些为早期模型设计的指令和干预，增加了成本、造成副作用，或者已不再有效。”</blockquote><figcaption><span data-en="Anthropic docs, “Prompting Claude Fable 5.2” · 2026-11 (via Simon Willison, 11-10)">Anthropic 官方文档《Prompting Claude Fable 5.2》· 2026-11（经 Simon Willison 11-10 转引；中译）</span> · <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2" target="_blank" rel="noopener" data-en="Source">来源</a></figcaption></figure><figure class="voice-item"><blockquote data-en="“Models understand nuance and ambiguity much better now, so overly specific guidance that used to help can actually get in the way.”">“模型现在对细微差别和模糊性的理解好多了，所以过去有帮助的过度具体指导，如今反而可能妨碍结果。”</blockquote><figcaption><span data-en="Eric Provencher, OpenAI Developer Experience · GPT-6 guide, 2026-10-02">Eric Provencher，OpenAI 开发者体验 · GPT-6 指南，2026-10-02（中译）</span> · <a href="https://openai.com/index/practical-guide-building-gpt-6" target="_blank" rel="noopener" data-en="Source">来源</a></figcaption></figure><figure class="voice-item"><blockquote data-en="“In early 2026, both OpenAI and Anthropic were advising people to spell out details in skills; by September, both were advising cutting instructions down.”">“2026 年初，OpenAI 与 Anthropic 都在建议人们在 skills 里把细节写清楚；到 9 月，两家都在建议把指令削减。”</blockquote><figcaption><span data-en="Ethan Mollick, Wharton professor · 2026-11-30">Ethan Mollick，沃顿商学院教授 · 2026-11-30（中译）</span> · <a href="https://www.oneusefulthing.org/p/the-organizational-ai-gap" target="_blank" rel="noopener" data-en="Source">来源</a></figcaption></figure><figure class="voice-item"><blockquote data-en="“Without internet access or skills, all three models scored below 4%. With Mass Spec Skills added, roughly 97% of attempts identified and verified the exact molecule.”">“在没有互联网访问、也没有 skills 时，三个模型的准确率都低于 4%。加入 Mass Spec Skills 后，约 97% 的尝试识别并验证了确切的分子。”</blockquote><figcaption><span data-en="Google DeepMind blog · 2026-11-25 (vendor benchmark)">Google DeepMind 官方博客 · 2026-11-25（厂商自测；中译）</span> · <a href="https://deepmind.google/blog/interpreting-mass-spectra-with-google-antigravity/" target="_blank" rel="noopener" data-en="Source">来源</a></figcaption></figure><figure class="voice-item"><blockquote data-en="“Across 277 real bug-fixing tasks, TokenEconomizer cut costs for multiple AI coding agents by 18.4%–30.9% while keeping success rates broadly flat.”">“在 277 个真实修 bug 任务上，TokenEconomizer 让多种 AI 编码 agent 的成本降低 18.4%–30.9%，任务成功率大体稳定。”</blockquote><figcaption><span data-en="Microsoft Research · 2026-11-16 (author-reported, not independently replicated)">Microsoft Research · 2026-11-16（作者报告，未独立复现；中译）</span> · <a href="https://www.microsoft.com/en-us/research/blog/tokeneconomizer-learning-from-experience-to-make-ai-coding-agents-more-efficient/" target="_blank" rel="noopener" data-en="Source">来源</a></figcaption></figure><figure class="voice-item"><blockquote data-en="“ChatGPT&#x27;s memory feature quietly injected ‘pelican riding a bicycle’ (along with a startlingly long list of other personal context) into the conversation without me asking. I still dislike this feature.”">“ChatGPT 的记忆功能把关于“骑自行车的鹈鹕”（以及一长串令人警觉的其他个人上下文）悄无声息地注入了对话，而我并没有要求它这样做。我仍然不喜欢这个功能。”</blockquote><figcaption><span data-en="Simon Willison · 2026-12-13 field notes">Simon Willison · 2026-12-13 实验札记（中译）</span> · <a href="https://simonwillison.net/2026/Dec/13/astra-is-a-beast/" target="_blank" rel="noopener" data-en="Source">来源</a></figcaption></figure></div>
+              <div class="voices-grid"><figure class="voice-item"><blockquote data-en="“Some instructions and interventions designed for earlier models add cost, cause side effects, or no longer work.”">“一些为早期模型设计的指令和干预，增加了成本、造成副作用，或者已不再有效。”</blockquote><figcaption><span data-en="Anthropic docs, “Prompting Claude Fable 5.2” · 2026-11 (via Simon Willison, 11-10)">Anthropic 官方文档《Prompting Claude Fable 5.2》· 2026-11（经 Simon Willison 11-10 转引；中译）</span><span class="voice-dot after-cjk-close" aria-hidden="true"></span><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2" target="_blank" rel="noopener" data-en="Source">来源</a></figcaption></figure><figure class="voice-item"><blockquote data-en="“Models understand nuance and ambiguity much better now, so overly specific guidance that used to help can actually get in the way.”">“模型现在对细微差别和模糊性的理解好多了，所以过去有帮助的过度具体指导，如今反而可能妨碍结果。”</blockquote><figcaption><span data-en="Eric Provencher, OpenAI Developer Experience · GPT-6 guide, 2026-10-02">Eric Provencher，OpenAI 开发者体验 · GPT-6 指南，2026-10-02（中译）</span><span class="voice-dot after-cjk-close" aria-hidden="true"></span><a href="https://openai.com/index/practical-guide-building-gpt-6" target="_blank" rel="noopener" data-en="Source">来源</a></figcaption></figure><figure class="voice-item"><blockquote data-en="“In early 2026, both OpenAI and Anthropic were advising people to spell out details in skills; by September, both were advising cutting instructions down.”">“2026 年初，OpenAI 与 Anthropic 都在建议人们在 skills 里把细节写清楚；到 9 月，两家都在建议把指令削减。”</blockquote><figcaption><span data-en="Ethan Mollick, Wharton professor · 2026-11-30">Ethan Mollick，沃顿商学院教授 · 2026-11-30（中译）</span><span class="voice-dot after-cjk-close" aria-hidden="true"></span><a href="https://www.oneusefulthing.org/p/the-organizational-ai-gap" target="_blank" rel="noopener" data-en="Source">来源</a></figcaption></figure><figure class="voice-item"><blockquote data-en="“Without internet access or skills, all three models scored below 4%. With Mass Spec Skills added, roughly 97% of attempts identified and verified the exact molecule.”">“在没有互联网访问、也没有 skills 时，三个模型的准确率都低于 4%。加入 Mass Spec Skills 后，约 97% 的尝试识别并验证了确切的分子。”</blockquote><figcaption><span data-en="Google DeepMind blog · 2026-11-25 (vendor benchmark)">Google DeepMind 官方博客 · 2026-11-25（厂商自测；中译）</span><span class="voice-dot after-cjk-close" aria-hidden="true"></span><a href="https://deepmind.google/blog/interpreting-mass-spectra-with-google-antigravity/" target="_blank" rel="noopener" data-en="Source">来源</a></figcaption></figure><figure class="voice-item"><blockquote data-en="“Across 277 real bug-fixing tasks, TokenEconomizer cut costs for multiple AI coding agents by 18.4%–30.9% while keeping success rates broadly flat.”">“在 277 个真实修 bug 任务上，TokenEconomizer 让多种 AI 编码 agent 的成本降低 18.4%–30.9%，任务成功率大体稳定。”</blockquote><figcaption><span data-en="Microsoft Research · 2026-11-16 (author-reported, not independently replicated)">Microsoft Research · 2026-11-16（作者报告，未独立复现；中译）</span><span class="voice-dot after-cjk-close" aria-hidden="true"></span><a href="https://www.microsoft.com/en-us/research/blog/tokeneconomizer-learning-from-experience-to-make-ai-coding-agents-more-efficient/" target="_blank" rel="noopener" data-en="Source">来源</a></figcaption></figure><figure class="voice-item"><blockquote data-en="“ChatGPT&#x27;s memory feature quietly injected ‘pelican riding a bicycle’ (along with a startlingly long list of other personal context) into the conversation without me asking. I still dislike this feature.”">“ChatGPT 的记忆功能把关于“骑自行车的鹈鹕”（以及一长串令人警觉的其他个人上下文）悄无声息地注入了对话，而我并没有要求它这样做。我仍然不喜欢这个功能。”</blockquote><figcaption><span data-en="Simon Willison · 2026-12-13 field notes">Simon Willison · 2026-12-13 实验札记（中译）</span><span class="voice-dot after-cjk-close" aria-hidden="true"></span><a href="https://simonwillison.net/2026/Dec/13/astra-is-a-beast/" target="_blank" rel="noopener" data-en="Source">来源</a></figcaption></figure></div>
             </section>
-            <p class="directory-foot" data-en="Verified 2026-12-28 · Recent: 2026-09-27 to 2026-12-27 · Metrics are verification-day snapshots.">核验于 2026-12-28 · 近三月指 2026-09-27 至 2026-12-27 · 热度为核验日公开快照</p>
+            <p class="directory-foot"><span data-en="Verified 2026-12-28 · Recent: 2026-09-27 to 2026-12-27 · Metrics are verification-day snapshots.">核验于 2026-12-28 · 近三月指 2026-09-27 至 2026-12-27 · 热度为核验日公开快照</span><span class="voice-dot" aria-hidden="true"></span><a href="./licenses.html" data-en="Licences">许可</a></p>
           </div>
         </div>
       </section>
