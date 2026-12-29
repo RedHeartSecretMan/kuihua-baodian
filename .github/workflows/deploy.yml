@@ -1,0 +1,71 @@
+name: Deploy to GitHub Pages
+run-name: Publish Kuihua Baodian (${{ github.event_name }}) - ${{ github.sha }}
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Check available browser
+        shell: bash
+        run: |
+          for browser in google-chrome google-chrome-stable chromium chromium-browser; do
+            if command -v "$browser" >/dev/null 2>&1; then
+              "$browser" --version
+              exit 0
+            fi
+          done
+          echo "No system Chrome detected; the browser suite will skip."
+      - name: Check generated index.html matches src/
+        run: node scripts/build.mjs --check
+      - name: Run book, release and browser tests
+        run: node --test tests/*.test.mjs
+
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - name: Prepare static site
+        run: |
+          mkdir -p _site/docs
+          cp index.html favicon.svg LICENSE NOTICE .nojekyll _site/
+          cp docs/preview.jpg docs/preview-zh-CN.jpg docs/preview-master.jpg _site/docs/
+          cp docs/sources.md _site/docs/
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy site
+        id: deployment
+        uses: actions/deploy-pages@v4
