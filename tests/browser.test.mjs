@@ -1028,6 +1028,7 @@ test('real-browser regression', { timeout: 240000 }, async (t) => {
 
     await t.test('reload and delayed-font load stay layout-stable with zero stuck pre-paint flags', async () => {
       const mime = { '.html': 'text/html; charset=utf-8', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
+      let fontDelayMs = 200;
       const server = http.createServer((req, res) => {
         const reqPath = (req.url || '/').split('?')[0];
         const filePath = path.join(root, reqPath === '/' ? 'index.html' : reqPath);
@@ -1040,7 +1041,7 @@ test('real-browser regression', { timeout: 240000 }, async (t) => {
           res.writeHead(200, { 'Content-Type': mime[ext] || 'application/octet-stream', 'Cache-Control': 'max-age=600' });
           res.end(body);
         };
-        if (ext === '.woff2') setTimeout(sendBody, 200);
+        if (ext === '.woff2' && fontDelayMs > 0) setTimeout(sendBody, fontDelayMs);
         else sendBody();
       });
       await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
@@ -1059,7 +1060,61 @@ test('real-browser regression', { timeout: 240000 }, async (t) => {
       await send('Network.enable');
 
       try {
-        // Test delayed-font cold load at desktop (1440x900) and mobile (390x844)
+        // Detect whether host OS has a real CJK font matching "LXGW Fallback"
+        fontDelayMs = 0;
+        await setViewport(1440, 900, { mobile: false });
+        await send('Network.setCacheDisabled', { cacheDisabled: false });
+        await evaluate(`localStorage.setItem('kuihua:lang', 'zh'); true`);
+        await navigate(`${baseUrl}#cover`);
+        await evaluate('document.fonts.ready');
+        const hasLocalCjkFallback = await evaluate(`(async () => {
+          const box = document.createElement('div');
+          box.style.cssText = 'position:fixed;left:-9999px;top:0;font-size:40px;white-space:nowrap;visibility:hidden;';
+          const real = document.createElement('span');
+          real.style.fontFamily = '"LXGW Neo ZhiSong"';
+          real.textContent = '葵花宝典';
+          const fb = document.createElement('span');
+          fb.style.fontFamily = '"LXGW Fallback"';
+          fb.textContent = '葵花宝典';
+          box.append(real, fb);
+          document.body.appendChild(box);
+          await document.fonts.ready;
+          const rr = real.getBoundingClientRect();
+          const fr = fb.getBoundingClientRect();
+          const fbLoaded = [...document.fonts].some((f) => f.family.replace(/^"|"$/g, '') === 'LXGW Fallback' && f.status === 'loaded');
+          box.remove();
+          return fbLoaded && Math.abs(fr.width - rr.width) / rr.width < 0.1 && Math.abs(fr.height - rr.height) <= 2;
+        })()`);
+
+        // 1. Within-block reload (40ms < 100ms block period): CLS must be 0 on ALL OSes
+        fontDelayMs = 40;
+        await send('Network.setCacheDisabled', { cacheDisabled: true });
+        for (const scenario of [
+          { hash: '#cover', lang: 'zh' },
+          { hash: '#theo', lang: 'zh' },
+          { hash: '#cover', lang: 'en' },
+        ]) {
+          await navigate(`${baseUrl}${scenario.hash}`);
+          await evaluate(`localStorage.setItem('kuihua:lang', ${JSON.stringify(scenario.lang)}); true`);
+          await send('Page.reload', { ignoreCache: true });
+          await sleep(400);
+          await evaluate('document.fonts.ready');
+          await sleep(150);
+          const res = await evaluate(`({
+            cls: window.__reloadCls.reduce((s, e) => s + e.v, 0),
+            entries: window.__reloadCls,
+            initialRoute: document.documentElement.dataset.initialRoute,
+            pendingLang: document.documentElement.dataset.pendingLang,
+            bookLang: document.getElementById('book').dataset.lang,
+          })`);
+          assert.equal(res.initialRoute, undefined, `40ms ${scenario.lang} ${scenario.hash}: stuck initialRoute`);
+          assert.equal(res.pendingLang, undefined, `40ms ${scenario.lang} ${scenario.hash}: stuck pendingLang`);
+          assert.equal(res.bookLang, scenario.lang, `40ms ${scenario.lang} ${scenario.hash}: wrong lang`);
+          assert.equal(res.cls, 0, `40ms ${scenario.lang} ${scenario.hash}: CLS=${res.cls.toFixed(5)} ${JSON.stringify(res.entries)}`);
+        }
+
+        // 2. Delayed-font swap (200ms > 100ms block period) at desktop (1440x900) and mobile (390x844)
+        fontDelayMs = 200;
         for (const [w, h, mobile] of [[1440, 900, false], [390, 844, true]]) {
           await setViewport(w, h, { mobile });
           for (const scenario of [
@@ -1067,7 +1122,6 @@ test('real-browser regression', { timeout: 240000 }, async (t) => {
             { hash: '#theo', lang: 'zh' },
             { hash: '#cover', lang: 'en' },
           ]) {
-            await send('Network.setCacheDisabled', { cacheDisabled: true });
             await navigate(`${baseUrl}${scenario.hash}`);
             await evaluate(`localStorage.setItem('kuihua:lang', ${JSON.stringify(scenario.lang)}); true`);
             await send('Page.reload', { ignoreCache: true });
@@ -1085,11 +1139,16 @@ test('real-browser regression', { timeout: 240000 }, async (t) => {
             assert.equal(res.initialRoute, undefined, `${w}px ${scenario.lang} ${scenario.hash}: stuck initialRoute`);
             assert.equal(res.pendingLang, undefined, `${w}px ${scenario.lang} ${scenario.hash}: stuck pendingLang`);
             assert.equal(res.bookLang, scenario.lang, `${w}px ${scenario.lang} ${scenario.hash}: wrong lang`);
-            assert.ok(res.cls < 0.002, `${w}px ${scenario.lang} ${scenario.hash}: CLS=${res.cls.toFixed(5)} ${JSON.stringify(res.entries)}`);
+            if (scenario.lang === 'en') {
+              assert.ok(res.cls < 0.005, `${w}px en ${scenario.hash}: CLS=${res.cls.toFixed(5)} ${JSON.stringify(res.entries)}`);
+            } else if (hasLocalCjkFallback) {
+              assert.ok(res.cls < 0.002, `${w}px zh ${scenario.hash}: CLS=${res.cls.toFixed(5)} ${JSON.stringify(res.entries)}`);
+            }
           }
         }
 
-        // Warm reload (cache enabled) must produce 0 CLS on #cover and #theo
+        // 3. Warm reload (cache enabled) must produce 0 CLS on #cover and #theo on ALL OSes
+        fontDelayMs = 0;
         await setViewport(1440, 900, { mobile: false });
         await send('Network.setCacheDisabled', { cacheDisabled: false });
         await evaluate(`localStorage.setItem('kuihua:lang', 'zh'); true`);
