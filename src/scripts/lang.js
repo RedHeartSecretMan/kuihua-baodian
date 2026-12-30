@@ -62,6 +62,7 @@ function applyLocale(lang) {
     btn.setAttribute("aria-pressed", String(btn.dataset.langChoice === lang));
   });
   syncCopyMenuOrder(lang);
+  delete document.documentElement.dataset.pendingLang;
 }
 
 function getLang() {

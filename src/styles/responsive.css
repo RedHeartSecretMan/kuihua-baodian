@@ -22,7 +22,7 @@
 
 @media (max-width: 640px) {
   body { padding: 0; align-items: stretch; }
-  .book { width: 100vw; height: 100dvh; min-height: 0; border: 0; border-radius: 0; }
+  .book { width: 100vw; height: 100dvh; min-height: 0; grid-template-rows: minmax(0, 1fr) minmax(64px, auto); border: 0; border-radius: 0; }
   .cover-frame { padding: 24px 22px; }
   .cover-frame::before { inset: 10px; }
   .cover-frame::after { inset: 16px; }

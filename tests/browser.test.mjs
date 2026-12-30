@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import http from 'node:http';
 import path from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -1022,6 +1024,92 @@ test('real-browser regression', { timeout: 240000 }, async (t) => {
       assert.ok(fallback.path.endsWith('/index.html'), JSON.stringify(fallback));
       assert.ok(fallback.hash === '' || fallback.hash === '#cover', JSON.stringify(fallback));
       assert.equal(fallback.page, 'cover', JSON.stringify(fallback));
+    });
+
+    await t.test('reload and delayed-font load stay layout-stable with zero stuck pre-paint flags', async () => {
+      const mime = { '.html': 'text/html; charset=utf-8', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
+      const server = http.createServer((req, res) => {
+        const reqPath = (req.url || '/').split('?')[0];
+        const filePath = path.join(root, reqPath === '/' ? 'index.html' : reqPath);
+        if (!filePath.startsWith(root) || !existsSync(filePath)) {
+          res.writeHead(404); res.end('Not found'); return;
+        }
+        const ext = path.extname(filePath);
+        const body = readFileSync(filePath);
+        const sendBody = () => {
+          res.writeHead(200, { 'Content-Type': mime[ext] || 'application/octet-stream', 'Cache-Control': 'max-age=600' });
+          res.end(body);
+        };
+        if (ext === '.woff2') setTimeout(sendBody, 200);
+        else sendBody();
+      });
+      await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+      const baseUrl = `http://127.0.0.1:${server.address().port}/index.html`;
+
+      const { identifier } = await send('Page.addScriptToEvaluateOnNewDocument', {
+        source: `
+          window.__reloadCls = [];
+          new PerformanceObserver((list) => {
+            for (const e of list.getEntries()) {
+              if (!e.hadRecentInput) window.__reloadCls.push({ t: Math.round(e.startTime), v: e.value });
+            }
+          }).observe({ type: 'layout-shift', buffered: true });
+        `,
+      });
+      await send('Network.enable');
+
+      try {
+        // Test delayed-font cold load at desktop (1440x900) and mobile (390x844)
+        for (const [w, h, mobile] of [[1440, 900, false], [390, 844, true]]) {
+          await setViewport(w, h, { mobile });
+          for (const scenario of [
+            { hash: '#cover', lang: 'zh' },
+            { hash: '#theo', lang: 'zh' },
+            { hash: '#cover', lang: 'en' },
+          ]) {
+            await send('Network.setCacheDisabled', { cacheDisabled: true });
+            await navigate(`${baseUrl}${scenario.hash}`);
+            await evaluate(`localStorage.setItem('kuihua:lang', ${JSON.stringify(scenario.lang)}); true`);
+            await send('Page.reload', { ignoreCache: true });
+            await sleep(450);
+            await evaluate('document.fonts.ready');
+            await sleep(250);
+            const res = await evaluate(`({
+              cls: window.__reloadCls.reduce((s, e) => s + e.v, 0),
+              entries: window.__reloadCls,
+              initialRoute: document.documentElement.dataset.initialRoute,
+              pendingLang: document.documentElement.dataset.pendingLang,
+              bookLang: document.getElementById('book').dataset.lang,
+              page: document.getElementById('book').dataset.page,
+            })`);
+            assert.equal(res.initialRoute, undefined, `${w}px ${scenario.lang} ${scenario.hash}: stuck initialRoute`);
+            assert.equal(res.pendingLang, undefined, `${w}px ${scenario.lang} ${scenario.hash}: stuck pendingLang`);
+            assert.equal(res.bookLang, scenario.lang, `${w}px ${scenario.lang} ${scenario.hash}: wrong lang`);
+            assert.ok(res.cls < 0.002, `${w}px ${scenario.lang} ${scenario.hash}: CLS=${res.cls.toFixed(5)} ${JSON.stringify(res.entries)}`);
+          }
+        }
+
+        // Warm reload (cache enabled) must produce 0 CLS on #cover and #theo
+        await setViewport(1440, 900, { mobile: false });
+        await send('Network.setCacheDisabled', { cacheDisabled: false });
+        await evaluate(`localStorage.setItem('kuihua:lang', 'zh'); true`);
+        for (const hash of ['#cover', '#theo']) {
+          await navigate(`${baseUrl}${hash}`);
+          await evaluate('document.fonts.ready');
+          await sleep(150);
+          await send('Page.reload', { ignoreCache: false });
+          await sleep(450);
+          await evaluate('document.fonts.ready');
+          await sleep(150);
+          const warm = await evaluate(`({ cls: window.__reloadCls.reduce((s, e) => s + e.v, 0), entries: window.__reloadCls })`);
+          assert.equal(warm.cls, 0, `warm reload ${hash}: CLS=${warm.cls} ${JSON.stringify(warm.entries)}`);
+        }
+      } finally {
+        await send('Page.removeScriptToEvaluateOnNewDocument', { identifier }).catch(() => {});
+        await send('Network.setCacheDisabled', { cacheDisabled: false }).catch(() => {});
+        await setViewport(1440, 900, { mobile: false });
+        server.close();
+      }
     });
 
     await t.test('no runtime exceptions or console errors', () => {

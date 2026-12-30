@@ -9,17 +9,18 @@
   <meta name="robots" content="noindex,follow">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" href="./fonts/stix-two-text-latin.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="./fonts/stix-two-text-italic-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="./fonts/lxgw-neo-zhisong-400.woff2" crossorigin>
   <script>
     (function () {
+      var root = document.documentElement;
       try {
         if (localStorage.getItem('kuihua:font-source') === 'ipa') {
-          document.documentElement.dataset.fontSource = 'ipa';
+          root.dataset.fontSource = 'ipa';
         }
         var lang = localStorage.getItem('kuihua:lang');
         if (lang === 'en') {
-          document.documentElement.lang = 'en';
+          root.lang = 'en';
+          root.dataset.pendingLang = 'en';
           document.title = 'Kuihua Baodian · Licences & Fonts';
         }
       } catch (e) {}
@@ -30,7 +31,7 @@
       font-family: "STIX Two Text";
       font-style: normal;
       font-weight: 400 700;
-      font-display: swap;
+      font-display: fallback;
       size-adjust: 108%;
       ascent-override: 86%;
       descent-override: 22%;
@@ -41,7 +42,7 @@
       font-family: "STIX Two Text";
       font-style: italic;
       font-weight: 400 700;
-      font-display: swap;
+      font-display: fallback;
       size-adjust: 108%;
       ascent-override: 86%;
       descent-override: 22%;
@@ -52,13 +53,44 @@
       font-family: "LXGW Neo ZhiSong";
       font-style: normal;
       font-weight: 400;
-      font-display: swap;
+      font-display: fallback;
       size-adjust: 95%;
       ascent-override: 95%;
       descent-override: 19%;
       line-gap-override: 0%;
       unicode-range: U+0020, U+2190-21FF, U+2460-24FF, U+2600-27BF, U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FF00-FFEF;
       src: url("./fonts/lxgw-neo-zhisong-400.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "STIX Fallback";
+      font-style: normal;
+      font-weight: 400;
+      size-adjust: 103.6%;
+      ascent-override: 90%;
+      descent-override: 23%;
+      line-gap-override: 0%;
+      src: local("Georgia"), local("Times New Roman");
+    }
+    @font-face {
+      font-family: "STIX Fallback";
+      font-style: normal;
+      font-weight: 700;
+      size-adjust: 98.2%;
+      ascent-override: 95%;
+      descent-override: 24%;
+      line-gap-override: 0%;
+      src: local("Georgia Bold"), local("Times New Roman Bold");
+    }
+    @font-face {
+      font-family: "LXGW Fallback";
+      font-style: normal;
+      font-weight: 400;
+      size-adjust: 95%;
+      ascent-override: 95%;
+      descent-override: 19%;
+      line-gap-override: 0%;
+      unicode-range: U+0020, U+2190-21FF, U+2460-24FF, U+2600-27BF, U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FF00-FFEF;
+      src: local("Songti SC"), local("STSong"), local("Source Han Serif SC"), local("SimSun"), local("Noto Serif CJK SC");
     }
     :root {
       --ink: #2b1b14;
@@ -69,14 +101,15 @@
       --muted: #765d49;
       --cinnabar: #a13120;
       --cinnabar-deep: #7c2318;
-      --font-cjk: 'LXGW Neo ZhiSong', 'STIX Two Text', 'Songti SC', 'STSong', 'Source Han Serif SC', Georgia, serif;
-      --font-english: 'STIX Two Text', 'LXGW Neo ZhiSong', Georgia, 'Times New Roman', serif;
+      --font-cjk: "LXGW Neo ZhiSong", "STIX Two Text", "LXGW Fallback", "STIX Fallback", "Songti SC", "STSong", "Source Han Serif SC", Georgia, serif;
+      --font-english: "STIX Two Text", "STIX Fallback", "LXGW Neo ZhiSong", "LXGW Fallback", Georgia, "Times New Roman", serif;
       --font-serif: var(--font-cjk);
     }
     html[lang="en"] { --font-serif: var(--font-english); }
+    html[data-pending-lang="en"] main { visibility: hidden; }
     html[data-font-source="ipa"] {
-      --font-cjk: 'STIX Two Text', 'IPAexMincho', 'IPAmjMincho', 'Songti SC', 'STSong', Georgia, serif;
-      --font-english: 'STIX Two Text', 'IPAexMincho', 'IPAmjMincho', Georgia, 'Times New Roman', serif;
+      --font-cjk: "STIX Two Text", "STIX Fallback", "IPAexMincho", "IPAmjMincho", "Songti SC", "STSong", Georgia, serif;
+      --font-english: "STIX Two Text", "STIX Fallback", "IPAexMincho", "IPAmjMincho", Georgia, "Times New Roman", serif;
     }
     *, *::before, *::after { box-sizing: border-box; }
     body {
@@ -339,6 +372,7 @@
         textNodes.forEach(function (el) { el.textContent = isEn ? el.dataset.en : el.dataset.zh; });
         ariaNodes.forEach(function (el) { el.setAttribute('aria-label', isEn ? el.dataset.enAria : el.dataset.zhAria); });
         langBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.langChoice === curLang)); });
+        delete document.documentElement.dataset.pendingLang;
         if (persist) { try { localStorage.setItem(LANG_KEY, curLang); } catch (e) {} }
         renderStatus();
       }

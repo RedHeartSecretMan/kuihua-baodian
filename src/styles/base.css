@@ -4,8 +4,8 @@
   width: min(1500px, calc(100vw - 24px));
   height: calc(100dvh - 24px);
   min-height: 520px;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) minmax(62px, auto);
   overflow: hidden;
   background: var(--lacquer);
   border: 1px solid #6c5035;
@@ -14,7 +14,6 @@
 }
 .leaves {
   position: relative;
-  flex: 1 1 auto;
   min-height: 0;
   overflow: hidden;
   perspective: 2400px;
@@ -29,6 +28,8 @@
   backface-visibility: hidden;
 }
 .leaf[hidden] { display: none !important; }
+html[data-initial-route="inner"] #cover { display: none; }
+html[data-pending-lang="en"] #cover { visibility: hidden; }
 .leaf:focus { outline: none; }
 .page-scroll {
   flex: 1 1 auto;

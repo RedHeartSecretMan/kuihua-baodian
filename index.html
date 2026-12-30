@@ -10,15 +10,22 @@
   <meta name="version" content="0.1.1">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" href="./fonts/stix-two-text-latin.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="./fonts/stix-two-text-italic-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="./fonts/lxgw-neo-zhisong-400.woff2" crossorigin>
   <script>
     (function () {
+      var root = document.documentElement;
       try {
         if (localStorage.getItem('kuihua:font-source') === 'ipa') {
-          document.documentElement.dataset.fontSource = 'ipa';
+          root.dataset.fontSource = 'ipa';
+        }
+        if (localStorage.getItem('kuihua:lang') === 'en') {
+          root.lang = 'en';
+          root.dataset.pendingLang = 'en';
         }
       } catch (e) {}
+      if (location.hash && location.hash !== '#cover') {
+        root.dataset.initialRoute = 'inner';
+      }
     })();
   </script>
   <link rel="canonical" href="https://redheartsecretman.github.io/kuihua-baodian/">
@@ -35,7 +42,7 @@
   font-family: "STIX Two Text";
   font-style: normal;
   font-weight: 400 700;
-  font-display: swap;
+  font-display: fallback;
   size-adjust: 108%;
   ascent-override: 86%;
   descent-override: 22%;
@@ -46,7 +53,7 @@
   font-family: "STIX Two Text";
   font-style: italic;
   font-weight: 400 700;
-  font-display: swap;
+  font-display: fallback;
   size-adjust: 108%;
   ascent-override: 86%;
   descent-override: 22%;
@@ -57,13 +64,44 @@
   font-family: "LXGW Neo ZhiSong";
   font-style: normal;
   font-weight: 400;
-  font-display: swap;
+  font-display: fallback;
   size-adjust: 95%;
   ascent-override: 95%;
   descent-override: 19%;
   line-gap-override: 0%;
   unicode-range: U+0020, U+2190-21FF, U+2460-24FF, U+2600-27BF, U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FF00-FFEF;
   src: url("./fonts/lxgw-neo-zhisong-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "STIX Fallback";
+  font-style: normal;
+  font-weight: 400;
+  size-adjust: 103.6%;
+  ascent-override: 90%;
+  descent-override: 23%;
+  line-gap-override: 0%;
+  src: local("Georgia"), local("Times New Roman");
+}
+@font-face {
+  font-family: "STIX Fallback";
+  font-style: normal;
+  font-weight: 700;
+  size-adjust: 98.2%;
+  ascent-override: 95%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+  src: local("Georgia Bold"), local("Times New Roman Bold");
+}
+@font-face {
+  font-family: "LXGW Fallback";
+  font-style: normal;
+  font-weight: 400;
+  size-adjust: 95%;
+  ascent-override: 95%;
+  descent-override: 19%;
+  line-gap-override: 0%;
+  unicode-range: U+0020, U+2190-21FF, U+2460-24FF, U+2600-27BF, U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FF00-FFEF;
+  src: local("Songti SC"), local("STSong"), local("Source Han Serif SC"), local("SimSun"), local("Noto Serif CJK SC");
 }
 
 :root {
@@ -82,8 +120,8 @@
   --gold-pale: #d9bd83;
   --lacquer: #2b1212;
   --lacquer-deep: #150a0a;
-  --font-cjk: "LXGW Neo ZhiSong", "STIX Two Text", "Songti SC", "STSong", "Source Han Serif SC", Georgia, serif;
-  --font-english: "STIX Two Text", "LXGW Neo ZhiSong", Georgia, "Times New Roman", serif;
+  --font-cjk: "LXGW Neo ZhiSong", "STIX Two Text", "LXGW Fallback", "STIX Fallback", "Songti SC", "STSong", "Source Han Serif SC", Georgia, serif;
+  --font-english: "STIX Two Text", "STIX Fallback", "LXGW Neo ZhiSong", "LXGW Fallback", Georgia, "Times New Roman", serif;
   --font-serif: var(--font-cjk);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -93,8 +131,8 @@ html[lang="en"] {
 }
 
 html[data-font-source="ipa"] {
-  --font-cjk: "STIX Two Text", "IPAexMincho", "IPAmjMincho", "Songti SC", "STSong", Georgia, serif;
-  --font-english: "STIX Two Text", "IPAexMincho", "IPAmjMincho", Georgia, "Times New Roman", serif;
+  --font-cjk: "STIX Two Text", "STIX Fallback", "IPAexMincho", "IPAmjMincho", "Songti SC", "STSong", Georgia, serif;
+  --font-english: "STIX Two Text", "STIX Fallback", "IPAexMincho", "IPAmjMincho", Georgia, "Times New Roman", serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -152,8 +190,8 @@ html::-webkit-scrollbar, body::-webkit-scrollbar,
   width: min(1500px, calc(100vw - 24px));
   height: calc(100dvh - 24px);
   min-height: 520px;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) minmax(62px, auto);
   overflow: hidden;
   background: var(--lacquer);
   border: 1px solid #6c5035;
@@ -162,7 +200,6 @@ html::-webkit-scrollbar, body::-webkit-scrollbar,
 }
 .leaves {
   position: relative;
-  flex: 1 1 auto;
   min-height: 0;
   overflow: hidden;
   perspective: 2400px;
@@ -177,6 +214,8 @@ html::-webkit-scrollbar, body::-webkit-scrollbar,
   backface-visibility: hidden;
 }
 .leaf[hidden] { display: none !important; }
+html[data-initial-route="inner"] #cover { display: none; }
+html[data-pending-lang="en"] #cover { visibility: hidden; }
 .leaf:focus { outline: none; }
 .page-scroll {
   flex: 1 1 auto;
@@ -1236,7 +1275,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar,
 
 @media (max-width: 640px) {
   body { padding: 0; align-items: stretch; }
-  .book { width: 100vw; height: 100dvh; min-height: 0; border: 0; border-radius: 0; }
+  .book { width: 100vw; height: 100dvh; min-height: 0; grid-template-rows: minmax(0, 1fr) minmax(64px, auto); border: 0; border-radius: 0; }
   .cover-frame { padding: 24px 22px; }
   .cover-frame::before { inset: 10px; }
   .cover-frame::after { inset: 16px; }
@@ -6277,6 +6316,7 @@ subskill C            [##........]  1/5
       btn.setAttribute("aria-pressed", String(btn.dataset.langChoice === lang));
     });
     syncCopyMenuOrder(lang);
+    delete document.documentElement.dataset.pendingLang;
   }
 
   function getLang() {
@@ -6635,6 +6675,7 @@ subskill C            [##........]  1/5
     }
     if (previous && previous !== target) previous.classList.remove("turn-next", "turn-prev");
     target.hidden = false;
+    delete document.documentElement.dataset.initialRoute;
     target.classList.remove("turn-next", "turn-prev");
     if (animate) {
       void target.offsetWidth;

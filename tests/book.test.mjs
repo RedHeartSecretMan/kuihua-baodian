@@ -223,8 +223,16 @@ test('self-hosted fonts, licences page and 100% CJK charset coverage are present
     }
   }
   assert.deepEqual([...missing], [], `CJK chars missing from fonts/charset.txt: ${[...missing].join('')}`);
+  assert.match(html, /rel="preload" as="font" type="font\/woff2" href="\.\/fonts\/stix-two-text-latin\.woff2"/);
   assert.match(html, /rel="preload" as="font" type="font\/woff2" href="\.\/fonts\/lxgw-neo-zhisong-400\.woff2"/);
-  assert.match(html, /--font-cjk: "LXGW Neo ZhiSong", "STIX Two Text"/);
+  assert.doesNotMatch(html, /rel="preload"[^>]*stix-two-text-italic-latin\.woff2/);
+  assert.doesNotMatch(read('licenses.html'), /rel="preload"[^>]*stix-two-text-italic-latin\.woff2/);
+  assert.match(html, /--font-cjk: "LXGW Neo ZhiSong", "STIX Two Text", "LXGW Fallback", "STIX Fallback"/);
+  assert.match(html, /font-display: fallback;/);
+  assert.doesNotMatch(html, /font-display: swap;/);
+  assert.doesNotMatch(read('licenses.html'), /font-display: swap;/);
+  assert.match(html, /font-family: "STIX Fallback";/);
+  assert.match(html, /font-family: "LXGW Fallback";/);
   assert.match(html, /ascent-override: 86%;\s*descent-override: 22%;\s*line-gap-override: 0%;/);
   assert.match(html, /ascent-override: 95%;\s*descent-override: 19%;\s*line-gap-override: 0%;/);
   assert.match(html, /unicode-range: U\+0020,/);
@@ -235,7 +243,7 @@ test('self-hosted fonts, licences page and 100% CJK charset coverage are present
     .map((m) => m[0].replaceAll("'", '"').replace(/\s+/g, ' ').trim());
   const tokensFaces = normalizeFontFaces(read('src/styles/tokens.css'));
   const licFaces = normalizeFontFaces(read('licenses.html'));
-  assert.equal(tokensFaces.length, 3);
+  assert.equal(tokensFaces.length, 6);
   assert.deepEqual(licFaces, tokensFaces, 'licenses.html @font-face rules drifted from src/styles/tokens.css');
 
   assert.doesNotMatch(html, /padding-top:\s*1\.5px|padding:\s*1\.5px|top:\s*0\.75px/);

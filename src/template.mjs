@@ -426,15 +426,22 @@ ${itemsHtml}
   <meta name="version" content="${escapeHtml(version)}">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" href="./fonts/stix-two-text-latin.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="./fonts/stix-two-text-italic-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="./fonts/lxgw-neo-zhisong-400.woff2" crossorigin>
   <script>
     (function () {
+      var root = document.documentElement;
       try {
         if (localStorage.getItem('kuihua:font-source') === 'ipa') {
-          document.documentElement.dataset.fontSource = 'ipa';
+          root.dataset.fontSource = 'ipa';
+        }
+        if (localStorage.getItem('kuihua:lang') === 'en') {
+          root.lang = 'en';
+          root.dataset.pendingLang = 'en';
         }
       } catch (e) {}
+      if (location.hash && location.hash !== '#cover') {
+        root.dataset.initialRoute = 'inner';
+      }
     })();
   </script>
   <link rel="canonical" href="${escapeHtml(book.canonicalUrl)}">

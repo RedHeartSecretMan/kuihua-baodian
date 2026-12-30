@@ -91,6 +91,7 @@ function showPage(id, options = {}) {
   }
   if (previous && previous !== target) previous.classList.remove("turn-next", "turn-prev");
   target.hidden = false;
+  delete document.documentElement.dataset.initialRoute;
   target.classList.remove("turn-next", "turn-prev");
   if (animate) {
     void target.offsetWidth;
