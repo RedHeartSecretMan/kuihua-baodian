@@ -10,8 +10,9 @@
 
 ### 自托管双语字体与排版一致性
 
-- 引入与个人主页和简历同款的自托管双语衬线字体方案：`STIX Two Text`（正体/斜体 400–700，`size-adjust: 108%`、`ascent-override: 86%`、`descent-override: 22%`、`line-gap-override: 0%`）负责拉丁字符与齐线等宽数字，按本书用字裁切的 `LXGW Neo ZhiSong`（霞鹜新致宋 400 子集，`size-adjust: 95%`、`ascent-override: 95%`、`descent-override: 19%`、`line-gap-override: 0%`，以 `unicode-range` 限定中文字符并主导中文行高轴线）负责中文衬线；全站 3 份 WOFF2 合计约 332 KB，预加载且零第三方运行时请求。
-- 从字体度量根源对齐中西文行盒中心，移除全站 14 处散落的 `padding-top: 1.5px` / `top: 0.75px` 局部补丁（包括中文原帖在英文模式下打反的徽章偏移与无条件压低的页脚日期）；同步修复 `licenses.html` 顶部语言开关与字体按钮的 `inline-flex` 居中、并将 `@font-face` 与 `src/styles/tokens.css` 纳入自动一致性契约校验。
+- 引入与个人主页和简历同款的自托管双语衬线字体方案：`STIX Two Text`（正体/斜体 400–700，`size-adjust: 108%`、`ascent-override: 86%`、`descent-override: 22%`、`line-gap-override: 0%`）负责拉丁字符与齐线等宽数字，按本书用字裁切的 `LXGW Neo ZhiSong`（霞鹜新致宋 400 子集，`size-adjust: 95%`、`ascent-override: 95%`、`descent-override: 19%`、`line-gap-override: 0%`，以 `unicode-range` 限定中文字符并主导中文行高轴线）负责中文衬线；全站 3 份 WOFF2 合计约 332 KB，零第三方运行时请求。
+- 消除刷新与弱网加载时的字体跳变和位移：全部 3 条网络字面改为 `font-display: fallback` 并移除几乎未用的斜体预加载；新增与真实字体度量匹配的本地回退字面 `"STIX Fallback"`（400 / 700）与 `"LXGW Fallback"`（400）；`.book` 改为两行 CSS Grid 预先为底栏预留 `62px` / `64px` 高度（消除流式加载封面跳动）；`<head>` 首帧前同步恢复 `lang`、`font-source` 与内页路由状态，防止刷新英文或内页时闪现中文封面。
+- 从字体度量根源对齐中西文行盒中心，移除全站 14 处散落的 `padding-top: 1.5px` / `top: 0.75px` 局部补丁（包括中文原帖在英文模式下打反的徽章偏移与无条件压低的页脚日期）；同步修复 `licenses.html` 顶部语言开关与字体按钮的 `inline-flex` 居中、并将全部 6 条 `@font-face` 与 `src/styles/tokens.css` 纳入自动一致性契约校验。
 - 新增 `scripts/subset-fonts.mjs` 与 `fonts/charset.txt` 保障新增文案时的字符覆盖校验；依 `IPA Font License 1.0` 新增 `licenses.html`（含 `STIX Two Text` 与 `LXGW Neo ZhiSong` 许可全文链接及切回本机原始 IPA 字体 `IPAexMincho` / `IPAmjMincho` 的开关），并在名录页脚提供 `许可` / `Licences` 入口。
 
 ### 极简交互与细节打磨
